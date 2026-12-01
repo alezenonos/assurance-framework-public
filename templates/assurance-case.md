@@ -1,0 +1,12 @@
+# Assurance case <ID>
+- Product / scope / revision vector / environment / intended use:
+- Accountable owner / independent challenger:
+- Top-level claim and risk / approved requirements:
+- Subclaims and arguments (ID, applicable units, interfaces, controls):
+- Assumptions and supplier guarantees (owner, version, status):
+- Required evidence and independent oracle:
+- Actual evidence (IDs, freshness, method, scope, limitations):
+- Defeaters, contradictory evidence and missing coverage:
+- Status per claim and control; rationale:
+- Residual risk, authorized exception/expiry, release decision:
+- Impact triggers / next review:

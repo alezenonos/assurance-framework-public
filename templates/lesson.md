@@ -1,0 +1,12 @@
+# Lesson <ID>
+- Source repository/path/issue/PR, revision, retrieval date:
+- Status and disposition (open/fixed/duplicate/not planned/unknown):
+- Original observation and evidence strength:
+- Confirmed root cause vs hypothesis:
+- AI contribution evidence (unknown unless independently supported):
+- Generalizable failure family; related occurrences:
+- Existing control/gap; proposed prevention and detection:
+- Independent oracle, vulnerable/fixed/clean fixtures:
+- Fix verification and adjacent paths:
+- Applicability, cost, owner, decision and follow-up:
+- Confidentiality/sanitization and held-out benchmark exclusion:

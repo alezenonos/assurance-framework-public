@@ -1,0 +1,19 @@
+Documentation licence
+
+Copyright (c) 2026 the Assurance Framework authors
+
+The documentation in this repository is licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Code is licensed under the MIT License in LICENSE: every file under scripts/,
+tests/ and .github/ (including the pull request template and the Dependabot
+configuration), and pyproject.toml, requirements-dev.txt and .gitignore.
+
+Documentation is every other file, including the Markdown documents, the
+diagrams in handbook/visuals/, templates/ and profiles/*.example.yaml.
+
+Standards, regulations and other works cited in the documentation are not
+covered by either licence. They belong to their owners and are referenced,
+not reproduced.

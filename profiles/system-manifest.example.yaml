@@ -1,0 +1,71 @@
+# Illustrative topology only. Not a validated schema or actual deployment inventory.
+schema_version: "draft-0.1"
+product:
+  id: example-smart-home
+  intended_use: "Let residents control a connected oven safely through an app and an assistant."
+  owner: "TO_BE_ASSIGNED"
+repositories:
+  - id: app-repo
+    revision: "PIN_REQUIRED"
+  - id: oven-firmware-repo
+    revision: "PIN_REQUIRED"
+units:
+  - id: product
+    kind: product
+    risk: high
+    owner: "TO_BE_ASSIGNED"
+    claims: [oven-control-safe]
+  - id: assistant
+    kind: component
+    parent: product
+    source: {repository: app-repo, paths: [src/assistant]}
+    controls: [L4-AGT-09, L4-EVAL-10, L5-ACT-09]
+  - id: command-service
+    kind: component
+    parent: product
+    source: {repository: app-repo, paths: [src/commands]}
+    controls: [L2-ID-01, L2-STATE-04]
+  - id: oven-firmware
+    kind: component
+    parent: product
+    source: {repository: oven-firmware-repo, paths: [src/control]}
+    controls: [L5-RES-01, L5-ACT-09]
+  - id: oven-command-contract
+    kind: interface
+    parent: product
+    controls: [L2-CON-02, L2-ID-01, L2-NUM-03]
+  - id: preheat-journey
+    kind: workflow
+    parent: product
+    controls: [L3-JRN-01, L3-XCH-03]
+edges:
+  - from: assistant
+    to: command-service
+    type: tool-call
+    contract: oven-command-contract
+    assumptions: ["The assistant can request only actions the resident is authorised to take."]
+    guarantees: ["TO_BE_VERIFIED"]
+  - from: command-service
+    to: oven-firmware
+    type: device-api
+    contract: oven-command-contract
+    assumptions: ["Each command identifies its home and appliance.", "Every temperature carries its unit."]
+    guarantees: ["TO_BE_VERIFIED"]
+  - from: preheat-journey
+    to: assistant
+    type: uses
+  - from: preheat-journey
+    to: command-service
+    type: uses
+  - from: preheat-journey
+    to: oven-firmware
+    type: uses
+claims:
+  - id: oven-control-safe
+    requires_units: [assistant, command-service, oven-firmware, oven-command-contract, preheat-journey]
+    required_system_evidence: ["Independent end-to-end identity, unit and automatic switch-off check on the exact firmware."]
+assessment:
+  mode: risk-based
+  budget: "TO_BE_AGREED"
+  default_unassessed_status: NOT_ASSESSED
+  release_gate: "All applicable critical controls and required system claims must have sufficient fresh evidence."

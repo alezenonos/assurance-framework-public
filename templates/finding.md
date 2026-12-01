@@ -1,0 +1,12 @@
+# Finding <ID>
+- Owning repo / affected revision(s):
+- Control(s) / requirement(s):
+- Severity / confidence / customer or system impact:
+- Evidence class (STATIC, ISOLATED, INTEGRATED, DEPLOYED or EXTERNAL; see the decision policy):
+- Preconditions and minimal reproduction:
+- Expected (cite independent oracle):
+- Actual (logs, trace, screenshot, fixture):
+- Scope and unverified assumptions:
+- Proposed fix and regression acceptance criteria:
+- Related issue / producer-consumer dependency:
+- Independent verification of remediation:

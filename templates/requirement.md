@@ -1,0 +1,11 @@
+# Requirement <ID>
+- Owner, status, scope and intended outcome:
+- Approved terms / domain glossary references:
+- SHALL statement (one obligation; actor, condition and outcome):
+- Preconditions, postconditions, invariant:
+- Decision table incl. unknown, stale, conflicting and unavailable:
+- Acceptance scenarios (Given / When / Then):
+- Independent oracle, units, threshold and timing:
+- Out of scope, assumptions and unresolved questions:
+- Traceability (risks, controls, tests, versions):
+- Approval / effective date:

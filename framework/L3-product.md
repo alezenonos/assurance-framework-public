@@ -1,0 +1,13 @@
+# L3 — Product validation
+
+**Question:** Do users achieve the intended outcomes? **References:** ISO 9241-210 human-centred design, WCAG 2.2, exploratory testing and usability engineering.
+
+- Use representative personas, tasks and realistic data. Observe discovery, decision-making, comparison, exports, recovery and understanding. Include expert and novice users.
+- Execute browser journeys on supported desktop/mobile viewports and browsers; exercise keyboard, screen reader, zoom, focus, contrast and touch. Automated accessibility checks complement manual assessment.
+- Challenge visual hierarchy, discoverability, cognitive load, inconsistent terminology, localisation, progress indicators, perceived latency, and error guidance.
+- Adversarial journeys: rapid switching, back/forward, multi-tab, duplicate clicks, rotation, offline, timeout, restart, late responses, stale data and exporting during selection change.
+- Compare facts and uncertainty across UI, reports, API and AI tools for the same entity and evidence versions. A correct number with a misleading label is a product defect.
+- Use independently defined journey oracles; test comprehension with representative humans, not only AI screenshots. Capture before/after screenshots, traces, console/network logs and actual outcomes.
+
+## Gate
+All critical journeys pass on supported configurations; no critical accessibility or misleading-information blockers; representative user comprehension evidence for high-impact decisions. Define task success, error rates, time-on-task and accessibility scope. WCAG 2.2 AA is a recommended target, not a claim of conformance based on automated scanning. Example task completion target >=90%, with sample size and uncertainty reported; adapt to risk.

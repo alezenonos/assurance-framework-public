@@ -1,0 +1,31 @@
+# Illustrative policy metadata scaffold. Not a schema or executable enforcement.
+# Synthetic example; no real project settings.
+version: "0.1"
+policies:
+  - id: example.entity-identity
+    category: domain
+    owner: example-domain-owner
+    status: proposed
+    requirement: "Reject a response whose canonical entity differs from the request."
+    source_of_truth: approved-domain-contract
+    enforcement:
+      - consumer-validation
+      - persistence-boundary
+    controls:
+      - L0-POL-05
+      - L2-ID-01
+    oracle: independent-mismatch-fixture
+    failure_state: explicit-rejection
+  - id: example.test-network
+    category: engineering
+    owner: example-engineering-owner
+    status: proposed
+    requirement: "Deterministic tests shall not access external services without approval."
+    enforcement:
+      - test-network-interceptor
+    controls:
+      - L5-TST-08
+    oracle: denied-external-request-fixture
+    failure_state: test-failure
+# Runtime logic, evaluation expectations, schemas, precedence and approval
+# must be defined by adopting projects. This file alone enforces nothing.
