@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+# The checks live in scripts/checks.sh so local CI (scripts/ci_local.sh) runs exactly what runs
+# here. A step here installs tools or calls that script, nothing else. One Python version: the
+# only code is the documentation checker and its tests.
+jobs:
+  checks:
+    name: Lint, tests and documentation checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install dev tools
+        run: pip install -r requirements-dev.txt
+      - name: Run scripts/checks.sh
+        run: scripts/checks.sh

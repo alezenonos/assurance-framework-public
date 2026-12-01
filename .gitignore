@@ -1,0 +1,5 @@
+# Tool caches and local environments; never part of a change.
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/

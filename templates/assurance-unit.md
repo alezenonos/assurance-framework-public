@@ -1,0 +1,12 @@
+# Assurance unit <stable ID>
+- Name, type, scope and parent(s) or product links:
+- Intended responsibility, owner and criticality:
+- Exact repository revisions, paths, build/data/model/config/environment identifiers:
+- Inputs, outputs, approved semantic contract, failure states:
+- Assumptions and guarantees (with source and version):
+- Dependencies, consumers, trust boundaries, workflow links:
+- Requirements, claims, risks and applicable controls:
+- Oracle(s), test method, required evidence, budget:
+- Evidence IDs, result, validity period and limitations:
+- Unassessed/excluded paths and rationale:
+- Change-impact triggers, reviewers and release decision:

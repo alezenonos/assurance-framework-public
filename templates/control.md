@@ -1,0 +1,13 @@
+# Control <stable ID>
+- Version / owner:
+- Layer / linked requirement and risk:
+- Objective / rationale:
+- Applicability and exclusions:
+- Criticality and release rule:
+- Verification method and test oracle (why independent):
+- Inputs, preconditions, scenarios incl. negatives:
+- Acceptance criteria and thresholds:
+- Required evidence / minimum fidelity:
+- Trigger, frequency, evidence validity:
+- Exceptions / expiry / approver:
+- Related tests, findings and references:

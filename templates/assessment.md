@@ -1,0 +1,12 @@
+# Assessment <ID>
+- Scope, revision(s), environment, data/model versions:
+- Intended use, risk class, applicable control version:
+- Authorization and resource limits:
+- Reviewer and independence:
+- Assessment date, evidence validity:
+- Control results (ID, status, method, oracle, inputs, expected, actual, artifact, limitations):
+- Coverage/conformance counts and denominator; unassessed controls:
+- Findings and severity / confidence:
+- Exceptions and expiry:
+- Release decision, blockers and accountable approver:
+- Follow-up and monitoring:

@@ -1,0 +1,20 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+# Encode the project's style standard so the linter, not a reviewer, enforces it:
+# PEP-8 (E/W), pyflakes (F), import order (I), naming (N), Google-style docstrings (D),
+# modern-Python idioms (UP) and common bugs (B). Copied from Disciplined Delivery (MIT License).
+select = ["E", "W", "F", "I", "N", "D", "UP", "B"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+# Test functions are exempt from the missing-docstring rule: their names are the
+# documentation. Every other rule still applies.
+"tests/**" = ["D"]
+"**/tests/**" = ["D"]
