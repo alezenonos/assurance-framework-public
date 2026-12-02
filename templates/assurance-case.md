@@ -1,12 +1,12 @@
 # Assurance case <ID>
-- Product / scope / revision vector / environment / intended use:
-- Accountable owner / independent challenger:
-- Top-level claim and risk / approved requirements:
-- Subclaims and arguments (ID, applicable units, interfaces, controls):
+- Product, scope, version set, environment and intended use; risk tier:
+- Accountable owner and independent challenger:
+- Top-level claim, its risks and the approved requirements:
+- Sub-claims (SC1, SC2 and so on) and arguments: applicable units, interfaces and controls:
 - Assumptions and supplier guarantees (owner, version, status):
 - Required evidence and independent oracle:
-- Actual evidence (IDs, freshness, method, scope, limitations):
-- Defeaters, contradictory evidence and missing coverage:
-- Status per claim and control; rationale:
-- Residual risk, authorized exception/expiry, release decision:
+- Actual evidence (IDs, evidence class, freshness, method, scope, limitations):
+- Counterevidence (defeaters), contradictory evidence and missing coverage:
+- Claim status per claim and per control instance (the decision policy's seven statuses); rationale:
+- Residual risk, authorized exceptions and their expiry; release decision (BLOCK, RECOMMEND WITH CONDITIONS, RECOMMEND), recorded with the [release decision template](release-decision.md):
 - Impact triggers / next review:

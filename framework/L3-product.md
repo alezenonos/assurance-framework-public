@@ -11,3 +11,13 @@
 
 ## Gate
 All critical journeys pass on supported configurations; no critical accessibility or misleading-information blockers; representative user comprehension evidence for high-impact decisions. Define task success, error rates, time-on-task and accessibility scope. WCAG 2.2 AA is a recommended target, not a claim of conformance based on automated scanning. Example task completion target >=90%, with sample size and uncertainty reported; adapt to risk.
+
+## Controls
+The controls of this layer, in the order of the [baseline](../methodology/baselines.md), which says when each must be planned:
+- [L3-JRN-01](../controls/README.md) Critical journeys
+- [L3-ERR-02](../controls/README.md) Error comprehension
+- [L3-XCH-03](../controls/README.md) Cross-channel facts
+- [L3-UX-04](../controls/README.md) Usability/accessibility
+- [L3-CLAIM-05](../controls/README.md) Claim interpretation
+- [L3-HUM-06](../controls/regulated-controls.md) Meaningful human oversight
+- [L3-TRU-07](../controls/agent-controls.md#l3-tru-07-trustworthy-human-approvals) Trustworthy human approvals

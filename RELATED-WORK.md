@@ -1,6 +1,6 @@
 # Related work and positioning
 
-Preliminary reference review, 30 November 2026. This is not a systematic literature review or a novelty claim. The framework intentionally builds on established assurance, V&V, requirements, testing and governance practices. Its intended contribution is a practical, risk-adaptive implementation for independent software assurance in the AI-assisted development era.
+Preliminary reference review, 30 November 2026. This is not a systematic literature review or a novelty claim. The framework intentionally builds on established assurance, verification and validation (V&V), requirements, testing and governance practices. Its intended contribution is a practical, risk-adaptive implementation for independent software assurance in the AI-assisted development era.
 
 ## Established approaches
 
@@ -9,14 +9,47 @@ Preliminary reference review, 30 November 2026. This is not a systematic literat
 | [ISO/IEC/IEEE 15026-2:2022](https://www.iso.org/standard/80625.html) | Assurance case structure and meaning | Make claims, arguments, assumptions, evidence and counterevidence the central artifact; assess applicability before claiming conformance. |
 | [OMG SACM 2.3](https://www.omg.org/spec/SACM/2.3) | Machine-readable assurance case metamodel | Evaluate a compatible representation/export before inventing a bespoke graph schema. |
 | [NIST OSCAL](https://pages.nist.gov/OSCAL/learn/concepts/layer/) | Machine-readable controls, selection, assessment and results | Evaluate catalogue/profile/evidence mapping, particularly assessment results; do not assume security-specific models cover all product and scientific assurance without adaptation. |
-| [NASA software assurance and IV&V](https://sma.nasa.gov/sma-disciplines/software-assurance-and-software-safety), [AI-related assurance guidance](https://swehb.nasa.gov/spaces/SWEHBVD/pages/184320002/8.25%2B-%2BSuper%2BIntelligence%2BAnd%2BSoftware%2BAssurance) | Lifecycle assurance, independent V&V, AI-system-specific evaluation and risk | Adopt independent challenge, lifecycle evidence, uncertainty and risk-proportionate tailoring. NASA guidance is an institutional precedent, not a certification target for ordinary products. |
+| [NASA software assurance and IV&V](https://sma.nasa.gov/sma-disciplines/software-assurance-and-software-safety), [AI-related assurance guidance](https://swehb.nasa.gov/spaces/SWEHBVD/pages/184320002/8.25%2B-%2BSuper%2BIntelligence%2BAnd%2BSoftware%2BAssurance) | Lifecycle assurance, independent verification and validation (IV&V), AI-system-specific evaluation and risk | Adopt independent challenge, lifecycle evidence, uncertainty and risk-proportionate tailoring. NASA guidance is an institutional precedent, not a certification target for ordinary products. |
 | [MITRE AI Assurance (2024)](https://www.mitre.org/news-insights/publication/ai-assurance-repeatable-process-assuring-ai-enabled-systems) | Lifecycle risk assessment for AI-enabled systems | Integrate risk, validation, monitoring and change; distinguish product AI assurance from assurance using AI. |
-| [AMLAS, University of York](https://www.york.ac.uk/assuring-autonomy/guidance/amlas/) | ML safety assurance in autonomous systems | Adopt relevant model assurance case and independent validation principles, not an inappropriate safety-critical certification burden. |
+| [AMLAS (Assurance of Machine Learning for use in Autonomous Systems), University of York](https://www.york.ac.uk/assuring-autonomy/guidance/amlas/) | ML safety assurance in autonomous systems | Adopt relevant model assurance case and independent validation principles, not an inappropriate safety-critical certification burden. |
 | [CMU SEI compositional assurance](https://sei.cmu.edu/annual-reviews/2024-research-review/towards-compositional-assurance-of-large-scale-systems/) | Composition of interacting assurance analyses | Explicitly reason about unit and interface claims, assumptions and emergent behaviour. |
-| [TMMi](https://www.tmmi.org/tmmi-model/) | Test process maturity | Distinguish testing maturity from product conformance and evidence coverage; do not present this framework's maturity scale as TMMi certification. |
+| [TMMi (Test Maturity Model integration)](https://www.tmmi.org/tmmi-model/) | Test process maturity | Distinguish the maturity of a testing process from product conformance and evidence coverage. The framework has no maturity scale of its own; a maturity model is listed as future research on the [roadmap](ROADMAP.md). |
 | [GitHub Spec Kit](https://github.github.com/spec-kit/index.html) | Specification-driven development and agentic SDLC | Consume specifications and traceability rather than duplicate feature development. |
 
-BMAD, HVE Core and other agentic development methods may be complementary; their detailed current coverage remains to be assessed. GSN is a useful notation for goal/argument/evidence structures; evaluate the current community standard alongside SACM and ISO/IEC/IEEE 15026 before adopting a formal representation.
+Agentic development methods such as BMAD and HVE Core (both project names) may be complementary; their detailed current coverage remains to be assessed. GSN (Goal Structuring Notation) is a useful notation for goal/argument/evidence structures; evaluate the current community standard alongside SACM and ISO/IEC/IEEE 15026 before adopting a formal representation.
+
+## Agent guardrail sources
+
+Sources behind the [agent controls](controls/agent-controls.md). "Reviewed" means the named version was read in full and is cited by page in the controls and the [OWASP coverage appendix](controls/agent-controls-owasp.md); the [standards map](standards/README.md#agent-security-references) has the links. "Partly reviewed" means the specification and the files cited were read, not the whole repository; only those files are relied on. "Located, not reviewed" means the source was found by search but its primary text could not be read when this list was made: nothing in the framework relies on its content, and it must be read before it is cited.
+
+| Source | Publisher | Status |
+|---|---|---|
+| Top 10 for Agentic Applications 2026 | OWASP | reviewed (version 12.6) |
+| Agentic AI – Threats and Mitigations | OWASP | reviewed (version 1.1) |
+| Securing Agentic Applications V2, A Builder & Defender's Guide | OWASP | reviewed (version 2.0) |
+| A Practical Guide for Secure MCP Server Development | OWASP | reviewed (version 1.0) |
+| AIUC-1 Crosswalk to the Top 10 for Agentic Applications | OWASP | reviewed (version 1.0) |
+| Agent Control Standard (ACS) | OWASP | partly reviewed (release 0.1.5, commit e2c7819; specification and selected files) |
+| State of Agentic AI Security and Governance | OWASP | reviewed (version 2.01) |
+| Agents Rule of Two (session composition guidance) | Meta | located, not reviewed |
+| The lethal trifecta (essay on agent data exfiltration) | independent developer blog | located, not reviewed |
+| CaMeL (research paper on prompt-injection defence) | Google DeepMind | located, not reviewed |
+| FIDES (research paper on information-flow control for agents) | Microsoft Research | located, not reviewed |
+| Design Patterns for Securing LLM Agents against Prompt Injections (research paper) | academic authors | located, not reviewed |
+| Google's approach for secure AI agents (paper) | Google | located, not reviewed |
+| Practices for Governing Agentic AI Systems (paper) | OpenAI | located, not reviewed |
+| Taxonomy of failure modes in agentic AI systems | Microsoft AI Red Team | located, not reviewed |
+| Entra Agent ID (product documentation) | Microsoft | located, not reviewed |
+| Agentic Identity and Access Management (framework) | Coalition for Secure AI (CoSAI) | located, not reviewed |
+| Security best practices (section of the MCP specification) | Model Context Protocol project | located, not reviewed |
+| Agent authentication and authorisation drafts (Internet-Drafts) | IETF | located, not reviewed |
+| The Attacker Moves Second (research paper on adaptive attacks) | academic authors | located, not reviewed |
+| Agent hijacking evaluations (research blog) | NIST Center for AI Standards and Innovation (CAISI) | located, not reviewed |
+| ATLAS (adversarial threat knowledge base) | MITRE | located, not reviewed |
+| Model AI Governance Framework for Agentic AI | Infocomm Media Development Authority (IMDA), Singapore | located, not reviewed |
+| TS 104 223 and EN 304 223 (AI security requirements) | ETSI | located, not reviewed |
+| Layers of protection analysis (process-safety method, IEC 61511) | IEC | located, not reviewed |
+| STPA, system-theoretic process analysis (hazard analysis method) | MIT safety research | located, not reviewed |
 
 ## Positioning
 
@@ -26,4 +59,4 @@ Potential added value to test: independent cross-layer defect discovery across r
 
 ## Next review
 
-Perform a reproducible literature and open-source landscape review with search terms, inclusion criteria, dates, source versions and comparative criteria. Assess actual implemented functionality separately from published ambitions. Resolve OSCAL/SACM mapping in an ADR before committing to machine-readable schemas. See [standards map](standards/README.md).
+Perform a reproducible literature and open-source landscape review with search terms, inclusion criteria, dates, source versions and comparative criteria. Assess actual implemented functionality separately from published ambitions. Resolve the mapping to OSCAL and SACM in an architecture decision record (ADR) before committing to machine-readable schemas. See [standards map](standards/README.md).

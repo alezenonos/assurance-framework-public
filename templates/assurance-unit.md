@@ -1,7 +1,7 @@
 # Assurance unit <stable ID>
 - Name, type, scope and parent(s) or product links:
 - Intended responsibility, owner and criticality:
-- Exact repository revisions, paths, build/data/model/config/environment identifiers:
+- Version set: exact repository revisions and paths, and build, data, model, configuration and environment identifiers:
 - Inputs, outputs, approved semantic contract, failure states:
 - Assumptions and guarantees (with source and version):
 - Dependencies, consumers, trust boundaries, workflow links:
