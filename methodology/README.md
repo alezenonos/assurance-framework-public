@@ -1,43 +1,39 @@
 # Assessment and release methodology
 
+The [decision policy](decision-policy.md) defines how to decide whether each control applies, how to record and count results, and how the release decision is made. The [baseline by risk tier](baselines.md) says which controls to plan. Terms are listed in the [glossary](../GLOSSARY.md).
+
 ## Workflow
-1. Freeze assessment scope: repositories, commits, dependency contracts, data/model versions, deployment, intended use and changed paths.
-2. Derive applicable controls and risks, including adjacent and downstream paths. Select independent reference oracles and test coverage; document approvals and resource limits.
-3. Review specifications and architecture. Execute deterministic checks; then user journeys, domain/ML benchmarks and fault tests according to risk. Use synthetic data unless approved; do not perform destructive or paid tests without explicit permission.
-4. Record each result with method, revision, inputs, expected/actual, commands/artifacts, environment, independent reviewer, limitations and date. Label evidence with its class from the [decision policy](decision-policy.md): STATIC, ISOLATED, INTEGRATED, DEPLOYED or EXTERNAL.
-5. Classify issues by impact, probability, blast radius, detectability and evidence certainty. P0 critical/immediate, P1 high, P2 medium, P3 low. Severity and confidence are separate.
-6. Gate release: every planned critical instance must PASS with adequate fresh evidence; FAIL, PARTIAL, BLOCKED, NOT_ASSESSED or EXPIRED on any planned critical instance, REQUIRED or OPTIONAL, prevents approval. Noncritical exceptions require accountable owner, rationale, compensating controls, expiry and review. Critical blockers cannot be waived within this assurance decision. Independently approved scope changes require reassessment; see [decision policy](decision-policy.md).
-7. File reproducible findings in the owning repo, cross-link related producer/consumer defects, deduplicate, verify remediation and add regression. Never close a finding because a PR exists or CI is green.
-8. Monitor and reassess; review escaped defects to update controls and benchmarks.
+An assessment follows the eight steps of the [adoption guide](adoption.md#the-eight-steps): Authorize, Discover, Plan, Verify, Integrate, Challenge, Decide and Learn. That list is the only one; the notes below add detail to some steps.
+- **Discover:** freeze the assessment scope: repositories, commits, dependency contracts, data and model versions, deployment, intended use and changed paths. Together these exact versions are the release's version set.
+- **Plan:** the accountable owner chooses the risk tier; look up the baseline for it; derive the applicable control instances, including adjacent and downstream paths, and record which are critical. Select independent oracles and the evidence class each claim needs. Document approvals and resource limits.
+- **Verify:** review specifications and architecture. Run deterministic checks first, then user journeys, domain and model benchmarks and fault tests according to risk. Use synthetic data unless approved; do not run destructive or paid tests without explicit permission. Record each result with method, version set, inputs, expected and actual results, commands and artifacts, environment, independent reviewer, limitations, date and evidence class (STATIC, ISOLATED, INTEGRATED, DEPLOYED or EXTERNAL).
+- **Decide:** apply the decision policy's [release rules](decision-policy.md#3-release-rules). Every planned critical instance must PASS with adequate fresh evidence; FAIL, PARTIAL, BLOCKED, NOT_ASSESSED or EXPIRED on any planned critical instance, whether its control is REQUIRED or OPTIONAL, means BLOCK. Non-critical exceptions need an accountable owner, rationale, compensating controls, expiry and review. Critical blockers cannot be waived within this assurance decision; independently approved scope changes need reassessment.
+- **Learn:** file reproducible findings in the owning repository with their severity (P0 to P3, defined in the decision policy), cross-link related producer and consumer defects, remove duplicates, verify remediation and add a regression test. Never close a finding because a pull request exists or CI is green. Monitor, reassess, and review escaped defects to update controls and benchmarks.
 
 ## Status and reporting
-Use the statuses defined in the [decision policy](decision-policy.md): PASS, FAIL, PARTIAL, BLOCKED, NOT_ASSESSED, NOT_APPLICABLE (with justification), EXPIRED. Separate evidence strength from status. Use the [decision policy](decision-policy.md) for instance-level applicability, evidence/decisive coverage, demonstrated pass fraction and separate release decisions; disclose unknown and partial separately. No aggregate release approval. Maturity per domain 0 absent, 1 ad hoc, 2 repeatable, 3 defined, 4 measured, 5 optimizing. Maturity is independent of conformance. Report counts and denominators, not only percentages.
+Use the statuses defined in the decision policy: PASS, FAIL, PARTIAL, BLOCKED, NOT_ASSESSED, NOT_APPLICABLE (with justification) and EXPIRED. Record the evidence class separately from the status. Report unknown and partial results as their own counts, and report counts with their denominators (decision policy §4), not only percentages. Never approve a release from a total or an average.
 
 ## Risk-based triggers
-- Every relevant PR: L0 change review, L1 static/build, L2 cheap tests.
-- Critical UI/API change: L2 consumer contracts, L3 journeys and cross-channel assertions.
-- Source/data update: L4 data/semantic version gates, L2 integration, L6 alerts.
-- Model release: L4 locked independent evaluation and consumer compatibility, L5 rollout/rollback, L6 evidence.
-- Agent or tool change: L2 deterministic tool contracts, L3 journeys, L4 repeated evaluation and safety.
-- Infra/config change: L5 fault/recovery/security/capacity, L6 decision.
-- Periodic: L3 exploratory/human, L4 external/drift, L5 recovery/monitoring, L6 independent review.
+- Every relevant pull request: L0 change review, L1 static and build checks, L2 cheap tests.
+- Critical UI or API change: L2 consumer contracts, L3 journeys and cross-channel assertions.
+- Source or data update: L4 data and semantic version gates, L2 integration, L6 alerts.
+- Model release: L4 locked independent evaluation and consumer compatibility, L5 rollout and rollback, L6 evidence.
+- Agent or tool change: L2 deterministic tool contracts, L3 journeys, L4 repeated evaluation and safety, and the [agent controls](../controls/agent-controls.md) the change touches.
+- Infrastructure or configuration change: L5 fault, recovery, security and capacity, L6 decision.
+- Periodic: L3 exploratory and human testing, L4 external validation and drift, L5 recovery and monitoring, L6 independent review.
 
 ## Independence
-Implementation agents cannot approve their own material changes. Use independent specification, holdout data, reference code and reviewer. If independence unavailable, record residual risk and block if required. Test oracle must specify why its answer is correct. Synthetic fixtures verify behaviour, not real-world prevalence. Avoid post-hoc criteria and benchmark overfitting.
+Implementation agents cannot approve their own material changes. Use an independent specification, holdout data, reference code and reviewer. If independence is unavailable, record the residual risk and block if the policy requires it. A test oracle must say why its answer is correct. Synthetic fixtures verify behaviour, not real-world prevalence. Avoid post-hoc criteria and benchmark overfitting.
 
 ## Resource policy
-Prefer local deterministic runs, cache reusable artifacts, use change-based lightweight CI and scheduled low-cost monitoring. Broader suites may run locally in controlled environment, but release gate must verify their evidence corresponds to the candidate revision. No implicit deployment, spending, retraining or production stress.
+Prefer local deterministic runs, cache reusable artifacts, use change-based lightweight CI and scheduled low-cost monitoring. Broader suites may run locally in a controlled environment, but the release gate must verify that their evidence corresponds to the candidate. No implicit deployment, spending, retraining or production stress.
 
-## Meta-assurance
-Apply [assurance of assurance](meta-assurance.md) to material claims and their verification mechanisms, including negative controls and evidence invalidation.
+## Methods
+- [Meta-assurance](meta-assurance.md): check material claims and the mechanisms that verify them, including negative controls and evidence invalidation.
+- [Practice lessons](practice-lessons.md): learn from project guidance, configuration and open and closed issue history. Evidence of a documented policy is distinct from evidence of enforcement.
+- [Compositional assurance](compositional-assurance.md): plan local assessments, cross-unit contracts and independent system-level verification. No local pass implies that the whole product passes.
+- [Agent QA Protocol](agent-qa.md): how to test a system in which an AI model chooses tools or actions; the [agent controls](../controls/agent-controls.md) set its pass conditions.
+- [Assurance case](../ASSURANCE-CASE.md): the claim–argument–evidence structure for product conclusions, including counterevidence (defeaters) and explicit limitations.
 
-## Project evidence intake
-Use [practice lessons](practice-lessons.md) for project guidance, configuration and learning from open and closed issue history. Evidence of a documented policy is distinct from evidence of enforcement.
-
-## Compositional assessment
-Use [assurance units and dependency graphs](compositional-assurance.md) to plan local assessments, cross-unit contracts and independent system-level verification. No local pass implies overall product conformance.
-
-## Assurance case as central deliverable
-Use the [claim–argument–evidence architecture](../ASSURANCE-CASE.md) for product conclusions, including defeaters and explicit limitations.
 ## Adoption and specialization
 Use the [adoption guide](adoption.md), [baseline by risk tier](baselines.md), [technical playbook](../playbook/README.md) and [control map](../playbook/control-map.md). The [decision policy](decision-policy.md) is the proposed common interpretation of statuses, risks and gates.

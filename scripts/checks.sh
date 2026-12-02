@@ -7,7 +7,9 @@
 #
 #   quality  ruff, the checker's own tests (pytest) and shellcheck
 #   docs     scripts/check_docs.py: control IDs, links and anchors, code fences, YAML, baselines,
-#            control defaults
+#            control defaults (C or D), agent-control fields, compliance-claim wording, OWASP
+#            appendix Tables A and E, Table A against the controls' Sources, the glossary's control
+#            families and layers, and retired IDs
 #
 # Needs the tools in requirements-dev.txt (`pip install -r requirements-dev.txt`). pytest runs
 # as `python3 -m pytest` so the plugin and the interpreter cannot differ.

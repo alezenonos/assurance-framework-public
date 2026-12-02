@@ -1,18 +1,18 @@
 # Compositional assurance and scalable assessment
 
-Status: proposed v0.1 design. No graph discovery, orchestration, incremental engine or formal composition checker is implemented. The seven layers L0–L6 classify what is assessed; assurance units classify where. The framework is independent of repository layout, programming language, development method and product size. Cost and coverage scale with risk and complexity; arbitrary size is a design goal, not a demonstrated capability.
+Status: proposed v0.2 design. No graph discovery, orchestration, incremental engine or formal composition checker is implemented. The seven layers L0–L6 classify what is assessed; assurance units classify where. The framework is independent of repository layout, programming language, development method and product size. Cost and coverage scale with risk and complexity; arbitrary size is a design goal, not a demonstrated capability.
 
 ## 1. Assurance unit (AU)
 
-An AU is a coherent, independently assessable scope with an explicit objective, inputs/outputs, owned responsibilities, assumptions, guarantees, risk, source/artifact references and dependencies. An AU can be a portfolio, product, subsystem, component, module, function, data pipeline, model, deployed artifact, interface or customer workflow. It can span multiple repositories. Do not equate file count with complexity or split production architecture simply to accommodate an auditor.
+An AU is a coherent, independently assessable scope (terms are in the [glossary](../GLOSSARY.md)) with an explicit objective, inputs/outputs, owned responsibilities, assumptions, guarantees, risk, source/artifact references and dependencies. An AU can be a portfolio, product, subsystem, component, module, function, data pipeline, model, deployed artifact, interface or customer workflow. It can span multiple repositories. Do not equate file count with complexity or split production architecture simply to accommodate an auditor.
 
-Use a containment hierarchy for reporting (product > subsystem > component > module as appropriate) and a separate typed dependency graph for runtime calls, data flows, build/package dependencies, shared policy/config, identity/trust boundaries, deployment and operational dependencies. Interfaces and workflows are first-class units even when they cross containment branches. Record shared units once; link rather than duplicate evidence. Model external services as bounded assumptions with evidence and contingency plans, not as implicitly verified components.
+Keep two maps. The first shows what contains what (product, subsystem, component, module) and is used for reporting. The second shows what depends on what, and labels each link by type: runtime call, data flow, build dependency, shared policy or configuration, identity or trust boundary, deployment or operational dependency. Interfaces and workflows are first-class units even when they cross containment branches. Record shared units once; link rather than duplicate evidence. Model external services as bounded assumptions with evidence and contingency plans, not as implicitly verified components.
 
 ## 2. Discover and plan (top-down)
 
 Establish intended use, product owners, repositories, pinned commits, deployment inventory, data/model/config versions, customer journeys, risk and permission scope. Read architecture documents, agent guidance, policy YAML, build/lock/deployment manifests, tests and open/closed issues as evidence; reconcile against actual source and runtime. Map entrypoints, critical data/control paths, trust boundaries, adapters and failure modes. Identify unknown/unavailable dependencies and gaps. Do not treat generated maps as authoritative before checking them.
 
-Select units by responsibility, cohesion, explicit contracts, shared dependencies and independently testable outcomes. Prefer complete functions/classes or cohesive flows rather than arbitrary token-sized chunks. Split units when complexity, review context, independent ownership or risk warrants; combine tiny units when overhead dominates. Estimate dependency fan-out, change size, criticality, statefulness, data sensitivity, testability and available budget, not just LOC. Record reasons for boundaries and any excluded paths. Every critical requirement and entrypoint needs mapped coverage or explicit gap.
+Select units by responsibility, cohesion, explicit contracts, shared dependencies and independently testable outcomes. Prefer complete functions/classes or cohesive flows rather than arbitrary token-sized chunks. Split units when complexity, review context, independent ownership or risk warrants; combine tiny units when overhead dominates. Estimate dependency fan-out, change size, criticality, statefulness, data sensitivity, testability and available budget, not just lines of code (LOC). Record reasons for boundaries and any excluded paths. Every critical requirement and entrypoint needs mapped coverage or explicit gap.
 
 ## 3. Assess locally (bottom-up)
 
@@ -26,7 +26,7 @@ Keep a separate top-down independent challenge of the whole system and important
 
 ## 5. Compose an assurance argument
 
-For each critical product claim, decompose into subclaims linked to relevant units, contracts, workflows and evidence. Record argument, assumptions, context, counterevidence and residual risk. Every planned critical control instance must PASS at the appropriate scope and evidence freshness. Unit-level passes cannot compensate for a failed or unassessed required interface, system claim or critical control. A verified interface does not establish domain validity. Do not average maturity/conformance to approve release. Partial inventory, unavailable source/runtime, unresolved critical dependencies and budget limits must appear in the final report.
+For each critical product claim, decompose into subclaims linked to relevant units, contracts, workflows and evidence. Record argument, assumptions, context, counterevidence (defeaters) and residual risk. Every planned critical control instance must PASS for the scope the claim covers, with fresh evidence. Unit-level passes cannot compensate for a failed or unassessed required interface, system claim or critical control. A verified interface does not establish domain validity. Do not average results to approve release. Partial inventory, unavailable source/runtime, unresolved critical dependencies and budget limits must appear in the final report.
 
 Reuse evidence only if the actual behaviour surface, dependency guarantees, environment, data/model/config versions, oracle, policy and validity remain equivalent. Reassess transitive affected consumers and shared cross-cutting dependencies after a material change; use a conservative full relevant assessment when impact cannot be bounded. Preserve a periodic independent whole-product review to catch omissions and emergent risks. Record current inventory and coverage, not just percentage of checked files.
 
@@ -37,8 +37,8 @@ Reuse evidence only if the actual behaviour surface, dependency guarantees, envi
 | Small library or app | One product; a few critical modules, interfaces and journeys | One orchestrator/reviewer, lightweight local checks, integrated smoke |
 | Medium modular monolith | Product, domain modules, storage, integrations and workflows | Dependency-aware review batches; test module contracts and complete journeys |
 | Monorepo with many deployables | Product(s), packages, services, shared libraries and artifact versions | Graph from package/build/runtime boundaries; affected checks, exact integrated build |
-| Multi-repo product | Product manifest, independent repository versions, services and cross-repo contracts | Federated unit evidence and cross-repo integration/compatibility; pinned release vector |
-| Large enterprise/system of systems | Products, domains, shared platforms, external suppliers and critical workflows | Federated ownership, risk tiers, parallel units, scoped evidence reuse, independent system integration and portfolio governance |
+| Multi-repo product | Product manifest, independent repository versions, services and cross-repo contracts | Federated unit evidence and cross-repo integration/compatibility; pinned version set |
+| Large enterprise/system of systems | Products, domains, shared platforms, external suppliers and critical workflows | Federated ownership, one risk tier per product, parallel units, scoped evidence reuse, independent system integration and portfolio governance |
 
 No fixed unit size, LOC cap or universal review budget. Use a single lightweight manifest for small products; progressively expand only when necessary. Large products need explicit access, compute, budget, ownership, integration environments and evidence storage. A sampled audit is a sampled audit, not an exhaustive claim.
 
@@ -49,15 +49,15 @@ No fixed unit size, LOC cap or universal review budget. Use a single lightweight
 3. Specialized reviewers independently inspect and test units; emit structured claims/findings and evidence references, not ungrounded summaries.
 4. Integration reviewer assesses edge contracts and critical workflows; system reviewer tests emergent and cross-cutting risks.
 5. Evidence adjudicator resolves duplicate/conflicting findings, verifies source and test artifacts, invalidates stale/inapplicable evidence and exposes missing coverage.
-6. Deterministic policy gate checks mandatory controls; accountable human approves release/risk exceptions. No reviewer declares global success from a partial task.
+6. Deterministic policy gate checks the planned critical instances; accountable human approves the release and any risk exceptions. No reviewer declares global success from a partial task.
 
 Keep exact versioned source and evidence external to model context. Retrieve relevant code on demand; include complete logical units and callers/callees. Preserve shared decision records so parallel agents do not invent conflicting meanings. Budget and concurrency caps, retry limits and checkpoint/resume must be explicit. Stop safely with BLOCKED/NOT_ASSESSED if access or budget prevents completion.
 
 ## 8. Example: one product across two repositories (illustrative)
 
-Consider a hypothetical subscription billing product with one repository for the user interface and another for billing and entitlements. A subscription change crosses the UI request, gateway, billing service, account data and entitlement consumers. Independently validate the wire contract, canonical account identity, currency, effective date, rounding, authorization and customer interpretation. A new billing rule can invalidate a consumer contract without changing the frontend commit. Product readiness requires evidence for the integrated version set, not separate green repository badges.
+Take the smart-home oven from the [handbook](../handbook/first-assessment.md): one repository holds the app and its command service, another the oven firmware. A preheat request crosses the app, the command service, the oven-command contract and the firmware. Independently validate the contract, the home and appliance identity, temperature units, the firmware's limits and what the resident sees. A firmware change can break the command contract without any change to the app's code. Release readiness needs evidence for the integrated version set, not two separately green repositories.
 
-A hypothetical AI assistant similarly crosses an agent harness, provider adapters, client, authentication, retrieval and deployed artifact. Verify boundaries and end-to-end outcomes on exact versions. These are synthetic illustrations, not executed assessments.
+The assistant adds its own path: the agent harness, its model provider, the tools it may call (for the oven, reading its state only), authentication and the deployed build. Verify each boundary and the end-to-end outcome on exact versions. These are synthetic illustrations, not executed assessments.
 
 ## 9. References
 

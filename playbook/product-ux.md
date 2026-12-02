@@ -1,5 +1,6 @@
 # Product and UI/UX QA
-**Purpose:** people can achieve and understand the intended outcome. Applies to native, browser, mobile, conversational, machine-facing and report interfaces. Primary L3, linked L0/L2/L4/L5.
+**Purpose:** people can achieve and understand the intended outcome. Applies to native, browser, mobile, conversational, machine-facing and report interfaces. Primary layer: L3; linked to L0, L2, L4 and L5.
+**Controls covered:** L3-JRN-01, L3-ERR-02, L3-XCH-03, L3-UX-04, L3-CLAIM-05, L3-HUM-06, L3-TRU-07 (see the [control map](control-map.md)).
 **Inputs:** personas, risk, task goals, supported devices/OS/languages, design reference, approved claims, accessibility needs and independent expected outcomes.
 
 | Test family | Procedure / oracle | Evidence / acceptance |
@@ -14,4 +15,4 @@
 | Oversight | Representative human detects, corrects, overrides and escalates automation under realistic workload | Meaningful intervention, not rubber stamp; monitor automation bias |
 | Localization and performance | Dates, currencies, units, languages, timezones, responsiveness, large lists and truthful progress | Correct meaning and agreed user-facing latency |
 
-**Method:** exploratory charters, automated native/browser journeys, visual regression, manual accessibility, observed human usability. Synthetic personas broaden exploration but do not replace actual users. Tools: Playwright, axe-core, native frameworks, screen readers. **Metrics:** critical journey success, time/errors, critical misunderstanding, accessibility, responsiveness, optional SUS with sample/limitations. **Gate:** critical journeys, factual consistency, accessibility and meaningful intervention supported by evidence; no material misleading claim. References ISO 9241-210, [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Medical human factors require additional applicable evidence.
+**Method:** exploratory charters, automated native/browser journeys, visual regression, manual accessibility, observed human usability. Synthetic personas broaden exploration but do not replace actual users. Tools: Playwright, axe-core, native frameworks, screen readers. **Metrics:** critical journey success, time/errors, critical misunderstanding, accessibility, responsiveness, optional System Usability Scale (SUS) score with its sample and limitations. **Gate:** critical journeys, factual consistency, accessibility and meaningful intervention supported by evidence; no material misleading claim. References ISO 9241-210, [WCAG 2.2](https://www.w3.org/TR/WCAG22/). Medical human factors require additional applicable evidence.

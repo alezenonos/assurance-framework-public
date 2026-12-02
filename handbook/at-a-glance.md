@@ -10,11 +10,11 @@ An AI coding agent can generate a feature, tests and a convincing completion mes
 
 **Verification:** did we build it according to the agreed rules? **Validation:** does it solve the right problem? **Assurance:** what evidence justifies trust, and what uncertainty remains?
 
-## 2. Seven lenses on the same product
+## 2. Seven layers, seen as lenses on the same product
 
 ![Seven complementary assurance lenses](visuals/seven-lenses.svg)
 
-| Lens | Everyday question | Example |
+| Layer | Everyday question | Example |
 |---|---|---|
 | L0 — Specification | What does correct mean? | Agree whether a balance is available or booked. |
 | L1 — Engineering | Is it built properly? | Check dependencies and architecture. |
@@ -24,7 +24,7 @@ An AI coding agent can generate a feature, tests and a convincing completion mes
 | L5 — Production | Does it work under real conditions? | Recover from outages without losing transactions. |
 | L6 — Governance | Can we keep proving it? | Reassess when code, data, models or policies change. |
 
-These are complementary lenses, not steps that must be completed in sequence. Meta-assurance challenges the evidence at every layer. See [the seven-layer specification](../framework/README.md).
+The seven layers act as lenses on the same product. They are complementary, not steps that must be completed in sequence. Meta-assurance challenges the evidence at every layer. See [the seven-layer specification](../framework/README.md).
 
 ## 3. Two dimensions: what we check and where we check it
 
@@ -62,22 +62,23 @@ Use a sandbox or synthetic recipient, inspect the actual target state, validate 
 | Banking | Duplicate payment or unauthorized disclosure | Independent transaction and authorization checks, reconciliation, approved risk evidence |
 | Healthcare | Wrong patient or misleading prediction | Patient identity, independent clinical validation where applicable, safety and oversight evidence |
 
-The method is risk-proportionate: a small application can be high risk, a large product is not automatically critical. Banking and healthcare have additional obligations, qualified reviewers and approval requirements. This framework is not a certification or regulatory approval.
+The method is risk-proportionate: a small application can be high risk, and a large product is not automatically high risk. Banking and healthcare have additional obligations, qualified reviewers and approval requirements. This framework is not a certification or regulatory approval.
 
 ## 7. Choose your reading path
 
 | If you are... | Read next |
 |---|---|
 | A leader or product owner | [Full illustrated handbook](README.md), then [first assessment walkthrough](first-assessment.md) |
-| An engineer or QA specialist | [Technical playbook](../playbook/README.md), [control catalogue](../controls/README.md), [adoption guide](../methodology/adoption.md) |
-| Building an AI agent | [Agent QA Protocol](../methodology/agent-qa.md), [agentic profile](../profiles/agentic-systems.md) |
+| Looking up a term | [Glossary](../GLOSSARY.md) |
+| An engineer or QA specialist | [Technical playbook](../playbook/README.md), [control catalogue](../controls/README.md), [baseline by risk tier](../methodology/baselines.md), [adoption guide](../methodology/adoption.md) |
+| Building an AI agent | [Agent controls](../controls/agent-controls.md), [Agent QA Protocol](../methodology/agent-qa.md), [agentic profile](../profiles/agentic-systems.md), [baseline by risk tier](../methodology/baselines.md) |
 | A risk or compliance reviewer | [Decision policy](../methodology/decision-policy.md), [assurance case](../ASSURANCE-CASE.md), [regulated profiles](../profiles/regulated/README.md) |
-| Applying it for the first time | [First assessment walkthrough](first-assessment.md), [adoption guide](../methodology/adoption.md) |
+| Applying it for the first time | [First assessment walkthrough](first-assessment.md), [adoption guide](../methodology/adoption.md), [baseline by risk tier](../methodology/baselines.md) |
 | Challenging the framework itself | [Research agenda](../RESEARCH-AGENDA.md), [meta-assurance](../methodology/meta-assurance.md) |
 
-## 8. Original handbook visual index
+## 8. Where each picture is explained
 
-All nine concepts have dedicated SVG illustrations in the full handbook; this page is a companion, not a replacement.
+Each picture on this page is explained in a section of the full handbook; this page is a companion, not a replacement.
 
 | Visual | Handbook section |
 |---|---|

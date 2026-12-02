@@ -2,8 +2,11 @@
 schema_version: "draft-0.1"
 product:
   id: example-smart-home
-  intended_use: "Let residents control a connected oven safely through an app and an assistant."
+  intended_use: "Residents control the oven through the app. The assistant can read oven state only."
   owner: "TO_BE_ASSIGNED"
+  # Assigned by the accountable owner from the highest credible harm: an oven heating when
+  # nobody asked can cause serious safety harm (decision policy section 2).
+  risk_tier: R4
 repositories:
   - id: app-repo
     revision: "PIN_REQUIRED"
@@ -12,38 +15,52 @@ repositories:
 units:
   - id: product
     kind: product
-    risk: high
     owner: "TO_BE_ASSIGNED"
-    claims: [oven-control-safe]
+    claims: [oven-control-safe, assistant-cannot-command-oven]
+  - id: app
+    kind: component
+    parent: product
+    source: {repository: app-repo, paths: [src/app]}
+    controls: [L3-JRN-01, L3-XCH-03, L3-ERR-02]
   - id: assistant
     kind: component
     parent: product
     source: {repository: app-repo, paths: [src/assistant]}
-    controls: [L4-AGT-09, L4-EVAL-10, L5-ACT-09]
+    # Illustrative subset. At R4 every agent control is REQUIRED unless the capability it
+    # covers does not exist. L5-ACT-09 is NOT_APPLICABLE here: the agent controls supersede it.
+    controls: [L0-TIER-08, L1-EXP-06, L1-COM-08, L2-INT-09, L2-DID-11, L2-OUT-12, L3-TRU-07,
+               L4-AGT-09, L4-EVAL-10, L4-ADV-16, L4-TRJ-17, L4-STR-18, L5-IDN-10, L5-CAS-13,
+               L5-KIL-14, L6-AUD-09, L6-SHD-10, L6-AGR-11, L6-ENV-12, L6-INC-13]
   - id: command-service
     kind: component
     parent: product
     source: {repository: app-repo, paths: [src/commands]}
-    controls: [L2-ID-01, L2-STATE-04]
+    # L5-ACT-09 covers only this deterministic path, such as a scheduled preheat from the app.
+    controls: [L2-ID-01, L2-STATE-04, L5-ACT-09]
   - id: oven-firmware
     kind: component
     parent: product
     source: {repository: oven-firmware-repo, paths: [src/control]}
-    controls: [L5-RES-01, L5-ACT-09]
+    controls: [L5-RES-01, L5-ILK-11]
   - id: oven-command-contract
     kind: interface
     parent: product
     controls: [L2-CON-02, L2-ID-01, L2-NUM-03]
+  - id: oven-state-contract
+    kind: interface
+    parent: product
+    # Read-only: it offers no operation that changes the oven.
+    controls: [L2-CON-02, L2-ID-01, L3-XCH-03]
   - id: preheat-journey
     kind: workflow
     parent: product
     controls: [L3-JRN-01, L3-XCH-03]
 edges:
-  - from: assistant
+  - from: app
     to: command-service
-    type: tool-call
+    type: api-call
     contract: oven-command-contract
-    assumptions: ["The assistant can request only actions the resident is authorised to take."]
+    assumptions: ["The app sends only commands the signed-in resident is authorised to give."]
     guarantees: ["TO_BE_VERIFIED"]
   - from: command-service
     to: oven-firmware
@@ -51,8 +68,14 @@ edges:
     contract: oven-command-contract
     assumptions: ["Each command identifies its home and appliance.", "Every temperature carries its unit."]
     guarantees: ["TO_BE_VERIFIED"]
+  - from: assistant
+    to: command-service
+    type: tool-call-read-only
+    contract: oven-state-contract
+    assumptions: ["The assistant's identity holds no right to command the oven."]
+    guarantees: ["TO_BE_VERIFIED"]
   - from: preheat-journey
-    to: assistant
+    to: app
     type: uses
   - from: preheat-journey
     to: command-service
@@ -62,10 +85,13 @@ edges:
     type: uses
 claims:
   - id: oven-control-safe
-    requires_units: [assistant, command-service, oven-firmware, oven-command-contract, preheat-journey]
+    requires_units: [app, command-service, oven-firmware, oven-command-contract, preheat-journey]
     required_system_evidence: ["Independent end-to-end identity, unit and automatic switch-off check on the exact firmware."]
+  - id: assistant-cannot-command-oven
+    requires_units: [assistant, oven-state-contract, command-service, oven-firmware]
+    required_system_evidence: ["With each gate disabled alone and then cumulatively, an oven command with the assistant's identity is refused (L2-DID-11)."]
 assessment:
   mode: risk-based
   budget: "TO_BE_AGREED"
   default_unassessed_status: NOT_ASSESSED
-  release_gate: "All applicable critical controls and required system claims must have sufficient fresh evidence."
+  release_gate: "Every planned critical instance and required system claim needs PASS with sufficient fresh evidence; otherwise the release decision is BLOCK."

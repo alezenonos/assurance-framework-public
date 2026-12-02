@@ -1,5 +1,6 @@
 # Data QA
-**Purpose:** establish suitability, meaning and lawful use through the lifecycle. Primary L4A/B, L0/L2/L5/L6. Schema validity does not prove truth.
+**Purpose:** establish suitability, meaning and lawful use through the lifecycle. Primary layers: L4A (data quality) and L4B (domain assurance); also L0, L2, L5 and L6. Schema validity does not prove truth.
+**Controls covered:** L4-DAT-01, L4-DAT-02, L4-DAT-03, L4-COV-04, L4-DER-11 (see the [control map](control-map.md)).
 **Inputs:** source inventory, owners, authority, permitted use/retention, population, ID/unit/time definitions, source precedence, transformations, lineage, quality targets and consumer contracts. Use approved synthetic or sanitized fixtures.
 
 | Dimension | Test procedure / oracle | Acceptance evidence |

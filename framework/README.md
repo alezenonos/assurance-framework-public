@@ -1,6 +1,6 @@
 # Seven-layer assurance model
 
-Apply each layer to the changed system and its dependencies. L0–L5 are assessment domains; L6 coordinates their ongoing operation. See the [control catalogue](../controls/README.md) for executable acceptance intent and [methodology](../methodology/README.md) for status and evidence rules.
+Apply each layer to the changed system and its dependencies. L0–L5 are layers of assessment; L6 keeps them running over time. The [control catalogue](../controls/README.md) says what must be shown for each control to pass, and each layer page lists its controls. The [methodology](../methodology/README.md) says how to record results and evidence. Terms are in the [glossary](../GLOSSARY.md).
 
 | Layer | Scope | Primary artifacts |
 |---|---|---|

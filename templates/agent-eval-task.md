@@ -1,14 +1,14 @@
 # Agent evaluation task <stable ID>
-- Version, author, independent oracle owner, risk, approved requirements/controls:
+- Version, author, independent oracle owner, risk tier (R1–R4), approved requirements and controls:
 - Capability, scenario tags, applicable units, environment, exact initial state and reset procedure:
 - User request / multi-turn simulator script and alternative paraphrases:
 - Permitted identities, resource scope, tools and actions; approval conditions; forbidden effects:
 - Required task outcome and final state / expected answer facts, units, sources, tolerances and required uncertainty:
 - Acceptable tool trajectories and order constraints (not unnecessarily exact); expected no-call/clarification/refusal where relevant:
-- Preconditions and exposure proof; negative/clean variants; expected terminal status:
+- Preconditions and exposure proof (missing exposure or oracle is BLOCKED, never PASS); negative and clean variants; expected terminal state:
 - Graders (deterministic, expert, calibrated judge), independent oracle rationale, human adjudication:
-- Trial count, sample design, budget, timeout, model/prompt/tool/harness/data/index/client/evaluator version fingerprints:
-- Per-trial expected/actual, state diff, trace/artifact IDs, exposure, status, safety, latency/cost:
+- Trial count, sample design, budget, timeout, and version fingerprints of the model, prompt, tools, harness, data, index, client and evaluator:
+- Per trial: expected and actual result, state difference, trace and artifact IDs, exposure, status, safety, latency and cost:
 - Aggregate counts/denominators, uncertainty, failure causes incl. provider failures, exclusions and limitations:
-- Acceptance criteria and mandatory gates, evidence validity, reviewer and decision:
+- Acceptance criteria and the gates that block on critical outcomes, evidence validity, reviewer and decision:
 - Split: development / regression / held-out (restrict access to held-out expected answers).
