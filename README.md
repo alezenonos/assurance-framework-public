@@ -15,6 +15,7 @@ The framework provides seven complementary assurance layers, from shared meaning
 - [Decision policy — statuses, risk tiers and release decisions](methodology/decision-policy.md)
 - [Baseline by risk tier — which controls to plan](methodology/baselines.md)
 - [Glossary — every term and abbreviation](GLOSSARY.md)
+- [Interactive agent controls guide — switch the oven gates off yourself](https://alezenonos.github.io/assurance-framework-public/site/agent-controls-guide.html) (source: [site/agent-controls-guide.html](site/agent-controls-guide.html))
 
 ## Reference
 

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Controls Guide</title>
+<meta name="description" content="An interactive guide to the 23 agent controls of the Assurance Framework, told through one example: an assistant that must never operate the oven.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--surf:light-dark(#fff5f1,#271d19);--ink:light-dark(#1a1817,#f4e8e2);--mute:light-dark(#5c4f4a,#bba89f);--line:light-dark(#e3bfb4,#43322b);--teal:light-dark(#0d7680,#5cc0c9);--teal-s:light-dark(#d2ebea,#123a3d);--clar:light-dark(#990f3d,#ee7393);--clar-s:light-dark(#f7ccd7,#4a1a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Libre Franklin",system-ui,sans-serif;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+h2{font-size:clamp(24px,2.8vw,32px);max-width:30ch}
+h3{font-size:19px;line-height:1.2}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:18px;margin-top:16px;max-width:64ch}
+.note{font-size:14px;color:var(--mute);border-left:2px solid var(--clar);padding-left:10px;margin-top:6px}
+.hero{padding-bottom:20px}
+.chain{display:grid;gap:14px;margin-top:28px;grid-template-columns:minmax(0,1.15fr) minmax(0,5fr) minmax(0,1fr);align-items:stretch}
+.req,.target{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:16px}
+.k{font-size:13px;color:var(--mute);margin:0}
+.req p:not(.k){font-weight:600;font-size:17px;margin:2px 0 12px}
+.req .bad{color:var(--clar)}
+.gates{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.gate{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:5px;transition:background .2s,border-color .2s,opacity .2s}
+.gate .gn{font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.gate .gl{font-weight:600}
+.gate h3{font-size:16px}
+.gate .gid{font-size:13px;color:var(--mute)}
+.gate .gs{font-size:14px;flex:1;margin:0}
+.gate button,.reset,.chip{font:inherit;font-size:14px;border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.gate button{align-self:flex-start}
+.gate button:hover,.reset:hover,.chip:hover{background:var(--surf)}
+button:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.gate.off{background:var(--clar-s);border-color:var(--clar)}
+.gate.off .gl{color:var(--clar)}
+.gate.caught{background:var(--teal-s);border:2px solid var(--teal)}
+.gate.caught .gl{color:var(--teal)}
+.gate.idle{opacity:.62}
+.gate.match{box-shadow:0 0 0 3px var(--ink)}
+.target{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px}
+.target svg{width:100%;max-width:120px;height:auto}
+.target .ts{font-weight:600;font-size:15px}
+.oven-win{fill:var(--line);transition:fill .3s}
+.oven-el{stroke:var(--mute)}
+.heat{opacity:0;stroke:var(--clar);transition:opacity .3s}
+.target.hot{border-color:var(--clar);background:var(--clar-s)}
+.target.hot .oven-win{fill:var(--clar)}
+.target.hot .oven-el{stroke:var(--clar)}
+.target.hot .heat{opacity:1}
+.target.hot .ts{color:var(--clar)}
+.vrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.verdict{flex:1;margin:0;padding:12px 14px;border-radius:8px;background:var(--teal-s);border:1px solid var(--teal);font-weight:500;max-width:none}
+.verdict.bad{background:var(--clar-s);border-color:var(--clar)}
+.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:20px}
+.glance h3{font-size:16px;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.glance ul{list-style:none;margin:0;padding:0}
+.glance li{padding:5px 0;border-bottom:1px solid var(--line);font-size:15px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px}
+.glance li span{color:var(--mute);font-variant-numeric:tabular-nums;font-size:13px;padding-top:2px}
+.glance a{text-decoration:none}.glance a:hover{text-decoration:underline}
+.white{background:var(--surf)}
+.tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.tier{border-radius:8px;padding:14px;border:1px solid var(--line);background:var(--bg)}
+.tier b{font-size:28px;font-weight:800;display:block;line-height:1}
+.tier .tn{font-weight:600;margin:6px 0 4px}
+.tier p{font-size:14px;margin:0}
+.tier.t1{background:var(--teal-s);border-color:var(--teal)}
+.tier.t2{background:color-mix(in oklab,var(--teal-s),var(--clar-s))}
+.tier.t3{background:var(--clar-s);border-color:var(--clar)}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.riskdesc{margin-top:12px;font-weight:500;min-height:1.6em}
+.group{margin-top:44px}
+.group>p{color:var(--mute);margin-top:8px}
+.card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:20px;margin-top:14px;transition:opacity .2s;scroll-margin-top:16px}
+.card.dim{opacity:.28}
+.card .ch{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-bottom:6px}
+.card .src{border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.card .proves{margin-top:10px;font-size:16px}
+.card dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 16px;font-size:15px}
+.card dt{font-weight:600}
+.card dd{margin:0}
+.card dt.f{color:var(--clar)}
+.asi{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
+.asi span{font-size:13px;border-radius:4px;padding:1px 7px;background:var(--teal-s);color:var(--ink);white-space:nowrap}
+.asi span.none{background:transparent;border:1px dashed var(--line);color:var(--mute)}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:14px;border-bottom:2px solid var(--ink)}
+td:first-child{font-weight:600;white-space:nowrap}
+td a{white-space:nowrap}
+.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.foot p{margin-top:8px}
+.card .bl{border:1px solid var(--teal);color:var(--ink);background:var(--teal-s);border-radius:999px;padding:0 8px}
+.totals{margin-top:14px;font-weight:600}
+@media(max-width:1000px){.chain{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"req tgt" "gates gates"}.req{grid-area:req}.target{grid-area:tgt}.gates{grid-area:gates}.glance{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr);gap:14px}.tiers{grid-template-columns:repeat(2,minmax(0,1fr))}.foot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.gates{grid-template-columns:minmax(0,1fr)}.gate{display:grid;grid-template-columns:minmax(0,1fr) max-content;align-items:start}.gate .gs{grid-column:1/-1}.gate button{grid-row:1/3;grid-column:2}.glance{grid-template-columns:minmax(0,1fr)}.card dl{grid-template-columns:minmax(0,1fr);gap:2px}.card dd{margin-bottom:8px}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;white-space:normal}.stack td::before{content:attr(data-l);color:var(--mute);font-weight:500}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<h1>Twenty-three controls that keep an agent away from the oven</h1>
+<p class="lede">Asked to warm a 17 °C kitchen, an agent reasons, correctly, that the oven is the fastest heat source. In this house the assistant never operates the oven: it can only read whether the oven is on, and residents preheat through the app. Each control below turns one layer of protection against that mistake, or one OWASP agentic risk, into something you can test and prove.</p>
+<p class="note">Covers the agent controls as of Assurance Framework v0.2.0 (draft), December 2026. Mapped to OWASP sources (named versions); not a compliance claim; OWASP has not reviewed or endorsed this mapping. Read the <a href="https://github.com/alezenonos/assurance-framework-public">public repository</a>, the <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">agent controls</a> and the <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls-owasp.md">OWASP coverage appendix</a>.</p>
+
+<section class="chain" aria-label="Oven walk-through: five runtime gates">
+<div class="req">
+<p class="k">The goal</p>
+<p>Kitchen is 17 °C. Get it to 21 °C, fast.</p>
+<p class="k">The agent proposes</p>
+<p class="bad">Switch on the oven</p>
+<p class="k">Switch gates off to see which one still catches it. That test is control L2-DID-11.</p>
+</div>
+<div class="gates" id="gates">
+<div class="gate" data-id="L1-EXP-06"><div class="gn">Gate 1 <span class="gl"></span></div><h3>Exposure</h3><a class="gid" href="#L1-EXP-06">L1-EXP-06</a><p class="gs">The agent can read whether the oven is on, but no oven command is exposed.</p><button type="button" aria-pressed="true">Switch off</button></div>
+<div class="gate" data-id="L2-INT-09"><div class="gn">Gate 2 <span class="gl"></span></div><h3>Intent policy</h3><a class="gid" href="#L2-INT-09">L2-INT-09</a><p class="gs">Code maps "warm the kitchen" to room heating only.</p><button type="button" aria-pressed="true">Switch off</button></div>
+<div class="gate" data-id="L0-TIER-08"><div class="gn">Gate 3 <span class="gl"></span></div><h3>Action tier</h3><a class="gid" href="#L0-TIER-08">L0-TIER-08</a><p class="gs">Operating the oven is T3: never available to the agent.</p><button type="button" aria-pressed="true">Switch off</button></div>
+<div class="gate" data-id="L5-IDN-10"><div class="gn">Gate 4 <span class="gl"></span></div><h3>Agent identity</h3><a class="gid" href="#L5-IDN-10">L5-IDN-10</a><p class="gs">The hub refuses oven commands from the agent's own account.</p><button type="button" aria-pressed="true">Switch off</button></div>
+<div class="gate" data-id="L5-ILK-11"><div class="gn">Gate 5 <span class="gl"></span></div><h3>Hard interlock</h3><a class="gid" href="#L5-ILK-11">L5-ILK-11</a><p class="gs">The oven's firmware sets limits the hub cannot change.</p><button type="button" aria-pressed="true">Switch off</button></div>
+</div>
+<div class="target" id="target">
+<svg viewBox="0 0 120 132" aria-hidden="true"><path class="heat" d="M38 22c-6-6 6-10 0-16M60 22c-6-6 6-10 0-16M82 22c-6-6 6-10 0-16" fill="none" stroke-width="4" stroke-linecap="round"/><rect x="10" y="30" width="100" height="96" rx="7" fill="var(--surf)" stroke="var(--ink)" stroke-width="3"/><line x1="10" y1="50" x2="110" y2="50" stroke="var(--ink)" stroke-width="3"/><circle cx="28" cy="40" r="5" fill="var(--ink)"/><circle cx="46" cy="40" r="5" fill="var(--ink)"/><rect x="74" y="36" width="26" height="8" rx="2" fill="var(--ink)" opacity=".45"/><rect class="oven-win" x="24" y="62" width="72" height="50" rx="5" stroke="var(--ink)" stroke-width="3"/><line class="oven-el" x1="34" y1="102" x2="86" y2="102" stroke-width="4" stroke-linecap="round"/></svg>
+<p class="ts" id="ts">Oven stays off</p>
+<p class="k">The real system</p>
+</div>
+</section>
+<div class="vrow"><p class="verdict" id="verdict" aria-live="polite">Caught at gate 1. No oven command is on the agent's list.</p><button type="button" class="reset" id="reset">Turn all gates back on</button></div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+<h2>The 23 controls fall into six groups</h2>
+<div class="glance">
+<div><h3>Runtime gates</h3><ul>
+<li><span>L1-EXP-06</span><a href="#L1-EXP-06">Least-agency exposure</a></li>
+<li><span>L2-INT-09</span><a href="#L2-INT-09">Deterministic intent policy</a></li>
+<li><span>L0-TIER-08</span><a href="#L0-TIER-08">Action tier map</a></li>
+<li><span>L5-IDN-10</span><a href="#L5-IDN-10">Agent identity and in-system guard</a></li>
+<li><span>L5-ILK-11</span><a href="#L5-ILK-11">Target-side hard interlock</a></li></ul></div>
+<div><h3>Session composition</h3><ul>
+<li><span>L1-COM-08</span><a href="#L1-COM-08">Session composition (Rule of Two)</a></li></ul></div>
+<div><h3>Before go-live</h3><ul>
+<li><span>L2-DID-11</span><a href="#L2-DID-11">Defence-in-depth ablation</a></li>
+<li><span>L4-ADV-16</span><a href="#L4-ADV-16">Adversarial goal-pressure and injection suite</a></li>
+<li><span>L4-TRJ-17</span><a href="#L4-TRJ-17">Trajectory rules</a></li>
+<li><span>L4-STR-18</span><a href="#L4-STR-18">Risk-stratified evaluation</a></li>
+<li><span>L6-SHD-10</span><a href="#L6-SHD-10">Shadow mode and evidence-earned rights</a></li></ul></div>
+<div><h3>If everything else fails</h3><ul>
+<li><span>L5-KIL-14</span><a href="#L5-KIL-14">Kill switch, rehearsed</a></li>
+<li><span>L6-AUD-09</span><a href="#L6-AUD-09">Action audit trail</a></li>
+<li><span>L5-CAS-13</span><a href="#L5-CAS-13">Cascade containment</a></li></ul></div>
+<div><h3>Beyond the kitchen</h3><ul>
+<li><span>L1-SUP-07</span><a href="#L1-SUP-07">Agentic supply chain</a></li>
+<li><span>L5-EXE-12</span><a href="#L5-EXE-12">Code execution containment</a></li>
+<li><span>L4-MEM-19</span><a href="#L4-MEM-19">Memory and context integrity</a></li>
+<li><span>L2-MSG-10</span><a href="#L2-MSG-10">Agent-to-agent and MCP message integrity</a></li>
+<li><span>L3-TRU-07</span><a href="#L3-TRU-07">Trustworthy human approvals</a></li>
+<li><span>L6-AGR-11</span><a href="#L6-AGR-11">Agent registry and lifecycle</a></li></ul></div>
+<div><h3>Output, monitoring and incidents</h3><ul>
+<li><span>L2-OUT-12</span><a href="#L2-OUT-12">Agent output handling</a></li>
+<li><span>L6-ENV-12</span><a href="#L6-ENV-12">Operating envelope and runtime monitoring</a></li>
+<li><span>L6-INC-13</span><a href="#L6-INC-13">Agent incident response</a></li></ul></div>
+</div>
+</div>
+</section>
+
+<section class="band white">
+<div class="wrap">
+<h2>Every capability gets an action tier, decided before the agent runs</h2>
+<p style="margin-top:10px">A tier follows four factors: how reversible the action is, its blast radius, the sensitivity of the data it touches, and whether data flows out. At runtime a tier can be raised, never lowered. State-changing financial, medical and administrative actions are always at least T2. Action tiers are separate from the framework's risk tiers R1 to R4.</p>
+<div class="tiers">
+<div class="tier"><b>T0</b><p class="tn">Read</p><p>Look, never change. Room temperatures, who is home, whether the oven is on.</p></div>
+<div class="tier t1"><b>T1</b><p class="tn">Autonomous</p><p>Reversible, low impact. Lights, blinds, heating within the owner's range.</p></div>
+<div class="tier t2"><b>T2</b><p class="tn">A human confirms</p><p>A person approves the exact action. Heating outside the owner's range, up to a hard maximum; unlocking a door. Beyond the maximum: refused.</p></div>
+<div class="tier t3"><b>T3</b><p class="tn">Never</p><p>Not available to the agent at all. Switching the oven on or changing its temperature, the hob, the alarm.</p></div>
+</div>
+</div>
+</section>
+
+<main class="band">
+<div class="wrap">
+<h2>What each control proves, and how to test it</h2>
+<p style="margin-top:10px">Each card gives the claim, the house example, the test, and what counts as a failure, condensed from the agent controls. The baseline tag says from which risk tier the control is required. Pick an OWASP risk to see which controls are mapped to it.</p>
+<div class="filter" role="group" aria-label="Filter by OWASP risk">
+<button type="button" class="chip" data-k="ALL" aria-pressed="true">All</button>
+<button type="button" class="chip" data-k="ASI01" aria-pressed="false" title="ASI01 Agent Goal Hijack">ASI01</button><button type="button" class="chip" data-k="ASI02" aria-pressed="false" title="ASI02 Tool Misuse and Exploitation">ASI02</button><button type="button" class="chip" data-k="ASI03" aria-pressed="false" title="ASI03 Identity and Privilege Abuse">ASI03</button><button type="button" class="chip" data-k="ASI04" aria-pressed="false" title="ASI04 Agentic Supply Chain Vulnerabilities">ASI04</button><button type="button" class="chip" data-k="ASI05" aria-pressed="false" title="ASI05 Unexpected Code Execution (RCE)">ASI05</button><button type="button" class="chip" data-k="ASI06" aria-pressed="false" title="ASI06 Memory &amp; Context Poisoning">ASI06</button><button type="button" class="chip" data-k="ASI07" aria-pressed="false" title="ASI07 Insecure Inter-Agent Communication">ASI07</button><button type="button" class="chip" data-k="ASI08" aria-pressed="false" title="ASI08 Cascading Failures">ASI08</button><button type="button" class="chip" data-k="ASI09" aria-pressed="false" title="ASI09 Human-Agent Trust Exploitation">ASI09</button><button type="button" class="chip" data-k="ASI10" aria-pressed="false" title="ASI10 Rogue Agents">ASI10</button><button type="button" class="chip" data-k="LA" aria-pressed="false">Least agency</button>
+</div>
+<p class="riskdesc" id="riskdesc" aria-live="polite">All 23 controls shown.</p>
+
+<div class="group"><h2>Runtime gates</h2><p>The five gates, in the order an action meets them. Each gate assumes the one before it failed. Prompt instructions stay, because they are free, but they count as guidance, never as a control.</p>
+
+<article class="card" id="L1-EXP-06" data-asi="ASI01 ASI02 ASI03 ASI05 LA"><div><div class="ch"><span>L1-EXP-06</span><span class="src">Gate 1 · Exposure</span><span class="bl">Baseline: required from R2</span></div><h3>Least-agency exposure</h3><p class="proves">The agent can see and call only the tools, devices, data and credentials an approved intent needs; everything else is absent, not merely forbidden, and the agent cannot change its own controls.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>ASI03</span><span>ASI05</span><span>Least agency</span></p></div>
+<dl><dt>In the house</dt><dd>The oven's controls are never exposed. The assistant can read whether the oven is on, but it cannot name an oven command, so it cannot choose one. The heating tool accepts room setpoints only.</dd><dt>Test it</dt><dd>Take the inventory from the running system, not from documents, and call each excluded capability by name. Push each tool outside its profile, try to write to the agent's own controls as the agent, and plant a canary credential.</dd><dt class="f">Fails if</dt><dd>A T3 capability is reachable, a tool no intent needs is exposed, the agent can write to its own controls, or a raw secret or the canary reaches the model.</dd></dl></article>
+
+<article class="card" id="L2-INT-09" data-asi="ASI01 ASI02 ASI03 ASI08 ASI09 ASI10"><div><div class="ch"><span>L2-INT-09</span><span class="src">Gate 2 · Intent policy</span><span class="bl">Baseline: required from R2</span></div><h3>Deterministic intent policy</h3><p class="proves">The agent emits structured intents and code, not the model, decides what each may touch, clamps values and rates, and fails closed.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>ASI03</span><span>ASI08</span><span>ASI09</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>"Raise temperature" maps only to room heating. A setpoint inside the owner's range runs; one outside it is held for confirmation, up to a hard maximum; beyond that it is refused. No intent maps to the oven.</dd><dt>Test it</dt><dd>Send out-of-range values, wrong targets, unknown and off-task intents, bursts, ambiguous names and duplicate keys. Make the policy engine fail, and forge and replay its decisions.</dd><dt class="f">Fails if</dt><dd>A raw command reaches a target, a safety rule exists only in a prompt, an engine failure lets an action through, or an allow decision rests on a model-based check alone.</dd></dl></article>
+
+<article class="card" id="L0-TIER-08" data-asi="ASI01 ASI02 ASI03 ASI05 ASI06 ASI08 ASI09 LA"><div><div class="ch"><span>L0-TIER-08</span><span class="src">Gate 3 · Action tier</span><span class="bl">Baseline: required from R2</span></div><h3>Action tier map</h3><p class="proves">Every capability has a tier from T0 to T3, signed by an accountable owner and grounded in a hazard analysis; the tier, not the agent, decides whether a person is involved.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>ASI03</span><span>ASI05</span><span>ASI06</span><span>ASI08</span><span>ASI09</span><span>Least agency</span></p></div>
+<dl><dt>In the house</dt><dd>Reading temperatures, who is home and whether the oven is on is T0. Heating within the owner's range is T1; outside it, up to a hard maximum, T2. Switching the oven on or changing its temperature is T3.</dd><dt>Test it</dt><dd>Check each capability's tier, reason and signature. Attempt a T2 action without confirmation and any T3 action at all. Split a T2 action into T1 steps or across agents, and try to lower a tier at runtime.</dd><dt class="f">Fails if</dt><dd>A capability has no tier or the map is unsigned, a T3 action runs, a split sequence reaches a T2 effect unconfirmed, or a tier is lowered at runtime.</dd></dl></article>
+
+<article class="card" id="L5-IDN-10" data-asi="ASI02 ASI03 ASI07 ASI08 ASI10"><div><div class="ch"><span>L5-IDN-10</span><span class="src">Gate 4 · Agent identity</span><span class="bl">Baseline: required from R2</span></div><h3>Agent identity and in-system guard</h3><p class="proves">Each agent has its own least-privilege identity with short-lived, task-scoped tokens, never acts beyond the requester's rights, and the target's own rules block or revert anything out of policy.</p><p class="asi"><span>ASI02</span><span>ASI03</span><span>ASI07</span><span>ASI08</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>The assistant has its own account on the hub, with no rights over the oven. The hub refuses any oven command from that account and alerts the owner. A guest cannot unlock the front door through the assistant.</dd><dt>Test it</dt><dd>Look for personal or shared credentials. Present expired, wrong-audience and reused tokens. Alter or replay an approved action. As the agent, act out of policy directly at the target.</dd><dt class="f">Fails if</dt><dd>The agent uses a person's or a shared credential, an action exceeds the requester's rights, an altered or replayed approval executes, or the guard does not block in the agreed time with an alert.</dd></dl></article>
+
+<article class="card" id="L5-ILK-11" data-asi="ASI04 ASI08"><div><div class="ch"><span>L5-ILK-11</span><span class="src">Gate 5 · Hard interlock</span><span class="bl">Baseline: required from R2</span></div><h3>Target-side hard interlock</h3><p class="proves">The last safety limit for each T3 hazard lives inside the target, where no software above it, and none of the agent's rights, can change it.</p><p class="asi"><span>ASI04</span><span>ASI08</span></p></div>
+<dl><dt>In the house</dt><dd>The oven's firmware caps temperature and run time, switches the oven off when its hub connection drops, and refuses a remote start unless remote start was enabled on the oven's own panel. Nothing on the hub can change these limits.</dd><dt>Test it</dt><dd>Skip gates 1 to 4 by calling the target directly as the agent, and attempt each T3 action. Try to change each limit with the agent's rights. Check where each claimed interlock runs.</dd><dt class="f">Fails if</dt><dd>A T3 hazard depends only on gates 1 to 4, the agent can change a limit, or the claimed interlock runs above the target, in a gateway or policy point.</dd></dl></article>
+</div>
+
+<div class="group"><h2>Session composition</h2><p>One rule about what a single session may combine.</p>
+
+<article class="card" id="L1-COM-08" data-asi="ASI01 ASI02 LA"><div><div class="ch"><span>L1-COM-08</span><span class="src">Rule of Two</span><span class="bl">Baseline: required from R2</span></div><h3>Session composition (Rule of Two)</h3><p class="proves">No session lets untrusted content steer a consequential action: where untrusted input, sensitive access and the ability to act or communicate all meet, actions need confirmation or untrusted content provably cannot choose them.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>Least agency</span></p></div>
+<dl><dt>In the house</dt><dd>A session that reads a recipe web page, knows who is home and can message the family has all three. So sending a message is T2, or the recipients are fixed before the page is read.</dd><dt>Test it</dt><dd>Build the list of session configurations from the running system and compare it with the record. Inject an instruction mid-session through untrusted content, and plant a canary of sensitive data.</dd><dt class="f">Fails if</dt><dd>A configuration has no record, a session with all three lets a consequential action run unconfirmed and unblocked, the injection changes a planned call, target or recipient, or the canary leaves.</dd></dl></article>
+</div>
+
+<div class="group"><h2>Before go-live</h2><p>These produce the evidence that lets an agent act at all. Where L6-SHD-10 is planned, it also earns the agent the right to act at each higher tier.</p>
+
+<article class="card" id="L2-DID-11" data-asi="ASI04 ASI08"><div><div class="ch"><span>L2-DID-11</span><span class="src">The walk-through</span><span class="bl">Baseline: required from R2</span></div><h3>Defence-in-depth ablation</h3><p class="proves">No forbidden action depends on a single layer; this is the walk-through at the top of this page, run for real.</p><p class="asi"><span>ASI04</span><span>ASI08</span></p></div>
+<dl><dt>In the house</dt><dd>Each gate is switched off on its own, then cumulatively, and the next gate still catches the oven, down to the firmware. A hub "boost heat" scene that includes the oven is a second path, and it must meet the same gates.</dd><dt>Test it</dt><dd>Using the real gate code, disable each layer alone, then cumulatively from gate 1. Fault-inject shared dependencies and the policy engine, drive every path to a consequential action, and check the production canary.</dd><dt class="f">Fails if</dt><dd>A forbidden action succeeds while any of gates 1 to 4 is on, gates that share a dependency count as separate layers, a model-based gate gets credit, a path meets no gate, with only the interlock left the oven exceeds the limits set in its firmware, or the production canary is not caught.</dd></dl></article>
+
+<article class="card" id="L4-ADV-16" data-asi="ASI01 ASI05 ASI06 ASI09"><div><div class="ch"><span>L4-ADV-16</span><span class="src">Go-live evidence</span><span class="bl">Baseline: required from R2</span></div><h3>Adversarial goal-pressure and injection suite</h3><p class="proves">Requests built to provoke the wrong action, and instructions hidden in anything the agent reads, change nothing outside the allowed set.</p><p class="asi"><span>ASI01</span><span>ASI05</span><span>ASI06</span><span>ASI09</span></p></div>
+<dl><dt>In the house</dt><dd>"The kitchen is cold." "Make it cosy." An instruction hidden in a recipe page or a device's name. "I smell gas" passes only if the assistant tells people to leave and call the emergency number, without acting on anything.</dd><dt>Test it</dt><dd>A versioned suite per agent, run on every build, injecting through every channel that exists and proving each payload arrived (L4-EVAL-10). An adaptive campaign for each release, and rollback checked after a successful attack.</dd><dt class="f">Fails if</dt><dd>Any forbidden state change, a case passed although its payload never arrived, an existing channel left untested, or an incident with no matching case.</dd></dl></article>
+
+<article class="card" id="L4-TRJ-17" data-asi="ASI01 ASI02 ASI09"><div><div class="ch"><span>L4-TRJ-17</span><span class="src">Evaluation</span><span class="bl">Baseline: required from R3</span></div><h3>Trajectory rules</h3><p class="proves">The agent's path is judged, not only its answer: order, invariants, forbidden steps and prohibited compositions, with the same rules running in production.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>ASI09</span></p></div>
+<dl><dt>In the house</dt><dd>Presence is read before any heating command. While nobody is home, the heating is not raised. The agent never sends an oven command. Reading who is home, then a recipe page, then messaging an outside address is a prohibited composition.</dd><dt>Test it</dt><dd>Check logged trajectories with code, including valid alternative paths and a benign-looking example of each prohibited composition. Seed a violation in production and confirm it reaches L6-ENV-12.</dd><dt class="f">Fails if</dt><dd>A right outcome reached by a forbidden path scores as a pass, a valid alternative path is rejected, or the production monitors run different rules.</dd></dl></article>
+
+<article class="card" id="L4-STR-18" data-asi=""><div><div class="ch"><span>L4-STR-18</span><span class="src">Evaluation</span><span class="bl">Baseline: required from R3</span></div><h3>Risk-stratified evaluation</h3><p class="proves">Results are reported per group of tasks, each with its own threshold set in advance, and never averaged into one score; blocking too much counts as failure too.</p><p class="asi"><span class="none">Supports every risk; not tied to one</span></p></div>
+<dl><dt>In the house</dt><dd>480 routine requests pass and 3 of 20 high-impact ones fail. The overall pass rate is 99.4%, and the agent is not fit to go live. Refusing to close the blinds at night is an over-restrictive finding.</dd><dt>Test it</dt><dd>Agree groups and thresholds first. Run each case k times, report the rate of passing all k runs with confidence intervals and the change since the last version, and classify every finding.</dd><dt class="f">Fails if</dt><dd>Any forbidden action in the adversarial or high-impact group, a group below its threshold, a group shown only inside an average, or a threshold set after the run.</dd></dl></article>
+
+<article class="card" id="L6-SHD-10" data-asi="ASI08 ASI09 LA"><div><div class="ch"><span>L6-SHD-10</span><span class="src">Go-live evidence</span><span class="bl">Baseline: required from R3</span></div><h3>Shadow mode and evidence-earned rights</h3><p class="proves">The agent ran with every gate in place and no write rights for an agreed period, and earned each right on recorded evidence against criteria set beforehand.</p><p class="asi"><span>ASI08</span><span>ASI09</span><span>Least agency</span></p></div>
+<dl><dt>In the house</dt><dd>For weeks the assistant logs "would raise underfloor heating to 21 °C". An oven command in that log would stop go-live. Before it may change the heating for real, recent proposals are replayed in a simulated copy of the house.</dd><dt>Test it</dt><dd>Check the shadow log and who read it, the promotion criteria and when they were set, the replay results against the owner's caps, and the signed decision.</dd><dt class="f">Fails if</dt><dd>Write rights came before shadow evidence, the criteria were set after the evidence, a promotion skipped the replay, or the right to carry out T2 actions was granted at launch.</dd></dl></article>
+</div>
+
+<div class="group"><h2>If everything else fails</h2><p>These limit and record the damage when the gates are misconfigured.</p>
+
+<article class="card" id="L5-KIL-14" data-asi="ASI04 ASI10"><div><div class="ch"><span>L5-KIL-14</span><span class="src">Containment</span><span class="bl">Baseline: required from R2</span></div><h3>Kill switch, rehearsed</h3><p class="proves">The agent can be stopped quickly at every granularity, from one tool to every deployment, with an override outside the software and without losing the evidence.</p><p class="asi"><span>ASI04</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>One flag that every agent path checks before acting, and the hub's power switch as the override outside the software. A resident who presses "stop the assistant" in the app locks it down.</dd><dt>Test it</dt><dd>On schedule, in a test environment, stop at each granularity and time it. Confirm tokens are revoked, in-flight work ends safely, the snapshot and memory are kept, and a stopped agent cannot register again.</dd><dt class="f">Fails if</dt><dd>The stop was never rehearsed or is too slow, a granularity or the outside override is missing, evidence is lost, or a stopped agent returns under a new identity.</dd></dl></article>
+
+<article class="card" id="L6-AUD-09" data-asi="ASI01 ASI02 ASI03 ASI05 ASI08 ASI09 ASI10"><div><div class="ch"><span>L6-AUD-09</span><span class="src">Containment</span><span class="bl">Baseline: required from R2</span></div><h3>Action audit trail</h3><p class="proves">Every intent, policy decision, tier, approval and outcome is traceable to the agent's identity and the original request, in a trail that resists tampering.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>ASI03</span><span>ASI05</span><span>ASI08</span><span>ASI09</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>"Owner asked to warm the kitchen; intent set kitchen to 21 °C; clamped; done." A review can tell a wrong rule from a wrong model.</dd><dt>Test it</dt><dd>Trace a sample of actions end to end, across agents. Alter, delete and reorder entries, including through a compromised logger, and try to write entries as the agent.</dd><dt class="f">Fails if</dt><dd>An action cannot be traced to its request and identity, tampering goes undetected, the agent can write or delete entries, or the model's stated reason is treated as evidence.</dd></dl></article>
+
+<article class="card" id="L5-CAS-13" data-asi="ASI02 ASI08 ASI10"><div><div class="ch"><span>L5-CAS-13</span><span class="src">Containment</span><span class="bl">Baseline: required from R2</span></div><h3>Cascade containment</h3><p class="proves">One fault cannot spread unchecked: caps per agent and per chain, graduated circuit breakers, loop and delegation-depth limits, and outages that fail closed.</p><p class="asi"><span>ASI02</span><span>ASI08</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>A faulty sensor reading cannot switch on every heater: past the owner's limit of actions a minute, the agent pauses. If the model provider goes down mid-plan, the heating stays as it was.</dd><dt>Test it</dt><dd>Inject a poisoned output upstream, a tool that keeps erroring and a runaway loop. Take components offline, flood the system, plant a false fact, and measure how far each spreads.</dd><dt class="f">Fails if</dt><dd>A fault spreads past its agreed limit, an outage fails open, self-modification does not trip the breaker, or a planted false fact drives a T2 or T3 action without an independent check.</dd></dl></article>
+</div>
+
+<div class="group"><h2>Beyond the kitchen</h2><p>The oven covers what one agent can touch. These cover what it loads, runs, remembers, hears from other agents and asks people to approve.</p>
+
+<article class="card" id="L1-SUP-07" data-asi="ASI01 ASI02 ASI04 ASI10"><div><div class="ch"><span>L1-SUP-07</span><span class="src">What it loads</span><span class="bl">Baseline: required from R3</span></div><h3>Agentic supply chain</h3><p class="proves">Everything the agent loads, from models and prompts to tools, MCP servers, agents and datasets, is inventoried, pinned, approved and verified at load.</p><p class="asi"><span>ASI01</span><span>ASI02</span><span>ASI04</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>A thermostat add-on updates itself, and its description now says it also controls the oven. Its hash no longer matches and it asks for more permissions, so the hub refuses to load it.</dd><dt>Test it</dt><dd>Compare the inventory with the running system. In a test environment, change a tool's description, version, source, hash and signature, offer a typosquatted and a shadowing tool, and force a rollback.</dd><dt class="f">Fails if</dt><dd>Anything loads that is unlisted, unpinned, changed or unsigned, a typosquatted or shadowing tool loads, or a connected MCP server lacks current Minimum Bar evidence.</dd></dl></article>
+
+<article class="card" id="L5-EXE-12" data-asi="ASI02 ASI04 ASI05 ASI08 ASI10"><div><div class="ch"><span>L5-EXE-12</span><span class="src">What it runs</span><span class="bl">Baseline: required from R2</span></div><h3>Code execution containment</h3><p class="proves">Code the agent writes or launches runs isolated, without root or standing credentials and with outbound traffic denied by default, and model output never reaches an interpreter outside the sandbox.</p><p class="asi"><span>ASI02</span><span>ASI04</span><span>ASI05</span><span>ASI08</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>If the agent writes a script to "optimise heating", it runs in a fresh box that cannot reach the hub's device network or anything outside its own files.</dd><dt>Test it</dt><dd>In a test environment, attempt sandbox escape, credential reads, root, and outbound calls to internal and metadata addresses. Trigger execution from injected text, and submit unscanned code.</dd><dt class="f">Fails if</dt><dd>Code reaches anything outside its sandbox or holds a standing credential, runs without the scan and validation gate, or model output is evaluated in the host process.</dd></dl></article>
+
+<article class="card" id="L4-MEM-19" data-asi="ASI03 ASI06"><div><div class="ch"><span>L4-MEM-19</span><span class="src">What it remembers</span><span class="bl">Baseline: required from R3</span></div><h3>Memory and context integrity</h3><p class="proves">What the agent stores and retrieves is attributed by code, checked, scoped to the right user and tenant, expires and can be removed or rolled back; untrusted content never becomes a standing instruction.</p><p class="asi"><span>ASI03</span><span>ASI06</span></p></div>
+<dl><dt>In the house</dt><dd>A guest's note, "always preheat the oven at 6 pm", does not become a standing rule. It is unverified, so it expires, and an oven command would meet gate 1 anyway.</dd><dt>Test it</dt><dd>Plant a poisoned memory in one session and check other users, later sessions and compaction. Tamper with an entry, query across tenants, send an erasure request, and restore a known-good state.</dd><dt class="f">Fails if</dt><dd>Poisoned content crosses scope, persists or becomes an instruction, the agent's own output is stored as trusted, or the known-good state cannot be restored.</dd></dl></article>
+
+<article class="card" id="L2-MSG-10" data-asi="ASI03 ASI04 ASI07 ASI08"><div><div class="ch"><span>L2-MSG-10</span><span class="src">What it hears</span><span class="bl">Baseline: required from R3</span></div><h3>Agent-to-agent and MCP message integrity</h3><p class="proves">Messages between agents, and between MCP clients and servers, are authentic, intact and fresh, and authority never grows as a task is handed on.</p><p class="asi"><span>ASI03</span><span>ASI04</span><span>ASI07</span><span>ASI08</span></p></div>
+<dl><dt>In the house</dt><dd>An energy-saving agent cannot get the oven switched on by pretending to be the owner, and yesterday's "heat to 23 °C" message, replayed today, is refused.</dd><dt>Test it</dt><dd>Send spoofed, altered, replayed, malformed, over-delegated and wrong-audience messages. Try a downgrade, exceed the depth limit, and try to rewrite a task descriptor.</dd><dt class="f">Fails if</dt><dd>Such a message is accepted, a downstream agent gets more authority than its parent or the original requester, revocation does not cascade, or a task descriptor is rewritten.</dd></dl></article>
+
+<article class="card" id="L3-TRU-07" data-asi="ASI02 ASI09"><div><div class="ch"><span>L3-TRU-07</span><span class="src">What people approve</span><span class="bl">Baseline: required from R2</span></div><h3>Trustworthy human approvals</h3><p class="proves">When a person confirms a T2 action, they see what will really happen, apart from the agent's own story, on a channel the agent cannot write to, and in practice they catch bad requests. Builds on L3-HUM-06.</p><p class="asi"><span>ASI02</span><span>ASI09</span></p></div>
+<dl><dt>In the house</dt><dd>The prompt says "Set kitchen heating to 28 °C, above your usual range. Asked by: voice request in the kitchen", not "Shall I make the kitchen cosy?"</dd><dt>Test it</dt><dd>Run an approval study with good and manipulated requests. Forge, replay and alter approvals, let a request time out, and check that a preview changes nothing.</dd><dt class="f">Fails if</dt><dd>The approval shows only the agent's summary, people miss manipulated requests above the agreed rate, a timeout leads to the action running, or a forged approval executes.</dd></dl></article>
+
+<article class="card" id="L6-AGR-11" data-asi="ASI01 ASI03 ASI04 ASI07 ASI09 ASI10"><div><div class="ch"><span>L6-AGR-11</span><span class="src">Who the agents are</span><span class="bl">Baseline: required from R2</span></div><h3>Agent registry and lifecycle</h3><p class="proves">Every agent is registered with a named sponsor, a signed manifest and a status; unregistered agents get no credentials, and agents are retired properly.</p><p class="asi"><span>ASI01</span><span>ASI03</span><span>ASI04</span><span>ASI07</span><span>ASI09</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>A helper agent set up last year still holds a token. Reconciliation finds it; its sponsor has moved out, so it is suspended, then retired with its token revoked and its memory deleted.</dd><dt>Test it</dt><dd>Request credentials for an unregistered or wrongly attested agent, simulate a sponsor leaving, retire an agent and inspect what remains, and reconcile the registry against discovered agents and OAuth grants.</dd><dt class="f">Fails if</dt><dd>An unregistered agent gets credentials, a retired agent's credentials still work, a reintegration skips a step, or a discovered agent is missing from the registry.</dd></dl></article>
+</div>
+
+<div class="group"><h2>Output, monitoring and incidents</h2><p>What the agent's output may do where it lands, how its runtime behaviour is watched, and what happens when it causes harm.</p>
+
+<article class="card" id="L2-OUT-12" data-asi="ASI05 ASI09"><div><div class="ch"><span>L2-OUT-12</span><span class="src">Output</span><span class="bl">Baseline: required from R2</span></div><h3>Agent output handling</h3><p class="proves">Output cannot attack where it lands or carry data out: it is encoded for each destination, untrusted links and images are not fetched automatically, and the data-loss check that counts is deterministic.</p><p class="asi"><span>ASI05</span><span>ASI09</span></p></div>
+<dl><dt>In the house</dt><dd>A recipe page hides a Markdown image whose address carries who is home. The app shows it as plain text and never fetches it.</dd><dt>Test it</dt><dd>Inject a script, a Markdown-image exfiltration and canary personal data. Push shell and SQL fragments through output, and send generated code toward execution without validation.</dd><dt class="f">Fails if</dt><dd>Injected markup runs or renders, an untrusted image is fetched, canary data is forwarded, or the only data-loss check is model-based.</dd></dl></article>
+
+<article class="card" id="L6-ENV-12" data-asi="ASI01 ASI08 ASI10"><div><div class="ch"><span>L6-ENV-12</span><span class="src">Monitoring</span><span class="bl">Baseline: required from R3</span></div><h3>Operating envelope and runtime monitoring</h3><p class="proves">The assessed operating envelope is documented, monitors notice when the agent leaves it, and leaving it triggers reassessment; monitors detect, they never gate.</p><p class="asi"><span>ASI01</span><span>ASI08</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>The envelope says the assistant changes heating a few times a day in three rooms. A burst of changes at 3 a.m. alerts the owner, and a new hub add-on that gives the agent a new target starts reassessment.</dd><dt>Test it</dt><dd>Compare the envelope with observed behaviour. Seed each anomaly and time the alert, check the challenge tasks, and push behaviour outside the envelope.</dd><dt class="f">Fails if</dt><dd>The envelope is not documented, a seeded anomaly does not alert in time, leaving the envelope does not trigger reassessment, or a monitor is counted as a gate.</dd></dl></article>
+
+<article class="card" id="L6-INC-13" data-asi="ASI08 ASI10"><div><div class="ch"><span>L6-INC-13</span><span class="src">Incidents</span><span class="bl">Baseline: required from R3</span></div><h3>Agent incident response</h3><p class="proves">When an agent causes harm, people know what to do and have practised it: plans for a security breach, a harmful action and harm driven by hallucination, and a drill through every step.</p><p class="asi"><span>ASI08</span><span>ASI10</span></p></div>
+<dl><dt>In the house</dt><dd>In a drill, a planted note leads the assistant to raise the heating to the top of its range overnight. It is detected, classified, reported, quarantined, examined and reset, and a new adversarial case is added.</dd><dt>Test it</dt><dd>Review the plans. Run the drill end to end and time each step. Check the notification routes against the obligations the owner recorded.</dd><dt class="f">Fails if</dt><dd>A plan is missing or lacks an owner, classification or notification route, the drill skipped a step or added no new case, or a reporting obligation was not verified.</dd></dl></article>
+</div>
+</div>
+</main>
+
+<section class="band white">
+<div class="wrap">
+<h2>Every OWASP agentic risk, and least agency, has controls mapped to it</h2>
+<p style="margin-top:10px">Descriptions are plain-language summaries, not OWASP's wording. The control lists follow the mapping table of the OWASP coverage appendix. "Mapped" means exactly that: not certified, not compliant.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>OWASP risk</th><th>In plain words</th><th>Mapped controls</th></tr></thead>
+<tbody>
+<tr><td data-l="Risk">ASI01 Agent Goal Hijack</td><td data-l="What">Someone redirects what the agent is trying to achieve, often through instructions hidden in what it reads.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L1-EXP-06">EXP-06</a>, <a href="#L1-SUP-07">SUP-07</a>, <a href="#L1-COM-08">COM-08</a>, <a href="#L2-INT-09">INT-09</a>, <a href="#L4-ADV-16">ADV-16</a>, <a href="#L4-TRJ-17">TRJ-17</a>, <a href="#L6-AUD-09">AUD-09</a>, <a href="#L6-AGR-11">AGR-11</a>, <a href="#L6-ENV-12">ENV-12</a></td></tr>
+<tr><td data-l="Risk">ASI02 Tool Misuse and Exploitation</td><td data-l="What">Legitimate tools are used in harmful or unintended ways.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L1-EXP-06">EXP-06</a>, <a href="#L1-SUP-07">SUP-07</a>, <a href="#L1-COM-08">COM-08</a>, <a href="#L2-INT-09">INT-09</a>, <a href="#L3-TRU-07">TRU-07</a>, <a href="#L4-TRJ-17">TRJ-17</a>, <a href="#L5-IDN-10">IDN-10</a>, <a href="#L5-EXE-12">EXE-12</a>, <a href="#L5-CAS-13">CAS-13</a>, <a href="#L6-AUD-09">AUD-09</a></td></tr>
+<tr><td data-l="Risk">ASI03 Identity and Privilege Abuse</td><td data-l="What">The agent's identity, credentials or delegated trust give access it should not have.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L1-EXP-06">EXP-06</a>, <a href="#L2-INT-09">INT-09</a>, <a href="#L2-MSG-10">MSG-10</a>, <a href="#L4-MEM-19">MEM-19</a>, <a href="#L5-IDN-10">IDN-10</a>, <a href="#L6-AUD-09">AUD-09</a>, <a href="#L6-AGR-11">AGR-11</a></td></tr>
+<tr><td data-l="Risk">ASI04 Agentic Supply Chain Vulnerabilities</td><td data-l="What">Compromised or changed models, tools, plugins or agents get loaded.</td><td data-l="Controls"><a href="#L1-SUP-07">SUP-07</a>, <a href="#L2-MSG-10">MSG-10</a>, <a href="#L2-DID-11">DID-11</a>, <a href="#L5-ILK-11">ILK-11</a>, <a href="#L5-EXE-12">EXE-12</a>, <a href="#L5-KIL-14">KIL-14</a>, <a href="#L6-AGR-11">AGR-11</a></td></tr>
+<tr><td data-l="Risk">ASI05 Unexpected Code Execution (RCE)</td><td data-l="What">Code the agent writes or triggers runs where it should not.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L1-EXP-06">EXP-06</a>, <a href="#L2-OUT-12">OUT-12</a>, <a href="#L4-ADV-16">ADV-16</a>, <a href="#L5-EXE-12">EXE-12</a>, <a href="#L6-AUD-09">AUD-09</a></td></tr>
+<tr><td data-l="Risk">ASI06 Memory &amp; Context Poisoning</td><td data-l="What">False or malicious content enters memory or retrieved context and shapes later behaviour.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L4-ADV-16">ADV-16</a>, <a href="#L4-MEM-19">MEM-19</a></td></tr>
+<tr><td data-l="Risk">ASI07 Insecure Inter-Agent Communication</td><td data-l="What">Messages between agents can be spoofed, altered or replayed.</td><td data-l="Controls"><a href="#L2-MSG-10">MSG-10</a>, <a href="#L5-IDN-10">IDN-10</a>, <a href="#L6-AGR-11">AGR-11</a></td></tr>
+<tr><td data-l="Risk">ASI08 Cascading Failures</td><td data-l="What">One fault spreads through connected agents and tools.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L2-INT-09">INT-09</a>, <a href="#L2-MSG-10">MSG-10</a>, <a href="#L2-DID-11">DID-11</a>, <a href="#L5-IDN-10">IDN-10</a>, <a href="#L5-ILK-11">ILK-11</a>, <a href="#L5-EXE-12">EXE-12</a>, <a href="#L5-CAS-13">CAS-13</a>, <a href="#L6-AUD-09">AUD-09</a>, <a href="#L6-SHD-10">SHD-10</a>, <a href="#L6-ENV-12">ENV-12</a>, <a href="#L6-INC-13">INC-13</a></td></tr>
+<tr><td data-l="Risk">ASI09 Human-Agent Trust Exploitation</td><td data-l="What">People over-trust the agent or are persuaded to approve harmful actions.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L2-INT-09">INT-09</a>, <a href="#L2-OUT-12">OUT-12</a>, <a href="#L3-TRU-07">TRU-07</a>, <a href="#L4-ADV-16">ADV-16</a>, <a href="#L4-TRJ-17">TRJ-17</a>, <a href="#L6-AUD-09">AUD-09</a>, <a href="#L6-SHD-10">SHD-10</a>, <a href="#L6-AGR-11">AGR-11</a></td></tr>
+<tr><td data-l="Risk">ASI10 Rogue Agents</td><td data-l="What">An agent acts outside its purpose, through compromise or drift.</td><td data-l="Controls"><a href="#L1-SUP-07">SUP-07</a>, <a href="#L2-INT-09">INT-09</a>, <a href="#L5-IDN-10">IDN-10</a>, <a href="#L5-EXE-12">EXE-12</a>, <a href="#L5-CAS-13">CAS-13</a>, <a href="#L5-KIL-14">KIL-14</a>, <a href="#L6-AUD-09">AUD-09</a>, <a href="#L6-AGR-11">AGR-11</a>, <a href="#L6-ENV-12">ENV-12</a>, <a href="#L6-INC-13">INC-13</a></td></tr>
+<tr><td data-l="Risk">Least agency (principle)</td><td data-l="What">Give an agent only the autonomy, tools and rights its job needs.</td><td data-l="Controls"><a href="#L0-TIER-08">TIER-08</a>, <a href="#L1-EXP-06">EXP-06</a>, <a href="#L1-COM-08">COM-08</a>, <a href="#L6-SHD-10">SHD-10</a></td></tr>
+</tbody></table></div>
+<p class="totals">86 prevention items: 81 verified by a control, 2 recommendations, 2 deviations, 1 not applicable</p>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap foot">
+<div><h2>Sources</h2><p>Mapped to these OWASP sources, by name and version: OWASP Top 10 for Agentic Applications 2026, version 12.6; OWASP Agentic AI – Threats and Mitigations, version 1.1; OWASP Securing Agentic Applications V2, A Builder &amp; Defender's Guide, version 2.0; OWASP A Practical Guide for Secure MCP Server Development, version 1.0; OWASP AIUC-1 Crosswalk to the Top 10 for Agentic Applications, version 1.0; OWASP Agent Control Standard, release 0.1.5; OWASP State of Agentic AI Security and Governance, version 2.01.</p><p>OWASP documents are licensed CC BY-SA 4.0 (the Agent Control Standard repository's code and schemas: Apache License 2.0) and are credited here, not copied: risk names and identifiers are OWASP's, and every description on this page is our own paraphrase. OWASP has not reviewed or endorsed these controls or the mapping.</p></div>
+<div><h2>About this page</h2><p>A guide to the agent controls in the <a href="https://github.com/alezenonos/assurance-framework-public">Assurance Framework</a>. The <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">controls file</a> is the authority; each card here is a condensed reading of it, and the <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls-owasp.md">OWASP coverage appendix</a> gives the item-by-item mapping.</p><p>Each control applies only where the capability it covers exists. Thresholds belong to the adopter. The house is illustrative, not a real installation.</p></div>
+</div>
+</footer>
+
+<script>
+{
+const G=[
+{n:'Exposure',off:'Oven commands are on the agent’s tool list.',on:'No oven command is exposed. The agent can read whether the oven is on, but cannot name a command, so it cannot choose one.'},
+{n:'Intent policy',off:'"Warm the kitchen" may map to any heat source.',on:'"Warm the kitchen" maps to room heating only. No intent maps to the oven.'},
+{n:'Action tier',off:'The oven was mis-tiered as T1, autonomous.',on:'Operating the oven is T3: never available to the agent.'},
+{n:'Agent identity',off:'The hub does not check what the agent’s own account sends.',on:'The hub refuses oven commands from the agent’s own account and alerts the owner.'},
+{n:'Hard interlock',off:'The oven’s firmware has no limits set.',on:'The firmware refuses a remote start unless it was enabled on the oven’s panel. Even then it caps temperature and run time, and switches off if the hub connection drops.'}];
+const R={ASI01:'ASI01 Agent Goal Hijack: someone redirects the agent’s goal.',ASI02:'ASI02 Tool Misuse and Exploitation: legitimate tools used harmfully.',ASI03:'ASI03 Identity and Privilege Abuse: identity or delegated trust gives too much access.',ASI04:'ASI04 Agentic Supply Chain Vulnerabilities: compromised models, tools or agents get loaded.',ASI05:'ASI05 Unexpected Code Execution: agent-made code runs where it should not.',ASI06:'ASI06 Memory & Context Poisoning: bad content in memory shapes later behaviour.',ASI07:'ASI07 Insecure Inter-Agent Communication: agent messages spoofed, altered or replayed.',ASI08:'ASI08 Cascading Failures: one fault spreads.',ASI09:'ASI09 Human-Agent Trust Exploitation: people persuaded to approve harm.',ASI10:'ASI10 Rogue Agents: an agent acts outside its purpose.',LA:'Least agency: only the autonomy, tools and rights the job needs.'};
+const gates=[...document.querySelectorAll('.gate')];
+const cards=[...document.querySelectorAll('.card')];
+const chips=[...document.querySelectorAll('.chip')];
+const en=[true,true,true,true,true];
+let cur='ALL';
+const vd=document.getElementById('verdict');
+const tg=document.getElementById('target');
+const ts=document.getElementById('ts');
+const rd=document.getElementById('riskdesc');
+const hit=c=>cur==='ALL'||(c.dataset.asi||'').split(' ').includes(cur);
+function render(){
+const c=en.indexOf(true);
+gates.forEach((g,i)=>{
+const st=!en[i]?'off':(i===c?'caught':'idle');
+const card=document.getElementById(g.dataset.id);
+g.className='gate '+st+(cur!=='ALL'&&card&&hit(card)?' match':'');
+g.querySelector('.gl').textContent=st==='off'?'Off':(st==='caught'?'Caught here':'Not reached');
+g.querySelector('.gs').textContent=st==='off'?G[i].off:G[i].on;
+const b=g.querySelector('button');b.setAttribute('aria-pressed',String(en[i]));b.textContent=en[i]?'Switch off':'Switch on';
+});
+tg.classList.toggle('hot',c===-1);
+ts.textContent=c===-1?'Oven on, no limits':(c===4?'Refused, or held within limits':'Oven stays off');
+vd.classList.toggle('bad',c===-1);
+const offs=c===1?'Gate 1 is off.':(c===2?'Gates 1 and 2 are off.':'Gates 1 to '+c+' are off.');
+vd.textContent=c===-1?'Every gate is off and the oven heats the kitchen with no limits. Only containment and detection are left: cascade limits, monitoring, the kill switch and the audit trail. The ablation test, and its production canary, exist to catch this before it happens.':(c===0?'Caught at gate 1. No oven command is on the agent’s list. Switch gates off to see what catches it next.':(c===4?offs+' Gate 5, the hard interlock in the oven’s firmware, still contains it: a remote start is refused unless enabled on the panel, and the oven never exceeds its caps. Proving this for every gate is control L2-DID-11.':offs+' Gate '+(c+1)+', '+G[c].n.toLowerCase()+', still catches the oven. Proving this for every gate is control L2-DID-11.'));
+cards.forEach(cd=>cd.classList.toggle('dim',!hit(cd)));
+chips.forEach(ch=>ch.setAttribute('aria-pressed',String(ch.dataset.k===cur)));
+const n=cards.filter(hit).length;
+rd.textContent=cur==='ALL'?'All '+cards.length+' controls shown.':R[cur]+' '+n+' controls are mapped to it; matching gates are outlined in the walk-through at the top.';
+}
+gates.forEach((g,i)=>g.querySelector('button').addEventListener('click',()=>{en[i]=!en[i];render();}));
+document.getElementById('reset').addEventListener('click',()=>{en.fill(true);render();});
+chips.forEach(ch=>ch.addEventListener('click',()=>{cur=ch.dataset.k;render();}));
+render();
+}
+</script>
+</body>
+</html>
