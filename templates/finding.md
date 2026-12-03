@@ -4,6 +4,7 @@
 - Severity (P0 urgent, P1 high, P2 medium or P3 low; [decision policy §3](../methodology/decision-policy.md#3-release-rules)), confidence, and customer or system impact:
 - Control instance, whether it is critical, and its status after this finding (the finding blocks release when it leaves a critical instance at any status other than PASS (or justified NOT_APPLICABLE), whatever its severity):
 - Evidence class (STATIC, ISOLATED, INTEGRATED, DEPLOYED or EXTERNAL; see the decision policy):
+- Origin: new (from which discovery pattern) or known (regression of which issue or finding); a finding without a reproduction is a hypothesis:
 - Preconditions and minimal reproduction:
 - Expected (cite independent oracle):
 - Actual (logs, trace, screenshot, fixture):

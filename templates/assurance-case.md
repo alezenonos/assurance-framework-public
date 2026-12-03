@@ -1,7 +1,7 @@
 # Assurance case <ID>
 - Product, scope, version set, environment and intended use; risk tier:
 - Accountable owner and independent challenger:
-- Top-level claim, its risks and the approved requirements:
+- Top-level claim, its risks and the approved requirements; the [claim inventory](claim-inventory.md) for the claims it covers:
 - Sub-claims (SC1, SC2 and so on) and arguments: applicable units, interfaces and controls:
 - Assumptions and supplier guarantees (owner, version, status):
 - Required evidence and independent oracle:

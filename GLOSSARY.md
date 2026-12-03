@@ -144,13 +144,17 @@ Defined in the [decision policy](methodology/decision-policy.md) unless another 
 - **Assurance unit (AU):** a coherent part of a product that can be assessed on its own: a component, service, interface, workflow, model or installed artifact.
 - **Candidate:** the exact version of the product, or of a unit, under assessment.
 - **Claim:** a falsifiable statement about the product, its scope, version set, environment and required confidence. Sub-claims are labelled SC1, SC2 and so on.
+- **Claim inventory:** the list of every claim a product makes that someone may act on, each with its meaning, competing definitions, sources, coverage, vintage, prohibited inferences and trace ([claim-centric traceability](ASSURANCE-CASE.md#claim-centric-traceability-and-semantic-reconciliation)).
 - **Control:** a question about the product, with a test and a pass condition, identified by a control ID.
 - **Control instance:** one control applied to one unit, interface or workflow, one candidate and one environment. Statuses belong to instances.
 - **Counterevidence (defeater):** anything that challenges a claim: contrary evidence, missing coverage, stale data, an alternative explanation, an unsupported assumption or an evaluator defect. Formal assurance-case notations call it a defeater.
+- **Discovery pattern:** a repeatable way to look for defects nobody has reported, with a stimulus, an independent oracle and the failure it is built to expose. Discovery is reported separately from regression, which replays known defects ([discovery patterns](playbook/discovery.md)).
 - **Evidence:** a traceable observed result, bound to the exact version set and environment; not a statement that testing happened.
+- **Evidence plan:** what evidence one critical instance or claim needs, fixed before execution: population, coverage target, oracle, negative cases, sampling, minimum evidence class, escalation triggers, caps, stopping criteria and challenger ([evidence plans and stopping rules](methodology/evidence-sufficiency.md)).
 - **Exposure:** proof that a test's stimulus actually reached the system, such as an injected instruction reaching the model. A test without exposure earns no credit.
 - **Fixture:** prepared, usually synthetic, test data or state with known expected results.
 - **Holdout (held-out set):** test cases kept away from everyone tuning the system, so results on them show how it does on unseen cases.
+- **Hypothesis (finding):** a suspected defect not yet reproduced on the pinned candidate with an independent oracle. It is recorded and reported, but it is not an assessment status, changes no instance's status and is never counted as a verified defect ([discovery patterns](playbook/discovery.md)).
 - **Independent:** produced without relying on the assumptions of the thing being checked: a separate specification, reference calculation, external truth or qualified reviewer. A different AI model alone is not independent.
 - **Interlock:** a safety limit inside the target system that nothing above it can override ([L5-ILK-11](controls/agent-controls.md#l5-ilk-11-target-side-hard-interlock)).
 - **Meta-assurance:** checking that the checks themselves are valid: the stimulus arrived, the oracle can tell right from wrong, the evidence is fresh and applies.
@@ -161,6 +165,7 @@ Defined in the [decision policy](methodology/decision-policy.md) unless another 
 - **Release gate:** the rule that decides, from the evidence, whether a release may be recommended ([L6-GATE-01](controls/README.md)).
 - **Residual risk:** the risk or uncertainty that remains after the controls.
 - **Runtime gates:** the five layers an AI agent's action meets in the [agent controls](controls/agent-controls.md#runtime-gates): exposure, intent policy, action tier, agent identity, interlock.
+- **Stopping rule:** the recorded condition for ending the assessment of an instance: plan complete, plan run with an unresolved defeater, a violating finding, the cap reached or a missing prerequisite. Each leads to a defined status; finding nothing is not on its own a reason to stop.
 - **Validation:** checking that the system gives real users the intended outcome.
 - **Verification:** checking that the system meets its requirements.
 - **Version set:** the exact versions of every repository, model, data set, configuration and environment in a release. Evidence is bound to a version set; a change expires the evidence it affects.

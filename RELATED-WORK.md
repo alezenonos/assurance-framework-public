@@ -51,6 +51,17 @@ Sources behind the [agent controls](controls/agent-controls.md). "Reviewed" mean
 | Layers of protection analysis (process-safety method, IEC 61511) | IEC | located, not reviewed |
 | STPA, system-theoretic process analysis (hazard analysis method) | MIT safety research | located, not reviewed |
 
+## Recent empirical research on AI-assisted development
+
+Added 3 December 2026; primary abstracts reviewed, full-text and artifact replication pending. These are preprints, not standards or validation of this framework.
+
+| Reference | Observed result and scope | Framework implication |
+|---|---|---|
+| Qi et al., [NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature](https://arxiv.org/abs/2611.38050v2), v2, 1 December 2026 | Across 150 library tasks, the strongest tested system passed 87.2% of tests but had 61.7% of features accepted; 7 of its 150 libraries had every feature accepted. A feature is accepted only when every test from the original library that directly calls its code passes; the agent never sees those tests. | Feature-level acceptance, independently defined scope and dependency graphs; L0-REQ-02, L0-SCP-06, L2-COV-08. Library reconstruction is not enterprise product validation. |
+| Chen, Mo and He, [Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug](https://arxiv.org/abs/2612.02421v1), v1, 1 December 2026 | The paper studies one trap: a flagged exception handler whose docstring says the exception must propagate. In the synthetic studies, plain CI accepted 85.8% of wrong repairs of that trap, and CI with the ruff or pylint exception rules still accepted 50.0%. On real-code functions, an executable contract witness lowered the rate of leaving the documented exception swallowed for 4 of the 5 agents tested; for the units that had a witness (about half), it fell from 12.6–54.8% to 0.0–6.0% in a post hoc analysis. | Explicit failure-path contracts, independently validated executable witnesses and gate challenge; L2-NEG-05, L2-REG-06, L4-EVAL-10, L6-EVID-05. Results concern exception propagation, not arbitrary defect classes. |
+
+See the [research agenda](RESEARCH-AGENDA.md) for proposed experiments. Do not copy benchmark code or data before checking artifact and upstream licences: the NL2Repo-Pro paper is licensed CC BY-NC-SA 4.0 (non-commercial), and the Green CI paper carries arXiv's default licence, which lets arXiv distribute it but grants others no reuse rights. No benchmark has been executed by this framework.
+
 ## Positioning
 
 Primary purpose: independent assurance of software built by humans, AI coding agents or both. Secondary scope: AI-enabled product assurance where applicable. Execution: deterministic tools, human specialists and optionally AI auditors. The seven layers, modular assurance cases, control catalogues, policy-as-code, independent testing, and risk-based gates all have precedents. Do not claim that their combination is unique.

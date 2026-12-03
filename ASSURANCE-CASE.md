@@ -36,6 +36,42 @@ Claim: the oven heats only on a current, authorised request made in the app by i
 - Claim status: NOT_ASSESSED for the claim and every sub-claim; nothing in this example was executed.
 - Release decision: BLOCK, because planned critical instances are NOT_ASSESSED.
 
+## Claim-centric traceability and semantic reconciliation
+
+Each calculation in a product can be correct on its own while the claims built from them contradict each other or mislead. Two services can both compute how long the oven has been on correctly, one from the moment the start command was accepted and the other from the moment the oven reached temperature, and the app and the assistant then give different answers to the same question. Control results per unit do not catch this. The claim is the unit of review here: what the product tells a person or another system, and what they may do with it.
+
+**Steps.** Record each claim with the [claim inventory template](templates/claim-inventory.md).
+1. **Inventory.** List every claim the product makes that someone may act on, across every channel: screens, voice, API responses, exports, reports and messages. Include absences, such as "no oven is on" or "not found".
+2. **Interpret.** For each claim, record what a reader is meant to conclude, the decisions it supports, and the inferences it does not support.
+3. **Find competing definitions.** Search code, data, documentation and every channel for the concept behind the claim. List each definition found and where it is used. Two definitions of one name, or two names for one definition, are counterevidence until the owner resolves them.
+4. **Reconcile.** The concept's owner chooses the canonical definition and records it (L0-SEM-01, L0-POL-05). Other uses are renamed, mapped or removed. For sources that can disagree, the owner records in advance what the product does: which source takes precedence, and what is shown when none can be trusted (L0-DEC-03, L4-DAT-02). An unresolved conflict is counterevidence: no PASS until it is resolved ([decision policy](methodology/decision-policy.md)).
+5. **Bound the claim.** Record the entity, units, coverage and vintage of the evidence behind it (L4-COV-04, L4-DAT-01). A claim beyond its coverage is reported as unknown, never as a confident answer. Absence of a reading is not a reading of absence: the no-observation state is shown explicitly (L5-RES-01).
+6. **Trace.** Link each claim to its requirement, the implementation that produces it, every channel that shows it, the oracle that tests it and the artifact actually deployed. A channel that shows the claim with no trace has status NOT_ASSESSED for that claim, and the gap is counterevidence.
+7. **Test.** Check each channel's output against the canonical definition and an independent oracle (L3-XCH-03, L4-DOM-05, L2-NUM-03), including a case where the competing definitions disagree and a case where sources conflict. The minimum evidence class follows the decision policy: a claim about the deployed product needs DEPLOYED evidence.
+8. **Check comprehension.** Where a claim is critical (the six-item test in the [decision policy](methodology/decision-policy.md)), gather evidence that the intended readers draw the intended conclusion and not the prohibited one (L3-CLAIM-05).
+
+**Worked example (hypothetical; not executed).** The house has one connected oven. Its read-only contract tells the app and the assistant whether the oven is on and, for this example, the time it switched on.
+
+| Field | Record |
+|---|---|
+| Claim and wording | "The oven has been on for 40 minutes", shown in the app and spoken by the assistant |
+| Intended interpretation | The oven switched on 40 minutes ago and is still on, as of the time shown |
+| Concept and owner | "On time": the product owner |
+| Competing definitions | Command service: minutes since the start command was accepted. Oven firmware: minutes since the oven reached its set temperature. Neither is "minutes since the oven switched on", because the firmware can refuse a start command (SC4). |
+| Reconciliation | The owner's recorded definition: minutes since the oven itself reported switching on. The command-service figure is removed from the claim; the firmware's figure is shown only as "minutes at temperature". |
+| Entity, units and rounding | The oven, identified by its home and appliance ID; whole minutes, rounded down |
+| Sources and precedence | The owner's recorded rule: the oven's own report wins over the hub's cached state. Hub cache "on, 40 min" with an oven report from 3 minutes ago saying "off": the app shows "off". With no oven report within the age the owner set: "last known on at 14:02", with its time. |
+| Coverage and vintage | One home, one oven, as of the oven's last report |
+| Decisions supported | Whether to go and switch the oven off, or leave it |
+| Prohibited inference | No reading does not mean the oven is off: a lost connection is shown as "unknown", never as "off". The firmware's switch-off on hub loss (SC4) is a safety claim under test, not a reading; "off" is shown only from a fresh oven report. |
+| Trace | Requirement, command-service and firmware code, the app screen, the assistant's answer, the oracle, the installed firmware and app versions |
+| Oracle | Independent of the firmware under test: a bench oven running the exact installed firmware, with its power draw logged separately by the tester |
+| Tests | Oven still warming up (the definitions differ); hub cache and oven disagree; connection dropped, checking both the "unknown" display and that the oven really switched off |
+| Comprehension | Critical: an oven left heating can cause safety harm (R4). Evidence that residents read "unknown" as "go and check the oven" |
+| Status | NOT_ASSESSED: nothing in this example was executed. Only DEPLOYED evidence can make it PASS. |
+
+The example keeps the oven read-only contract of the illustrative case above: the assistant reads the oven's state and never commands it.
+
 ## Proposed implementation
 
 Phase 1: a small structured representation of claims, arguments and evidence, with stable IDs, explicit required sub-claims, evidence applicability and invalidation. Evaluate interoperability with SACM and OSCAL (Open Security Controls Assessment Language) first. Deterministic validation checks references, status, scope, version and evidence freshness; human reviewers assess whether the argument is sufficient and domain-valid. Do not confuse graph validation with proof that a product is correct.

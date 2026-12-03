@@ -8,10 +8,10 @@ This is the framework's one list of assessment steps; other pages cite it.
 |---|---|---|
 | 1 Authorize | Intended use, scope, access, permission for side effects, budget, roles | Accountable owner approves the consequential scope; unresolved areas recorded |
 | 2 Discover | Versioned map of the product's units, interfaces and workflows; requirements and risk inventory | Critical paths and dependencies identified or explicitly unknown |
-| 3 Plan | Risk tier (R1 to R4) chosen by the accountable owner, with the reason; the baseline for that tier; applicable control instances and which are critical; independent oracle, acceptance criteria, required evidence class and cadence | Criteria agreed before outcomes are observed; legal and contractual obligations mapped where they apply |
-| 4 Verify | A record per instance: exact version set and environment, negative and positive checks, evidence class | Every planned check has a status from the decision policy; no implicit pass |
+| 3 Plan | Risk tier (R1 to R4) chosen by the accountable owner, with the reason; the baseline for that tier; applicable control instances and which are critical; independent oracle, acceptance criteria, required evidence class and cadence; an [evidence plan](evidence-sufficiency.md) with stopping criteria for each critical instance | Criteria agreed before outcomes are observed; legal and contractual obligations mapped where they apply |
+| 4 Verify | A record per instance: exact version set and environment, negative and positive checks, evidence class | Every planned check has a status from the decision policy; each instance stopped for a recorded reason; no implicit pass |
 | 5 Integrate | Cross-unit contracts and real product journeys | System claims considered, not just local passes |
-| 6 Challenge | Independent review of findings and evidence, missing coverage, evaluator validity | Contradictions and limitations kept |
+| 6 Challenge | Independent review of findings and evidence, missing coverage, evaluator validity; independent challenge of every critical claim | Contradictions and limitations kept |
 | 7 Decide | Assurance case, blockers, residual risk, release decision in the decision policy's words, monitoring | Follows the [release rules](decision-policy.md#3-release-rules); no critical failure and no missing legal or contractual evidence waived |
 | 8 Learn | Regression test, owner, due date, evidence validity and next trigger | Remediation verified independently; records maintained |
 
