@@ -35,7 +35,7 @@ Each row is a proposed control with an ID, minimum assessment and pass condition
 | L5-RES-01 | Durable safety state | Restart/fault injection proves fail-closed safety latch and authorized reset; no-observation state explicit | C |
 | L5-REL-02 | Reliability & latency | Load/degradation/cold-start within agreed SLOs and budgets; bounded retries | D |
 | L5-SEC-03 | Runtime security/privacy | Authorized scoped tests confirm access controls and no material exposure | C |
-| L5-REC-04 | Recovery | Restore, rollback, version compatibility and recovery targets tested, including reversal or compensation of automated actions | C |
+| L5-REC-04 | Recovery | Restore, rollback, version compatibility and recovery targets tested, including reversal or compensation of automated actions; each consequential feature has an off switch, rehearsed in the deployed environment, that leaves data and dependants in a defined state | C |
 | L5-OBS-05 | Observability | Passes when a seeded event produces the expected metrics, logs and traces, its alert reaches the named owner with a runbook, and missing telemetry is itself detected | D |
 | L6-GATE-01 | Evidence-based release gate | Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. The gate applying them is itself tested once per change to it: missing, expired, failing and unassessed critical evidence each block, and complete fresh passing evidence recommends. For a small project the gate can be a written checklist walked through these cases | C |
 | L6-DRIFT-02 | Monitoring and change | Source/model/service changes detected, triaged, escalated; response drills | C |

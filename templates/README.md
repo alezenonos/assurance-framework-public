@@ -11,6 +11,7 @@ Markdown scaffolds for the records an assessment produces. Structured schemas an
 | [Assessment](assessment.md) | The results of one assessment, one row per control instance |
 | [Finding](finding.md) | One reproducible finding, with its severity (P0–P3) |
 | [Assurance case](assurance-case.md) | Scoped product claims with their evidence and counterevidence |
+| [Claim inventory](claim-inventory.md) | Every claim the product makes: its meaning, sources, coverage, vintage, prohibited inferences and trace |
 | [Release decision](release-decision.md) | The release decision in the decision policy's words, and the accountable approval |
 | [Regulatory obligation](regulatory-obligation.md) | One obligation and whether it applies |
 | [Lesson](lesson.md) | A practice or historical defect family learned from a source |
