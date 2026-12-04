@@ -4,6 +4,7 @@
 
 - Inspect purpose, critical execution paths, system boundaries, ownership, failure propagation, data flow, dependencies and architecture decision records (ADRs).
 - Review correctness, maintainability, complexity, coupling, duplicated logic, dead code, unused configuration, error handling, typing, concurrency and AI-generated overengineering.
+- Make the architecture testable, not only documented: write its structural rules (allowed dependencies between modules and layers, no cycles, unit boundaries) as checks that fail the build, set thresholds for coupling, complexity and duplication, and give each claimed quality (scalability, modifiability, availability) a scenario with evidence. Code generated quickly, by people or AI, tends to erode structure first; these checks catch it on every change rather than at the next review.
 - Verify reproducible builds, lockfiles, supported runtimes, dependency provenance, a software bill of materials (SBOM), secret scanning and vulnerability remediation.
 - Threat-model trust boundaries; enforce least privilege, secure defaults, validation, privacy-by-design, least data retention and safe logging.
 - Compare documentation with actual implementation; inspect tests for assertion quality, fixtures, hidden mocks and testability.
@@ -23,3 +24,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L1-EXP-06](../controls/agent-controls.md#l1-exp-06-least-agency-exposure) Least-agency exposure
 - [L1-SUP-07](../controls/agent-controls.md#l1-sup-07-agentic-supply-chain) Agentic supply chain
 - [L1-COM-08](../controls/agent-controls.md#l1-com-08-session-composition-rule-of-two) Session composition (Rule of Two)
+- [L1-FIT-09](../controls/README.md) Architecture fitness

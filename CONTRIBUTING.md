@@ -1,0 +1,52 @@
+# Contributing
+
+Thank you for helping make software assurance more rigorous. This framework is meant to be challenged: corrections, counter-examples and better evidence are as welcome as new material.
+
+## Ways to contribute
+
+| You want to… | Do this |
+|---|---|
+| Report a factual or logical error, a broken cross-reference or an inconsistency | Open a **Documentation error** issue |
+| Propose a new control, or a change to a pass condition | Open a **Control proposal** issue before writing a pull request |
+| Report an error that could lead an adopter to an unsafe conclusion, such as a release rule that lets a critical failure pass, or a security problem in the scripts or workflows | Report it privately as [SECURITY.md](SECURITY.md) describes; never open a public issue |
+| Fix a typo, a broken link or unclear wording | Open a pull request directly |
+
+## Principles for changes
+
+- **One focused change per pull request.** Small, reviewable diffs; unrelated fixes go in separate pull requests.
+- **Testable pass conditions.** A control states what passes, in terms an independent assessor can check. "Reviewed" or "considered" is not a pass condition.
+- **Domain-neutral core.** Domain-specific controls belong in [profiles](profiles/README.md), not in the universal layers.
+- **No overclaiming.** The framework is a draft method: never claim certification, regulatory conformance or results that were not observed.
+- **Synthetic examples only.** Use the fictional smart-home oven or another invented example. Never describe a real product, client or person, by name or recognisably.
+- **Cite, do not copy.** Reference external standards by name and version, paraphrase in your own words and respect their licences.
+
+## Adding or changing a control
+
+A new control needs, in the same pull request:
+
+1. a row in the right catalogue in [controls/](controls/README.md), with a unique ID (`L<layer>-<FAMILY>-<nn>`), a pass condition and a Default of C or D as the [decision policy](methodology/decision-policy.md) defines them;
+2. a row in the [baseline by risk tier](methodology/baselines.md);
+3. an entry in the [control map](playbook/control-map.md) and in its layer page under [framework/](framework/README.md);
+4. its family in the [glossary](GLOSSARY.md), if the family is new.
+
+IDs are never reused. A retired ID is listed in the glossary's retired-IDs table. `scripts/check_docs.py` enforces all of the above.
+
+## Pull request workflow
+
+1. Fork, create a branch and make one focused change.
+2. Install the tools and run the same checks CI runs, on a clean checkout merged with `main`:
+   ```bash
+   pip install -r requirements-dev.txt
+   scripts/ci_local.sh --merge-preview
+   ```
+   It runs `ruff`, the test suite (failing below 90% line coverage), `shellcheck` and the documentation checker, and prints one line naming the commit it checked.
+3. Fill in every section of the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) and quote that line under "How was it tested?". CI checks the template is complete.
+4. Code changes follow test-driven development: write the failing test first and say what it would catch.
+
+## Licensing of contributions
+
+By contributing you agree that documentation you submit is licensed under [CC BY 4.0](LICENSE-docs) and code under the [MIT License](LICENSE), as the rest of the repository.
+
+## Conduct
+
+Participation is governed by the [Code of Conduct](CODE_OF_CONDUCT.md).

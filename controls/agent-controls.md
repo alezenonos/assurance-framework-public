@@ -50,6 +50,8 @@ Better prompts do not fix this. "Never use the oven" is one more instruction com
 
 So the controls come in layers, and each layer assumes the one before it failed. The oven is not exposed to the agent (gate 1). If it were, the intent policy would map "warm the kitchen" to room heating only (gate 2). If that failed, the oven's tier would forbid it (gate 3), the hub would refuse oven commands from the agent's own account (gate 4), and the oven's firmware would still cap temperature and run time, switch off when the hub connection drops and refuse a remote start unless remote start was enabled on the oven's own panel (gate 5). L2-DID-11 tests this by switching gates off, each on its own and then cumulatively. The other controls prove the gates before go-live, contain the damage if they fail, and cover risks the kitchen does not show.
 
+The handbook chapter [The smart-home oven, end to end](../handbook/smart-home-oven.md) runs this story through a full assessment, with [worked records](../examples/smart-home-oven/README.md) for each step.
+
 ## Summary
 ASI lists the OWASP Top 10 v12.6 risks each control is mapped to; LA is OWASP's Least-Agency principle (Top 10 v12.6, p. 7).
 

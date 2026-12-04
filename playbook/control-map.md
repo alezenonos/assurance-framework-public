@@ -4,7 +4,7 @@ Proposed mapping for selecting work, not an execution result. The catalogue rema
 | Protocol | Primary controls | Secondary considerations |
 |---|---|---|
 | [Specification](../framework/L0-specification.md) | L0-SEM-01, L0-REQ-02, L0-DEC-03, L0-USE-04, L0-POL-05, L0-SCP-06, L0-REG-07, L0-TIER-08 | Shared language, decision tables, approval and traceability |
-| [Software](software.md) | L1-ARC-01, L1-BLD-02, L1-MNT-04, L1-CFG-05, L2-ID-01, L2-CON-02, L2-NUM-03, L2-STATE-04, L2-NEG-05, L2-REG-06, L2-PRO-07, L2-COV-08 | Security, packaging, actual consumers and artifact |
+| [Software](software.md) | L1-ARC-01, L1-BLD-02, L1-MNT-04, L1-CFG-05, L1-FIT-09, L2-ID-01, L2-CON-02, L2-NUM-03, L2-STATE-04, L2-NEG-05, L2-REG-06, L2-PRO-07, L2-COV-08 | Security, packaging, actual consumers and artifact |
 | [Product/UX](product-ux.md) | L3-JRN-01, L3-ERR-02, L3-XCH-03, L3-UX-04, L3-CLAIM-05, L3-HUM-06, L3-TRU-07 | Human comprehension, outcomes and domain correctness |
 | [Data](data.md) | L4-DAT-01, L4-DAT-02, L4-DAT-03, L4-COV-04, L4-DER-11 | Numeric reconciliation, permissions, source freshness and drift |
 | [Scientific/ML](scientific-ml.md) | L4-DOM-05, L4-ML-06, L4-ML-07, L4-ML-08, L4-MSR-14, L4-CMP-15 | Calibration, independent ground truth and release provenance |

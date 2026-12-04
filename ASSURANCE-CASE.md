@@ -36,6 +36,8 @@ Claim: the oven heats only on a current, authorised request made in the app by i
 - Claim status: NOT_ASSESSED for the claim and every sub-claim; nothing in this example was executed.
 - Release decision: BLOCK, because planned critical instances are NOT_ASSESSED.
 
+The [worked assurance case](examples/smart-home-oven/assurance-case.md) carries this case through two illustrative assessments, a BLOCK and then a RECOMMEND, and the handbook chapter [The smart-home oven, end to end](handbook/smart-home-oven.md) tells the story.
+
 ## Claim-centric traceability and semantic reconciliation
 
 Each calculation in a product can be correct on its own while the claims built from them contradict each other or mislead. Two services can both compute how long the oven has been on correctly, one from the moment the start command was accepted and the other from the moment the oven reached temperature, and the app and the assistant then give different answers to the same question. Control results per unit do not catch this. The claim is the unit of review here: what the product tells a person or another system, and what they may do with it.

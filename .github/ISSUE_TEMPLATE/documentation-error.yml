@@ -1,0 +1,32 @@
+name: Documentation error
+description: A factual, logical or consistency error. If it could lead an adopter to an unsafe conclusion, report it privately instead (see SECURITY.md).
+labels: ["documentation"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Where
+      description: File and section, or control ID.
+      placeholder: methodology/decision-policy.md, section 3
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: Quote the text and explain the error.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested correction
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: Before you submit
+      options:
+        - label: My report contains no real product, client, personal or production data.
+          required: true
+        - label: This error could not lead an adopter to an unsafe conclusion, such as letting a critical failure pass. Those go through private reporting (SECURITY.md).
+          required: true

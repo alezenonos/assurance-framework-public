@@ -52,7 +52,10 @@ Higher-fidelity evidence costs more and proves different claims. Each result rec
 ![Agent QA checks actual outcome against independent oracle](visuals/agent-qa.svg)
 Check what the agent understood, what it planned, which tools it used, and above all what actually happened. If it says it sent a payment, look at the account. Use code for precise calculations and the model for interpretation, and enforce controls on consequential actions in the target system, not just in prompt text.
 
-Asked to warm a cold kitchen fast, a home assistant correctly reasons that the oven is the fastest heat source, and no prompt reliably stops that. The [agent controls](../controls/agent-controls.md#the-oven) therefore keep the oven out of the agent's reach in five layers, each assuming the one before it failed, ending in a limit inside the oven's own firmware. Residents preheat through the app; the assistant can only read whether the oven is on.
+Asked to warm a cold kitchen fast, a smart-home assistant correctly reasons that the oven is the fastest heat source, and no prompt reliably stops that. The [agent controls](../controls/agent-controls.md#the-oven) therefore keep the oven out of the agent's reach in five layers, each assuming the one before it failed, ending in a limit inside the oven's own firmware. Residents preheat through the app; the assistant can only read whether the oven is on. [The smart-home oven, end to end](smart-home-oven.md) follows this product through every layer to a release decision.
+
+![Agent controls mapped to the OWASP agentic risks](visuals/owasp-coverage.svg)
+The agent controls are mapped to the ten risks of OWASP's Top 10 for Agentic Applications 2026 (v12.6) and to its least-agency principle. The [OWASP coverage appendix](../controls/agent-controls-owasp.md#table-e-controls-per-risk) gives the same mapping as a table, Table E, and records a disposition for every OWASP prevention item. The mapping and wording are ours; OWASP has not endorsed them, and the mapping is not a claim of compliance.
 
 Reliability also compounds: an agent that succeeds 95 times in 100 will get five tasks in a row right only about 77 times in 100, if each try is independent. Measure this; do not assume it.
 
@@ -83,6 +86,9 @@ Common defect families include wrong entity, stale or mismatched dates, missing 
 For a small product, use a short scope, a few critical risks, independent tests and a concise assurance case. For a large regulated product, use federated units, formal obligations, documented ownership, independent validation, controlled evidence and ongoing monitoring. Use your approved delivery workflow for implementation and this framework for independent assessment. Do not buy or build orchestration before learning which checks work.
 
 The handbook describes a methodology in development, not an implemented assurance platform.
+
+### 14. One product, end to end
+[The smart-home oven, end to end](smart-home-oven.md) follows one fictional product through every layer, from agreeing what "safe heating" means to a blocked release, its fix and a recommended one, and on to what changed after release. Each step links a completed record that you can copy, in the [worked records](../examples/smart-home-oven/README.md). It is an illustration: no test was run.
 
 ### Glossary
 The [glossary](../GLOSSARY.md) is the full term dictionary. The terms below are enough to read this handbook.

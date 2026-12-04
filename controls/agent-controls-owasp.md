@@ -212,6 +212,10 @@ Generated from the ASI column of the agent controls' [summary table](agent-contr
 | ASI10 | Rogue Agents | L1-SUP-07, L2-INT-09, L5-IDN-10, L5-EXE-12, L5-CAS-13, L5-KIL-14, L6-AUD-09, L6-AGR-11, L6-ENV-12, L6-INC-13 |
 | LA | Least agency | L0-TIER-08, L1-EXP-06, L1-COM-08, L6-SHD-10 |
 
+![Agent controls mapped to the OWASP agentic risks](../handbook/visuals/owasp-coverage.svg)
+
+The diagram shows Table E as a matrix, with the controls grouped by the sections of the [agent controls](agent-controls.md). Its text alternative: each row is one agent control, each column one risk (ASI01 to ASI10) or least agency (LA), and a dot marks a control mapped to that risk exactly as in the table above; L4-STR-18 supports every risk and is mapped to none. Its legend gives each risk's OWASP name with our own one-line paraphrase. Mapping and wording are ours; not endorsed by OWASP.
+
 ## The Agent Control Standard
 ACS 0.1.5 (commit e2c7819, specification v0.1.0) is a wire protocol between an agent and a separate policy point. The agent controls reference it; they do not require it. We read its specification and selected files, not the whole repository, and the points below rest only on those.
 - **No conformance claim.** The ACS specification says each deployment declares for itself which parts of the standard it meets, and that nobody verifies the declaration in version 0.1.0. Nothing in this framework turns such a declaration into evidence, and passing the agent controls gives no deployment ACS conformance.

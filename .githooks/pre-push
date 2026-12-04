@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Runs local CI (scripts/ci_local.sh) on the commit you push, before it reaches GitHub, so a
+# failure costs no Actions minutes. Opt in once per clone:
+#
+#   git config core.hooksPath .githooks
+#
+# Skip it for one push with `git push --no-verify` or SKIP_LOCAL_CI=1. It tests HEAD on a clean
+# checkout; a push of some other commit, or a branch deletion, is not checked, and it says so.
+# The PR description still needs `scripts/ci_local.sh --merge-preview` (the merged result).
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+if [ "${SKIP_LOCAL_CI:-0}" = 1 ]; then
+  echo "pre-push: local CI skipped (SKIP_LOCAL_CI=1)" >&2
+  exit 0
+fi
+
+head_sha=$(git rev-parse HEAD)
+check=0
+# Git passes one line per ref: <local ref> <local sha> <remote ref> <remote sha>.
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  case "$local_sha" in
+    *[!0]*) ;;    # a commit
+    *) continue ;; # all zeros: a deletion, nothing to test
+  esac
+  if [ "$local_sha" = "$head_sha" ]; then
+    check=1
+  else
+    echo "pre-push: ${local_sha:0:7} is not HEAD; local CI tests HEAD, so it is not checked" >&2
+  fi
+done
+
+[ "$check" = 1 ] || exit 0
+if ! scripts/ci_local.sh; then
+  echo "pre-push: local CI failed; fix it, or push anyway with git push --no-verify" >&2
+  exit 1
+fi

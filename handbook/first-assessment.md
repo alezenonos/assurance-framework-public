@@ -31,5 +31,7 @@ Imagine a smart-home app for a family home. Residents preheat a connected oven t
 | Status | NOT_ASSESSED |
 | Release implication | A planned critical instance that is NOT_ASSESSED means BLOCK; execute against the actual candidate |
 
+The handbook chapter [The smart-home oven, end to end](smart-home-oven.md) follows the same product through every layer, including the assistant, to a release decision, with the [completed records](../examples/smart-home-oven/README.md) this walkthrough describes.
+
 ## What should be produced?
 For a small low-risk system, a single concise assessment record may hold scope, risks, control instances, independent tests, results, findings and decision. For an enterprise or regulated product, keep separate controlled records, qualified reviews and evidence for the obligations that apply. Do not confuse documentation size with assurance quality. The [adoption guide](../methodology/adoption.md) describes the minimum workflow, the [decision policy](../methodology/decision-policy.md) defines statuses and release decisions, and the [templates](../templates/README.md) hold the records, including the [release decision](../templates/release-decision.md).

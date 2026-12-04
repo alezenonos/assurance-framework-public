@@ -1,4 +1,6 @@
 # Illustrative topology only. Not a validated schema or actual deployment inventory.
+# The full worked version, with the hub and both candidates' version sets, is
+# examples/smart-home-oven/system-manifest.yaml.
 schema_version: "draft-0.1"
 product:
   id: example-smart-home
