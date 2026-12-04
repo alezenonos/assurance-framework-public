@@ -49,8 +49,12 @@ jobs:
           NOREPLY: users.noreply.github.com
         run: |
           cd "$RUNNER_TEMP/badges"
+          # Vercel deploys every branch from its site/ folder; this config stops it trying to
+          # deploy the badges branch, which has no site to build.
+          mkdir -p site
+          printf '{"git": {"deploymentEnabled": false}}\n' > site/vercel.json
           git init -q -b badges
-          git add coverage.json
+          git add coverage.json site/vercel.json
           git -c user.name="github-actions[bot]" -c user.email="${BOT_ID}@${NOREPLY}" \
             commit -q -m "coverage badge for ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" badges

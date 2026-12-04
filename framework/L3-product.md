@@ -1,6 +1,10 @@
 # L3 — Product validation
 
-**Question:** Do users achieve the intended outcomes? **References:** ISO 9241-210 human-centred design, WCAG 2.2, exploratory testing and usability engineering.
+> **Question:** Do users achieve the intended outcomes?
+>
+> **References:** ISO 9241-210 human-centred design, WCAG 2.2, exploratory testing and usability engineering.
+
+**In the oven example:** the app and the assistant must agree about the oven, and an approval prompt must name the exact action. [Read the step](../handbook/smart-home-oven.md#6-l3-check-the-user-outcome).
 
 - Use representative personas, tasks and realistic data. Observe discovery, decision-making, comparison, exports, recovery and understanding. Include expert and novice users.
 - Execute browser journeys on supported desktop/mobile viewports and browsers; exercise keyboard, screen reader, zoom, focus, contrast and touch. Automated accessibility checks complement manual assessment.

@@ -1,5 +1,9 @@
 # Technical Assurance Playbook
-Draft v0.2. Use the universal L0–L6 framework, meta-assurance and risk-based profiles. These protocols are proposed procedures, not executable tools or evidence of conformance.
+
+**In short:** how to assess each layer in practice: one protocol per area, for engineers, QA specialists and security reviewers.
+
+> [!NOTE]
+> Draft. These protocols are proposed procedures for the universal L0–L6 framework, meta-assurance and risk-based profiles, not executable tools or evidence of conformance.
 
 | Protocol | Scope |
 |---|---|

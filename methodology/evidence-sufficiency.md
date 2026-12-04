@@ -1,5 +1,8 @@
 # Evidence plans and stopping rules
-Draft v0.2, proposed. The [baseline by risk tier](baselines.md) and the [decision policy](decision-policy.md) say which control instances to plan and which are critical. This page says how to decide and record how much evidence each needs, and when an assessment may stop. It sets no universal numbers: targets, counts and caps are chosen by the accountable owner or the approved profile, recorded before any result is seen.
+> [!NOTE]
+> Draft, proposed.
+
+The [baseline by risk tier](baselines.md) and the [decision policy](decision-policy.md) say which control instances to plan and which are critical. This page says how to decide and record how much evidence each needs, and when an assessment may stop. It sets no universal numbers: targets, counts and caps are chosen by the accountable owner or the approved profile, recorded before any result is seen.
 
 **Why.** An assessment can classify every defect it found and still not know whether it looked hard enough. Without a plan fixed in advance, depth follows time and mood, and assessments tend to stop when results look good. That is optional stopping, and it makes PASS unreliable.
 

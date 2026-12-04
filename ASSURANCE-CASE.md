@@ -1,6 +1,11 @@
 # Assurance case architecture
 
-Proposed, inspired by [ISO/IEC/IEEE 15026-2](https://www.iso.org/standard/80625.html), GSN (Goal Structuring Notation) and [SACM](https://www.omg.org/spec/SACM/2.3) (Structured Assurance Case Metamodel). No formal conformance or automated case checker is claimed.
+**In short:** the deliverable of an assessment is a written argument (claims, reasoning, evidence and what counters it) for one scoped release, not a checklist or a score.
+
+> [!NOTE]
+> Proposed, inspired by [ISO/IEC/IEEE 15026-2](https://www.iso.org/standard/80625.html), GSN (Goal Structuring Notation) and [SACM](https://www.omg.org/spec/SACM/2.3) (Structured Assurance Case Metamodel). No formal conformance or automated case checker is claimed.
+
+![Claims, arguments and evidence in an assurance case](handbook/visuals/assurance-case.svg)
 
 The central deliverable is an assurance case for a precisely scoped product and release, not a checklist, maturity score, test count or issue list. Terms are in the [glossary](GLOSSARY.md).
 

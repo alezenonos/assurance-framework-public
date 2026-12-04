@@ -1,5 +1,6 @@
 # Discovery patterns
-Draft v0.2. Proposed procedure, not an executable tool or evidence of conformance.
+> [!NOTE]
+> Draft. A proposed procedure, not an executable tool or evidence of conformance.
 
 **Purpose:** find defects nobody has reported yet. A taxonomy that sorts known defects after the fact shows that the framework can describe them; it does not show that an assessment would have found them. Discovery needs deliberate stimuli built to break the product's assumptions, each with an independent oracle.
 **Controls supported:** mainly L2-NEG-05 (negative and generative testing) and L4-EVAL-10 (evaluator and test validity), plus the control that owns the claim under test, such as L2-ID-01 for an entity mix-up. A pattern is a method of producing evidence for those controls, not a control of its own. A confirmed discovery then becomes a regression test under L2-REG-06.

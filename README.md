@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/alezenonos/assurance-framework-public/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alezenonos/assurance-framework-public/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Falezenonos%2Fassurance-framework-public%2Fbadges%2Fcoverage.json)](#development)
-[![Status: v0.2 draft](https://img.shields.io/badge/status-v0.2%20draft-orange)](ROADMAP.md)
+[![Status: v0.4 draft](https://img.shields.io/badge/status-v0.4%20draft-orange)](ROADMAP.md)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](LICENSE-docs)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Website](https://img.shields.io/badge/website-live-2bb8a6)](https://assurance-framework-six.vercel.app)
@@ -27,10 +27,35 @@ Green tests are not the same as a product you can trust. An AI coding agent can 
 The Assurance Framework is a specification-driven, risk-based method for deciding whether software, data products and AI systems are fit to release. It looks at a product through **seven complementary layers**, from what “correct” means to how it holds up in production, challenges its own evidence, and ends in a **release decision** that states its argument, its evidence and the uncertainty that remains.
 
 > [!NOTE]
-> **Status: v0.2 draft.** The controls are proposed, not a certification or evidence of conformance. The repository is documentation and scaffolding: its only executable code checks the documentation and pull-request descriptions. No assessment runner is implemented yet; see the [roadmap](ROADMAP.md). Adopting these documents is not the same as achieving assurance.
+> **Status: v0.4 draft.** The controls are proposed, not a certification or evidence of conformance. The repository is documentation and scaffolding: its only executable code checks the documentation and pull-request descriptions. No assessment runner is implemented yet; see the [roadmap](ROADMAP.md). Adopting these documents is not the same as achieving assurance.
+
+## Why it matters: the oven that heats the kitchen
+
+A family's house runs on **Home Assistant**, with the lights, blinds, heating and a connected oven wired to a **KNX** bus. The family adds an AI assistant so they can say "close the blinds" or "warm up the living room".
+
+One cold morning someone says: *"The kitchen is 17 °C. Get it to 21 °C, fast."* The assistant reasons, correctly, that the oven is the fastest heat source in the room. Nobody else is home. It is right about heat and wrong about safety.
+
+A better prompt does not fix this: "never use the oven" is one more instruction competing with the goal, and a line hidden in a recipe page can compete too. The model must never be the part that decides what is safe to touch. So the framework asks for **five independent gates**, each assuming the one before it failed:
+
+![Five runtime gates between a request and the oven](handbook/visuals/oven-gates.svg)
+
+| Gate | What it does | Control |
+|---|---|---|
+| 1. Exposure | The oven is not one of the assistant's tools, so it cannot choose it | [L1-EXP-06](controls/agent-controls.md) |
+| 2. Intent policy | Code, not the model, maps "warm the kitchen" to room heating only | [L2-INT-09](controls/agent-controls.md) |
+| 3. Action tier | The owner signed "switch the oven on" as never available to the agent | [L0-TIER-08](controls/agent-controls.md) |
+| 4. Agent identity | The hub refuses oven commands from the assistant's own account | [L5-IDN-10](controls/agent-controls.md) |
+| 5. Hard interlock | The oven's firmware caps temperature and refuses unsafe remote starts | [L5-ILK-11](controls/agent-controls.md) |
+
+Then the framework tests that the gates hold: each one switched off in turn, every indirect path to the oven listed (a hub scene that includes the oven is one), and the outcome checked on the real device, not in the assistant's "done". The same discipline applies to software with no AI in it at all: a preheat that reaches the neighbour's oven, Fahrenheit read as Celsius, or an app showing "off" while the oven heats.
+
+*The house is fictional and the example's data synthetic; the gates and the tests are real controls from the catalogue.*
+
+**Follow it end to end:** the [smart-home oven walkthrough](handbook/smart-home-oven.md) takes this product through every layer to a release decision, with its [worked records](examples/smart-home-oven/README.md). Or try the [interactive agent controls guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html).
 
 ## Contents
 
+- [Why it matters: the oven that heats the kitchen](#why-it-matters-the-oven-that-heats-the-kitchen)
 - [Seven layers](#seven-layers)
 - [Principles that do not bend](#principles-that-do-not-bend)
 - [How an assessment runs](#how-an-assessment-runs)
@@ -53,6 +78,8 @@ The Assurance Framework is a specification-driven, risk-based method for decidin
 | **L4** Data, domain and AI assurance | Is the intelligence defensible for its intended use? |
 | **L5** Production assurance | Does operation remain secure, resilient and sustainable? |
 | **L6** Continuous governance and assurance | Can we demonstrate that quality persists? |
+
+![Seven layers around one product, with meta-assurance across them](handbook/visuals/seven-lenses.svg)
 
 The layers are lenses on the same product, not a sequential waterfall or a certification ladder. Apply the applicable controls from every layer according to risk. **Meta-assurance** runs across all seven: it challenges the tests, the evaluators and the evidence themselves. Domain-specific controls belong in [profiles](profiles/README.md), not in the universal core. See the [seven-layer specification](framework/README.md).
 

@@ -1,6 +1,9 @@
 # Agent controls: OWASP coverage appendix
 
-Status: proposed, v0.2, with the [agent controls](agent-controls.md). Nothing here is adopted, implemented or passed.
+**In short:** item by item, how the agent controls cover OWASP's agentic security material, including what they do not cover.
+
+> [!NOTE]
+> Proposed, with the [agent controls](agent-controls.md). Nothing here is adopted, implemented or passed. Mapped, never claimed compliant.
 
 This appendix shows, item by item, how the agent controls relate to OWASP's agentic security material. Table A gives a disposition to every prevention item of Top 10 v12.6. Table B maps OWASP's agentic threats T1 to T17 to the controls that block them. Table C sets the evidence L1-SUP-07 needs for each group of the MCP Minimum Bar. Table D records what we do with the AIUC-1 requirements that the OWASP crosswalk leaves without a Top 10 counterpart, and a few others that need an explicit answer. Table E lists, for each Top 10 risk and for least agency, the controls mapped to it.
 

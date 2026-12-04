@@ -1,10 +1,18 @@
 # Assurance at a glance
 
-*A five-minute illustrated introduction. Read this first, then the [full handbook](README.md) for explanations and the [technical playbook](../playbook/README.md) for procedures. All examples are illustrative, not executed assurance evidence.*
+**In short:** the whole framework in five minutes and seven pictures: why independent evidence matters, the seven layers, what QA of an AI agent means, and how a test result becomes a release decision.
+
+> [!TIP]
+> Read this first, then the [full handbook](README.md) for explanations and the [technical playbook](../playbook/README.md) for procedures.
+
+> [!NOTE]
+> All examples are illustrative, not executed assurance evidence.
 
 ## 1. Why do we need this?
 
 An AI coding agent can generate a feature, tests and a convincing completion message — all based on the same misunderstanding. Independent assurance starts with what the product must achieve, not with what the author says it does.
+
+> *"The kitchen is 17 °C. Get it to 21 °C, fast."* A smart-home assistant reasons, correctly, that the oven is the fastest heat source in the room. It is right about heat and wrong about safety. Its "done" would be fluent either way. [Why the oven needs five gates](../README.md#why-it-matters-the-oven-that-heats-the-kitchen).
 
 ![independent evidence](visuals/independent-evidence.svg)
 
@@ -52,7 +60,10 @@ Use a sandbox or synthetic recipient, inspect the actual target state, validate 
 
 ![release decision](visuals/release-decision.svg)
 
-**Illustrative example:** 99 of 100 decisive tests pass, but the remaining test proves a critical duplicate-payment defect. The release is blocked. A missing critical test would also block. A recommendation is not deployment authorization. Non-blocking conditions require an owner, scope, expiry, residual-risk treatment and follow-up. For canonical statuses and existing-live-product adoption rules, see the [decision policy](../methodology/decision-policy.md).
+> [!IMPORTANT]
+> **A blocker cannot be averaged away.** In this illustration, 99 of 100 decisive tests pass, but the remaining test proves a critical duplicate-payment defect. The release is blocked. A missing critical test would also block.
+
+A recommendation is not deployment authorization. Non-blocking conditions require an owner, scope, expiry, residual-risk treatment and follow-up. For canonical statuses and existing-live-product adoption rules, see the [decision policy](../methodology/decision-policy.md).
 
 ## 6. The same method, different risks
 

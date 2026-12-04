@@ -1,6 +1,11 @@
 # Research agenda
 
-Proposed questions, not established contributions. Distinguish adoption feasibility, defect discovery, defect prevention, and assurance-evidence validity. Avoid tuning on final test data.
+**In short:** the questions the framework still has to answer with evidence, stated as testable hypotheses.
+
+> [!NOTE]
+> Proposed questions, not established contributions.
+
+Distinguish adoption feasibility, defect discovery, defect prevention, and assurance-evidence validity. Avoid tuning on final test data.
 
 ## Hypotheses
 - H1: layered, risk-based independent assurance increases verified material defect recall and evidence quality versus conventional agentic review at comparable cost.

@@ -1,5 +1,11 @@
 # Templates
-Markdown scaffolds for the records an assessment produces. Structured schemas and automated validation are future work. Do not treat blank fields as a pass. Terms are in the [glossary](../GLOSSARY.md).
+
+**In short:** blank records for every step of an assessment. The [oven worked records](../examples/smart-home-oven/README.md) show each one filled in.
+
+> [!IMPORTANT]
+> A blank field is never a pass. Structured schemas and automated validation are future work.
+
+Markdown scaffolds for the records an assessment produces. Terms are in the [glossary](../GLOSSARY.md).
 
 | Template | Use it for |
 |---|---|
@@ -14,4 +20,5 @@ Markdown scaffolds for the records an assessment produces. Structured schemas an
 | [Claim inventory](claim-inventory.md) | Every claim the product makes: its meaning, sources, coverage, vintage, prohibited inferences and trace |
 | [Release decision](release-decision.md) | The release decision in the decision policy's words, and the accountable approval |
 | [Regulatory obligation](regulatory-obligation.md) | One obligation and whether it applies |
+| [Research change proposal](research-change-proposal.md) | A change to the controls from new research or a new edition of a standard |
 | [Lesson](lesson.md) | A practice or historical defect family learned from a source |

@@ -1,6 +1,10 @@
 # L1 — Engineering integrity
 
-**Question:** Is the system engineered correctly? **References:** ISO/IEC 25010, NIST SSDF, OWASP ASVS, secure-by-design and architecture practices.
+> **Question:** Is the system engineered correctly?
+>
+> **References:** ISO/IEC 25010, NIST SSDF, OWASP ASVS, secure-by-design and architecture practices.
+
+**In the oven example:** the oven's controls are never on the assistant's tool list, so it cannot choose them. [Read the step](../handbook/smart-home-oven.md#4-l1-engineer-it).
 
 - Inspect purpose, critical execution paths, system boundaries, ownership, failure propagation, data flow, dependencies and architecture decision records (ADRs).
 - Review correctness, maintainability, complexity, coupling, duplicated logic, dead code, unused configuration, error handling, typing, concurrency and AI-generated overengineering.

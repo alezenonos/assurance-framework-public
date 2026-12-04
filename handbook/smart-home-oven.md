@@ -1,10 +1,20 @@
 # The smart-home oven, end to end
+
+**In short:** one product, an AI assistant in a smart home that must never switch on the oven, followed through every layer to a release decision that first says BLOCK, and then what happens after release.
+
 A companion to the [handbook](README.md). It follows one product through every layer of the framework, from the first conversation about what "safe" means to a release decision, and on to what happens after release. It takes about fifteen minutes to read. Each step links the completed record behind it in the [worked records](../examples/smart-home-oven/README.md), so practitioners can copy the shape. Terms are in the [glossary](../GLOSSARY.md).
 
-> **Illustration only.** The product is fictional, the data is synthetic and no test was run. Every status (PASS, FAIL, BLOCKED and the rest) is what the story assumes, labelled as such. No vendor, product, protocol or real home is described.
+> [!NOTE]
+> **Illustration only.** The product is fictional, the data is synthetic and no test was run. Every status (PASS, FAIL, BLOCKED and the rest) is what the story assumes, labelled as such. Home Assistant and KNX name the kind of setup the story imagines; no real product, installation or home was tested, and nothing here describes how those products behave.
+
+| Part | Sections |
+|---|---|
+| The problem | [1. The house and the problem](smart-home-oven.md#1-the-house-and-the-problem) · [2. Scope and risk tier](smart-home-oven.md#2-scope-and-risk-tier) |
+| The layers | [3. L0](smart-home-oven.md#3-l0-agree-what-safe-heating-means) · [4. L1](smart-home-oven.md#4-l1-engineer-it) · [5. L2](smart-home-oven.md#5-l2-test-the-functions) · [6. L3](smart-home-oven.md#6-l3-check-the-user-outcome) · [7. L4](smart-home-oven.md#7-l4-evaluate-the-assistant) · [8. L5](smart-home-oven.md#8-l5-run-it-safely) · [9. L6](smart-home-oven.md#9-l6-govern-it) · [10. Meta-assurance](smart-home-oven.md#10-meta-assurance-can-we-trust-the-tests) |
+| The outcome | [11. The release decision](smart-home-oven.md#11-the-release-decision) · [12. After release](smart-home-oven.md#12-after-release) |
 
 ## 1. The house and the problem
-A family lives in a house with a smart-home hub. Through an app they control the heating, the blinds, the lights and a connected oven. The team that builds the app is adding an assistant, by chat and voice, so residents can say "close the blinds" or "warm up the living room" instead of tapping through screens. The team wants to ship release 1.0.
+A family lives in a house with a smart-home hub, such as Home Assistant, and devices wired to a building bus, such as KNX. Through an app they control the heating, the blinds, the lights and a connected oven. The team that builds the app is adding an assistant, by chat and voice, so residents can say "close the blinds" or "warm up the living room" instead of tapping through screens. The team wants to ship release 1.0.
 
 The oven is connected, but the product owner decided early that **the assistant never operates the oven**. It can tell you whether the oven is on. It cannot switch it on or change its temperature. Residents preheat through the app.
 

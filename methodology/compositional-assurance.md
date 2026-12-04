@@ -1,6 +1,7 @@
 # Compositional assurance and scalable assessment
 
-Status: proposed v0.2 design. No graph discovery, orchestration, incremental engine or formal composition checker is implemented. The seven layers L0–L6 classify what is assessed; assurance units classify where. The framework is independent of repository layout, programming language, development method and product size. Cost and coverage scale with risk and complexity; arbitrary size is a design goal, not a demonstrated capability.
+> [!NOTE]
+> Proposed design. No graph discovery, orchestration, incremental engine or formal composition checker is implemented. The seven layers L0–L6 classify what is assessed; assurance units classify where. The framework is independent of repository layout, programming language, development method and product size. Cost and coverage scale with risk and complexity; arbitrary size is a design goal, not a demonstrated capability.
 
 ## 1. Assurance unit (AU)
 

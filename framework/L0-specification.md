@@ -1,6 +1,10 @@
 # L0 — Specification and semantic integrity
 
-**Question:** Have we agreed what correct means? **References:** ISO/IEC/IEEE 29148, controlled language inspired by ASD-STE100 (Simplified Technical English), EARS (Easy Approach to Requirements Syntax), the ubiquitous language of DDD (domain-driven design), SBVR (Semantics of Business Vocabulary and Business Rules), DMN (Decision Model and Notation), BDD (behaviour-driven development) and Design by Contract.
+> **Question:** Have we agreed what correct means?
+>
+> **References:** ISO/IEC/IEEE 29148, controlled language inspired by ASD-STE100 (Simplified Technical English), EARS (Easy Approach to Requirements Syntax), the ubiquitous language of DDD (domain-driven design), SBVR (Semantics of Business Vocabulary and Business Rules), DMN (Decision Model and Notation), BDD (behaviour-driven development) and Design by Contract.
+
+**In the oven example:** the team defines "off" as the oven's own report no older than 60 seconds, so a lost connection can never be shown as "off". [Read the step](../handbook/smart-home-oven.md#3-l0-agree-what-safe-heating-means).
 
 ## Practice
 - Establish product purpose, intended users, permitted and prohibited uses, stakeholder decision authority and risks. Define non-functional and regulatory requirements where applicable.

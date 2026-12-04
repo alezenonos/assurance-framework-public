@@ -140,3 +140,4 @@ One table per layer. Each control name links to the file that defines it.
 | L6-AGR-11 | [Agent registry and lifecycle](../controls/agent-controls.md#l6-agr-11-agent-registry-and-lifecycle) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L6-ENV-12 | [Operating envelope and runtime monitoring](../controls/agent-controls.md#l6-env-12-operating-envelope-and-runtime-monitoring) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L6-INC-13 | [Agent incident response](../controls/agent-controls.md#l6-inc-13-agent-incident-response) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
+| L6-AIN-14 | [Assessor integrity](../controls/meta-assurance.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |

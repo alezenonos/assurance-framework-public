@@ -1,6 +1,11 @@
 # Related work and positioning
 
-Preliminary reference review, 30 November 2026. This is not a systematic literature review or a novelty claim. The framework intentionally builds on established assurance, verification and validation (V&V), requirements, testing and governance practices. Its intended contribution is a practical, risk-adaptive implementation for independent software assurance in the AI-assisted development era.
+**In short:** what the framework builds on, and where it differs.
+
+> [!NOTE]
+> Preliminary reference review, 30 November 2026. Not a systematic literature review or a novelty claim.
+
+The framework intentionally builds on established assurance, verification and validation (V&V), requirements, testing and governance practices. Its intended contribution is a practical, risk-adaptive implementation for independent software assurance in the AI-assisted development era.
 
 ## Established approaches
 

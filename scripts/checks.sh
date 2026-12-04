@@ -11,7 +11,8 @@
 #   docs     scripts/check_docs.py: control IDs, links and anchors, code fences, YAML, baselines,
 #            control defaults (C or D), agent-control fields, compliance-claim wording, OWASP
 #            appendix Tables A and E, Table A against the controls' Sources, the glossary's control
-#            families and layers, and retired IDs
+#            families and layers, and retired IDs; then scripts/export_catalogue.py --check, that
+#            catalogue/controls.json matches the documents and its schema
 #   extra    each checks.d/*.sh, in name order, where that folder exists. A checkout without it
 #            has no extra checks, and the group says so.
 #
@@ -34,6 +35,7 @@ quality() {
 
 docs() {
   python3 scripts/check_docs.py
+  python3 scripts/export_catalogue.py --check
 }
 
 extra() {

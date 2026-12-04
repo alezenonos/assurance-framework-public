@@ -1,6 +1,11 @@
 # Standards and practice alignment
 
-Reference map, not a clause-level compliance audit. Abbreviations are in the [glossary](../GLOSSARY.md). Verify editions, applicability and licensing before adopting formal requirements. Do not reproduce proprietary standards. Internal targets are proposed, not mandated by the cited standards.
+**In short:** which established standards and practices inform each layer, and how.
+
+> [!NOTE]
+> A reference map, not a clause-level compliance audit.
+
+Abbreviations are in the [glossary](../GLOSSARY.md). Verify editions, applicability and licensing before adopting formal requirements. Do not reproduce proprietary standards. Internal targets are proposed, not mandated by the cited standards.
 
 | Layer | References | Use |
 |---|---|---|
