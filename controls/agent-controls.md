@@ -1,6 +1,6 @@
 # Agent controls
 
-**In short:** 23 controls for systems in which an AI model chooses tools or actions: action tiers, runtime gates, go-live evidence and containment. The [interactive guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html) walks through them on the smart-home oven.
+**In short:** 23 controls for systems in which an AI model chooses tools or actions: action tiers, runtime gates, go-live evidence and containment. The [interactive guide](https://codeassurance.dev/agent-controls-guide.html) walks through them on the smart-home oven.
 
 > [!NOTE]
 > Proposed extension. Nothing here is adopted, implemented or passed.

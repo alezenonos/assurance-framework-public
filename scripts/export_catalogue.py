@@ -146,6 +146,29 @@ def lifecycle(root: Path, known: set[str]) -> dict[str, dict]:
     return {k: v or {} for k, v in records.items()}
 
 
+def check_release_dates(root: Path, life: dict[str, dict], version: str) -> None:
+    """Check that every introduced_in and changed_in names a release in the changelog.
+
+    'unreleased' is allowed only while the changelog lists pending changes: a release dates what
+    it ships.
+    """
+    lines = (root / CHANGELOG).read_text(encoding="utf-8").splitlines()
+    released = {m.group(1) for m in map(RELEASE_RE.match, lines) if m}
+    pending = version.endswith("+unreleased")
+    dates = sorted((cid, key, str(rec[key])) for cid, rec in life.items()
+                   for key in ("introduced_in", "changed_in") if key in rec)
+    stale = [f"{cid} {key}" for cid, key, value in dates if value == "unreleased" and not pending]
+    if stale:
+        raise ExportError(f"{LIFECYCLE} says 'unreleased' for {', '.join(stale)}, "
+                          f"but {CHANGELOG} has no pending changes (catalogue {version}): "
+                          "set each to the release that shipped it")
+    unknown = [f"{cid} {key} {value}" for cid, key, value in dates
+               if value != "unreleased" and value not in released]
+    if unknown:
+        raise ExportError(f"{LIFECYCLE} names releases {CHANGELOG} does not have: "
+                          + ", ".join(unknown))
+
+
 def build(root: Path) -> dict:
     """Assemble the catalogue document from the Markdown sources and the lifecycle file."""
     tiers = baseline(root)
@@ -155,6 +178,8 @@ def build(root: Path) -> dict:
         raise ExportError("controls without both a definition and a baseline row: "
                           + ", ".join(missing))
     life = lifecycle(root, set(defined))
+    version = catalogue_version(root)
+    check_release_dates(root, life, version)
     controls = []
     for control_id, row in tiers.items():
         d = defined[control_id]
@@ -175,7 +200,7 @@ def build(root: Path) -> dict:
         controls.append(control)
     retired = [{"id": old, "replaced_by": new or None}
                for old, new in sorted(check_docs.retired_ids(root).items())]
-    return {"format_version": FORMAT_VERSION, "catalogue_version": catalogue_version(root),
+    return {"format_version": FORMAT_VERSION, "catalogue_version": version,
             "generated_by": "scripts/export_catalogue.py", "tiers": list(check_docs.TIERS),
             "controls": controls, "retired": retired}
 

@@ -5,9 +5,9 @@ type: software
 authors:
   - name: "Assurance Framework contributors"
 repository-code: "https://github.com/alezenonos/assurance-framework-public"
-url: "https://assurance-framework-six.vercel.app"
+url: "https://codeassurance.dev"
 license: CC-BY-4.0
-version: "0.4.2"
+version: "0.4.3"
 date-released: "2026-12-04"
 keywords:
   - software assurance

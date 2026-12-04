@@ -15,7 +15,7 @@ The levels are: **unit** (one function, no I/O), **integration** (real files, pr
 ### RF-01 Fail-open verdict
 A later error, a cap, a retry or weaker evidence turns a failure or a gap into a pass.
 
-- **Review:** On every error, timeout, cap, retry and empty input, does the result get worse or stay the same, never better? Is "could not check" reported as its own status?
+- **Review:** On every error, timeout, cap, retry and empty input, does the result get worse or stay the same, never better? Is "could not check" reported as its own status? Does the decision to check at all depend on data the checked party can edit (a tier, a flag, a field in the evidence itself)? If so, let the person relying on the result require the check independently.
 - **Unit:** a decision table: for each blocker, a case where it alone is present and the verdict is BLOCK. A property test: adding a failed, blocked or errored check never improves the verdict.
 - **Integration:** run the tool with each dependency missing or failing (scanner absent, network refused, malformed output, empty output) and assert a non-passing status.
 - **End-to-end:** a known-bad project must never pass.
@@ -32,7 +32,7 @@ A plan or worked example leaves out what its tier requires, then recommends rele
 Symbolic links, the working tree or an over-broad exemption let unreviewed content past a check.
 
 - **Review:** Does the check read committed inputs only? Does it follow links? Is each exemption exactly as wide as the test that compensates for it?
-- **Unit:** a case just outside each exemption is still checked.
+- **Unit:** a case just outside each exemption is still checked. For a trust decision on parsed input, feed the parser's less common features too (in YAML: anchors, aliases, merge keys, duplicate keys) and accept only the entry type expected (a regular file, not a link or a directory).
 - **Integration:** an added, removed or retargeted link is reported; an uncommitted edit is ignored.
 
 ### RF-04 Secret exposure
@@ -53,14 +53,14 @@ A command deletes or overwrites data it did not create.
 A hand-written parser or pattern diverges from the format's specification or matches too much.
 
 - **Review:** Which inputs does the specification allow that the code does not (relative paths, document markers, nested delimiters, duplicates, empty files)?
-- **Unit:** cases from the specification, including the edges; duplicate identifiers are rejected; a false-positive corpus for each pattern.
+- **Unit:** cases from the specification, including the edges; duplicate identifiers are rejected; a false-positive corpus for each pattern. Where a snapshot or diff uses sentinel values, a state-transition table (added, changed, deleted, restored, never listed) shows each state is told apart.
 - **Integration:** real files from the ecosystems the tool claims to support.
 
 ### RF-07 CI and runner semantics
 Concurrency, expression scope, credentials, clean-runner dependencies or the working directory behave differently from the author's shell.
 
 - **Review:** Does the pipeline run from a clean checkout with only its declared dependencies? Is every fetch authenticated? Can an event cancel a running check it should not?
-- **Integration:** a workflow lint for each rule learned; the declared commands are smoke-tested on a clean runner.
+- **Integration:** a workflow lint for each rule learned; the declared commands are smoke-tested on a clean runner. A step that compares with another ref is run from a shallow checkout: it fetches the ref or fails in CI, never skips.
 
 ### RF-08 Contradiction between rules
 Two documents, two rules, or a schema and its code disagree, so no evidence can satisfy both.
@@ -78,13 +78,13 @@ A regenerated output keeps an old copy, or an update replaces data it should add
 An older install, another package manager or a non-standard tool location is not handled.
 
 - **Review:** Does each instruction and detection cover every ecosystem and version the tool claims to support? Does each suggested command actually produce the result it promises?
-- **Integration:** the detection runs against each supported ecosystem's fixture; each suggested command is run once in a sandbox.
+- **Integration:** the detection runs against each supported ecosystem's fixture; each suggested command is run once in a sandbox. Each fixture also runs as a folder inside a larger repository, not only at the repository root.
 
 ### RF-11 UI state or progressive enhancement
 A control shows the wrong state, content disappears without scripts, or navigation hides its target.
 
 - **Review:** What does the page show without JavaScript, at each toggle state, and after following an in-page link?
-- **End-to-end:** a browser check per state, with scripts disabled, and for anchor targets under fixed headers.
+- **End-to-end:** a browser check per state, with scripts disabled, and for anchor targets under fixed headers; menus and panels at a short landscape phone size (for example 568x320) keep every item reachable.
 
 ### RF-12 Test oracle that cannot fail
 A known-bad case is built so it cannot show the defect it is meant to catch.
@@ -103,7 +103,7 @@ A merge, a reconstruction, a second output format or a multi-target setup loses 
 
 - **Review:** List every path that produces or rebuilds this result (fresh run, merge, re-render, other formats, other targets). Does each carry every field, warning and blocker the first one does?
 - **Unit:** a parity test: the same result rendered or rebuilt by each path carries the same versions, warnings and blockers.
-- **Integration:** round-trip: write, reconstruct, compare.
+- **Integration:** round-trip: write, reconstruct, compare. Include every lifecycle step the artefact can go through (merge, reseal, sign, re-sign, verify), not only the first write.
 - **Release:** the gate decision after a merge equals the decision recomputed from scratch.
 
 ### RF-15 Trusted input read after untrusted code ran
@@ -112,6 +112,14 @@ The assessing tool reads its own baseline, catalogue or configuration after the 
 - **Review:** Which inputs does the tool trust? Are all of them captured before any project command runs, and used from that capture afterwards?
 - **Integration:** a hostile project whose build step edits the baseline, catalogue or configuration; the verdict must not change.
 - **Release:** release runs use the snapshot taken before execution and record its hash.
+
+## When no reviewer ran
+A review that did not run finds nothing, and a change with no findings looks exactly like a change nobody reviewed. An automated reviewer can stop without saying so loudly: a usage limit, an outage, an expired installation or a configuration change. So "no reviewer ran" is a gap of its own, never a clean review.
+
+- **Record who reviewed.** For each change, keep evidence that a reviewer completed a review of it: a success status from the reviewer, or its review or findings on the change, with the commit it reviewed. A failed, still-running or skipped status is not a review, and neither is a notice that the reviewer hit a usage limit, rate limit or error.
+- **Treat it as missing evidence.** A change nobody reviewed has no findings because nobody looked, so it should never count towards a PASS. A release candidate that includes an unreviewed change should report L6-ISS-03 as PARTIAL, or NOT_ASSESSED if no change in it was reviewed. If that instance is critical, the [release rules](decision-policy.md#3-release-rules) then block the release until the change is reviewed, with no waiver; otherwise the gap can go ahead only as a RECOMMEND WITH CONDITIONS condition, with everything those rules ask for. A release gate should list every change merged since the last release with no completed review. This is guidance until L6-ISS-03 itself says so.
+- **Fall back to an independent review.** When the usual reviewer does not complete, run another one before the change is called ready: a reviewer that did not write the change and starts from the diff, the requirement and these family questions, not from the author's reasoning (for example a coding agent started fresh, with only the diff and this page). It posts its findings on the change like any other reviewer, and they get the same dispositions as any other.
+- **Say which reviewer it was.** The fallback names itself and the commit it reviewed in its comment. A tool that reads that should report the account that posted the comment alongside the reviewer name it claims. A fallback of the same kind as the author (a model reviewing a model's change) is weaker evidence than a person or a different kind of reviewer, and even a different model is not automatically independent ([decision policy §5](decision-policy.md#5-authority-and-evidence)). State that limit in the review comment and in the change's review notes, and prefer a person for changes that touch a trust boundary.
 
 ## Keeping this page honest
 Each family's checks are evidence for [L6-ISS-03](../controls/README.md) only where they run. A check listed here and not wired into the build is a plan, not a control. When a review finds a defect that fits no family, add a family rather than stretching the nearest one.

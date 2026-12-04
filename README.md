@@ -9,13 +9,13 @@
 [![Status: v0.4 draft](https://img.shields.io/badge/status-v0.4%20draft-orange)](ROADMAP.md)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](LICENSE-docs)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
-[![Website](https://img.shields.io/badge/website-live-2bb8a6)](https://assurance-framework-six.vercel.app)
+[![Website](https://img.shields.io/badge/website-live-2bb8a6)](https://codeassurance.dev)
 
-[Website](https://assurance-framework-six.vercel.app) ·
+[Website](https://codeassurance.dev) ·
 [At a glance](handbook/at-a-glance.md) ·
 [Handbook](handbook/README.md) ·
 [Controls](controls/README.md) ·
-[Agent controls guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html) ·
+[Agent controls guide](https://codeassurance.dev/agent-controls-guide.html) ·
 [Roadmap](ROADMAP.md)
 
 </div>
@@ -51,7 +51,7 @@ Then the framework tests that the gates hold: each one switched off in turn, eve
 
 *The house is fictional and the example's data synthetic; the gates and the tests are real controls from the catalogue.*
 
-**Follow it end to end:** the [smart-home oven walkthrough](handbook/smart-home-oven.md) takes this product through every layer to a release decision, with its [worked records](examples/smart-home-oven/README.md). Or try the [interactive agent controls guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html).
+**Follow it end to end:** the [smart-home oven walkthrough](handbook/smart-home-oven.md) takes this product through every layer to a release decision, with its [worked records](examples/smart-home-oven/README.md). Or try the [interactive agent controls guide](https://codeassurance.dev/agent-controls-guide.html).
 
 ## Contents
 
@@ -120,7 +120,7 @@ The [first-assessment walkthrough](handbook/first-assessment.md) follows all eig
 | Learning by example | [The smart-home oven, end to end](handbook/smart-home-oven.md): one product through every layer to a release decision, with its [worked records](examples/smart-home-oven/README.md) |
 | A leader or risk owner | [Decision policy](methodology/decision-policy.md), [baseline by risk tier](methodology/baselines.md) and [assurance case](ASSURANCE-CASE.md) |
 | An engineer or QA specialist | [Technical playbook](playbook/README.md) and [control catalogue](controls/README.md) |
-| Building an AI agent | [Agent controls](controls/agent-controls.md), the [Agent QA Protocol](methodology/agent-qa.md) and the [interactive guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html) (source: [site/agent-controls-guide.html](site/agent-controls-guide.html)) |
+| Building an AI agent | [Agent controls](controls/agent-controls.md), the [Agent QA Protocol](methodology/agent-qa.md) and the [interactive guide](https://codeassurance.dev/agent-controls-guide.html) (source: [site/agent-controls-guide.html](site/agent-controls-guide.html)) |
 | Working in a regulated sector | [Regulated profiles for banking and healthcare](profiles/regulated/README.md) |
 | Looking up a term | [Glossary](GLOSSARY.md) |
 
