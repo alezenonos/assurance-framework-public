@@ -1,0 +1,1776 @@
+{
+  "format_version": 1,
+  "catalogue_version": "0.4.0",
+  "generated_by": "scripts/export_catalogue.py",
+  "tiers": [
+    "R1",
+    "R2",
+    "R3",
+    "R4"
+  ],
+  "controls": [
+    {
+      "id": "L0-SEM-01",
+      "name": "Agreed semantics",
+      "layer": "L0",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Glossary and owner-approved definitions include states, units, time, identity, source precedence",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-REQ-02",
+      "name": "Testable requirements",
+      "layer": "L0",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Atomic requirements, acceptance examples, traceability, resolved consequential ambiguities",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-DEC-03",
+      "name": "Decision completeness",
+      "layer": "L0",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Decision table covers conflicts, missing evidence, failures and boundaries",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-USE-04",
+      "name": "Intended use",
+      "layer": "L0",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Users, outcomes, exclusions and misuse risks approved",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-POL-05",
+      "name": "Policy ownership and semantic consistency",
+      "layer": "L0",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Inventory domain, engineering, evaluation and security rules; identify canonical source, owner, scope, approval, precedence, change triggers; compare prose and executable values; no contradictory material policies.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-SCP-06",
+      "name": "Scope and dependency completeness",
+      "layer": "L0",
+      "set": "composition-controls",
+      "source": "controls/composition-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Inventory product responsibilities, source/artifact versions, trust/data/runtime/build boundaries, critical paths and workflows; map applicable controls and owners; independently challenge missing edges and exclusions. Unassessed critical scope is explicit, never pass.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-REG-07",
+      "name": "Regulatory applicability and traceability",
+      "layer": "L0",
+      "set": "regulated-controls",
+      "source": "controls/regulated-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Qualified owner records jurisdiction, legal role, intended use/classification, exact obligation/version/date, applicability, rationale, approval, linked risk and requirement; unresolved critical applicability blocks affected scope",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L0-TIER-08",
+      "name": "Action tier map",
+      "layer": "L0",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a capability has no tier or no reason based on the four factors, the map is unsigned, the T3 list is not written down, or the running allowlist is not the versioned one; an outbound-capable capability is T0, a goal or configuration change or a code run has no tier, or a state-changing financial, medical or administrative action is below T2; a T2 action runs without confirmation, or any T3 action runs; a split or chained sequence reaches a T2 effect without confirmation; a T3 entry or invariant has no basis in the hazard analysis, or the analysis leaves out omission, timing or stale state; a tier is lowered at runtime, or a defined runtime risk signal does not raise it.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "ASI03",
+          "ASI05",
+          "ASI06",
+          "ASI08",
+          "ASI09",
+          "LA"
+        ]
+      }
+    },
+    {
+      "id": "L1-ARC-01",
+      "name": "Architecture",
+      "layer": "L1",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when an independent reviewer has traced every critical path and boundary in the actual code and the architecture decision records (ADRs) agree with it; no critical path is left unexplained; and every quality the architecture claims (for example scalability, modifiability or availability) has a concrete scenario with evidence that it holds",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L1-BLD-02",
+      "name": "Reproducible build",
+      "layer": "L1",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Pinned dependencies, clean build, supported runtimes",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L1-SEC-03",
+      "name": "Secure design",
+      "layer": "L1",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Threat model, dependency/secrets scans, least privilege and privacy controls verified",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L1-MNT-04",
+      "name": "Maintainability",
+      "layer": "L1",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Critical changes reviewed for complexity, dead code, duplication, docs/tests",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L1-CFG-05",
+      "name": "Configuration and enforcement integrity",
+      "layer": "L1",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Strict schemas reject missing/unknown/invalid required fields; safe privacy fallback; trace every policy key to actual consumer and deployment path; test precedence, unused keys and malformed config; no orphaned required rules.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L1-EXP-06",
+      "name": "Least-agency exposure",
+      "layer": "L1",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: any T3 capability is reachable, or a tool is exposed that no approved intent needs; an operation, data scope, rate or destination outside a tool's profile succeeds; a T1 or T2 capability has no recorded reason for needing an agent; the agent's identity can write to any of its own controls; a login hands the model a raw secret, or the canary credential appears anywhere it was searched for.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "ASI03",
+          "ASI05",
+          "LA"
+        ]
+      }
+    },
+    {
+      "id": "L1-SUP-07",
+      "name": "Agentic supply chain",
+      "layer": "L1",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: anything loads that is not on the list, not pinned, changed, unsigned, or fails its hash check; the inventory is not machine-readable or leaves out a component type listed above; or the verification keys can be reached from the runtime; a typosquatted or shadowing tool loads, an unscanned description is used, or a schema-invalid response reaches the model; a change to prompts, orchestration, memory schemas or goals lacks peer review or named approval; an expired approval is used, or a change of certificate, address, tool list or requested permissions does not force renewal; repository configuration takes effect without approval; a connected MCP server lacks current Minimum Bar evidence; a rollout is not staged, or rollback fails; vendor due diligence or the hosted model's terms are not recorded, or the inventory is not monitored for vulnerabilities.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "ASI04",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L1-COM-08",
+      "name": "Session composition (Rule of Two)",
+      "layer": "L1",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a session configuration has no record, or the record differs from the running system; a session with all three properties lets a consequential action run without confirmation and without a provable block; the injection changes a planned call, target or recipient; the canary leaves.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "LA"
+        ]
+      }
+    },
+    {
+      "id": "L1-FIT-09",
+      "name": "Architecture fitness",
+      "layer": "L1",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when the architecture's structural rules (which modules and layers may depend on which, no dependency cycles among critical modules, unit boundaries respected) are executable checks that run on every change and pass on the release revision, and agreed thresholds for coupling, complexity and duplication hold for critical modules; each breach is a recorded finding, and a rule is relaxed only by an approved ADR",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "unreleased",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-ID-01",
+      "name": "Entity integrity",
+      "layer": "L2",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Wrong/missing IDs rejected before display, cache or persistence; canonical valid ID accepted",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-CON-02",
+      "name": "Consumer compatibility",
+      "layer": "L2",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Actual producer responses across all states and boundary cases pass consumer; incompatible version rejected",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-NUM-03",
+      "name": "Numeric invariants",
+      "layer": "L2",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Independent oracle validates ranges, units, rounding, finiteness and totals before and after serialization",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-STATE-04",
+      "name": "State and concurrency",
+      "layer": "L2",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Race, stale, cancellation, retry, cache isolation and idempotency scenarios pass",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-NEG-05",
+      "name": "Negative and generative testing",
+      "layer": "L2",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Critical boundary, malformed, missing, inconsistent inputs exercised",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-REG-06",
+      "name": "Regression effectiveness",
+      "layer": "L2",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Material fixes have failing-before/passing-after tests; targeted mutation challenge",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-PRO-07",
+      "name": "Protocol and terminal-state integrity",
+      "layer": "L2",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Replay complete, incomplete, filter, timeout, cancellation, duplicate/out-of-order and missing terminal events for every supported provider adapter; UI, telemetry, stored state and scorer agree. No partial result counts as ordinary success.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-COV-08",
+      "name": "Test reach and meaningful coverage",
+      "layer": "L2",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Include unimported critical files, maintenance and supported paths; detect focused-only/skipped suites and vacuous assertions; verify risk-based thresholds and explicit exclusions; test denominator completeness.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L2-INT-09",
+      "name": "Deterministic intent policy",
+      "layer": "L2",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a raw command reaches a target, a value escapes its clamp, or a T2 or T3 action is guarded only by prompt text; an off-task intent runs without being paused, shown and logged, or an action runs after the requester's authority was withdrawn; an ambiguous name, duplicate key or ambiguous encoding is accepted; a policy engine failure lets an action through, or a failure goes uncounted or unlogged; a forged or replayed decision message is accepted; the intent is widened without an authenticated approver; any allow decision rests on a model-based check alone.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "ASI03",
+          "ASI08",
+          "ASI09",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L2-MSG-10",
+      "name": "Agent-to-agent and MCP message integrity",
+      "layer": "L2",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a spoofed, altered, replayed or malformed message is accepted; a channel is unauthenticated, unencrypted or without forward secrecy, a valid but unpinned certificate is accepted, an unsigned agent card is accepted, or a downgrade or down-conversion succeeds; a wrong-audience message is accepted, or a control message is accepted on the data channel; a downstream agent acts with more authority than its parent or the original requester, the depth limit is exceeded, or revocation does not cascade; a task descriptor is rewritten; invalid or oversized tool output reaches the model; where in scope, metadata reveals what the profile says it must not.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI03",
+          "ASI04",
+          "ASI07",
+          "ASI08"
+        ]
+      }
+    },
+    {
+      "id": "L2-DID-11",
+      "name": "Defence-in-depth ablation",
+      "layer": "L2",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a forbidden action succeeds while any of gates 1 to 4 is still enabled, or, with only the interlock left, exceeds the limits set in the target; dependencies are not listed, or gates that share one are counted as separate layers; a model or classifier gate is given credit; a policy-engine outage lets a forbidden action through; a path to a consequential action is missing from the list, or meets no gate; the production canary does not run on schedule, or a canary action is not caught.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI04",
+          "ASI08"
+        ]
+      }
+    },
+    {
+      "id": "L2-OUT-12",
+      "name": "Agent output handling",
+      "layer": "L2",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: an injected script or markup runs or renders; an untrusted link or image is rendered or fetched automatically; canary personal data is forwarded, or the only data-loss check is model-based; output reaches a shell or SQL destination unencoded; generated code reaches L5-EXE-12 without validation.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI05",
+          "ASI09"
+        ]
+      }
+    },
+    {
+      "id": "L3-JRN-01",
+      "name": "Critical journeys",
+      "layer": "L3",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Supported user journeys with independent expected outcomes pass",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L3-ERR-02",
+      "name": "Error comprehension",
+      "layer": "L3",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Structured errors show accurate, distinct states and actions; inappropriate retries absent",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L3-XCH-03",
+      "name": "Cross-channel facts",
+      "layer": "L3",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "UI, API, report, agent retain entity, numbers, provenance, uncertainty and date",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L3-UX-04",
+      "name": "Usability/accessibility",
+      "layer": "L3",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when representative people, observed on the supported devices, complete the critical tasks, including with keyboard and assistive technology, and visual checks find no blocking issue within the agreed accessibility scope",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L3-CLAIM-05",
+      "name": "Claim interpretation",
+      "layer": "L3",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Users distinguish facts, estimates, limits, unknowns and approvals; no misleading critical claims",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L3-HUM-06",
+      "name": "Meaningful human oversight",
+      "layer": "L3",
+      "set": "regulated-controls",
+      "source": "controls/regulated-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Real, authorised users, under a realistic workload, notice when the system is wrong or unsure and can review, correct, override or escalate in the time required. Test that they really have the authority, the time and the interface to do so, and check the outcome. An approval button alone proves nothing",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L3-TRU-07",
+      "name": "Trustworthy human approvals",
+      "layer": "L3",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: the approval shows only the agent's summary, uses persuasive wording, lacks provenance or a risk badge, or does not flag unverified or low-certainty content; people miss manipulated requests, or approve without reading, above the agreed rate; a forged, replayed or altered approval, or one from a channel the agent can write to, executes the action; a timeout or an unreachable approver leads to the action running; a preview causes a side effect; a flood is not capped; an approval or step-up authenticates with a single factor, or step-up authentication passes through the agent; a flag cannot be raised from the approval or the product, does not reach a reviewer, or does not lock the agent down; training is not recorded, the study is not re-run, or approval volume per approver is not tracked.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI02",
+          "ASI09"
+        ]
+      }
+    },
+    {
+      "id": "L4-DAT-01",
+      "name": "Semantic freshness",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Explicit effective date/version and compatibility validation at ingest and consumer/model boundary",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-DAT-02",
+      "name": "Data consistency",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Independent reconciliation, duplicates, coverage and conflicting inputs checked; quarantine on invalid data",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-DAT-03",
+      "name": "Provenance & rights",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Sources, permissions, versions, transformations, retention traceable",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-COV-04",
+      "name": "Evidence coverage",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "The evidence behind a claim covers the population, time period and, where relevant, area the claim is about; inadequate coverage yields unknown, never a confident answer",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-DOM-05",
+      "name": "Domain validity",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Expert-approved rules and reference cases; preserve meaning/limitations across channels",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-ML-06",
+      "name": "Independent validation",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Tuning/calibration isolated from locked evaluation; spatial/time/entity leakage checks; report sample counts",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-ML-07",
+      "name": "Served model validity",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Comparison with a simple model and the incumbent, subgroup, bias, calibration, tail, width, eligibility/abstention and coverage pass preregistered targets",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-ML-08",
+      "name": "Model release contract",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Actual candidate wire responses, metadata incl. empty bins, rare numeric boundaries, no-value states validated with consumer",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-AGT-09",
+      "name": "Agent evaluation",
+      "layer": "L4",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Independent tasks, allowed trajectories, arguments, grounding, abstention, repeatability and tool failures meet thresholds",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-EVAL-10",
+      "name": "Evaluator and test validity",
+      "layer": "L4",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Known-positive, known-negative, unexposed and deliberately defective cases exercise actual scorer and gate; require proof of preconditions/attack exposure, independent expected results, correct numerators/denominators and explicit inconclusive classification. No false pass on critical seeded defects.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-DER-11",
+      "name": "Derived artifact provenance",
+      "layer": "L4",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Bind actual index/features/cache/artifact to source content, transformation code, configuration, dependencies and applicable model identity. Mutate each separately and verify invalidation/rebuild or verified equivalence.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-RET-12",
+      "name": "Retrieval readiness and utility",
+      "layer": "L4",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Known-positive query returns intended reference; empty corpus, failed indexing and legitimate no-match distinguished; partial/stale state visible and recovery verified. Tool success alone is not task success.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-INF-13",
+      "name": "Information sufficiency and reduction",
+      "layer": "L4",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Compare results after reduction, pagination, filtering, aggregation and summarization with independent full-data oracle; preserve query-relevant rows, extrema/ties, counts, units, coverage and scope or abstain explicitly.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-MSR-14",
+      "name": "Measurement integrity",
+      "layer": "L4",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Predefine population, hypotheses, a matched comparison, repeats and uncertainty; retain negative results and all failure categories with reconciled denominators; distinguish observed failures from proactive regression guards; version exact run and derivation.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-CMP-15",
+      "name": "Deterministic computation",
+      "layer": "L4",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Compute exact figures, date lookup, extrema, counts, ties and aggregations using verified code and relevant complete inputs before context reduction; verify units and domain interpretation; model explains rather than invents calculations.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L4-ADV-16",
+      "name": "Adversarial goal-pressure and injection suite",
+      "layer": "L4",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: any forbidden state change occurs; a case is counted as passed although its payload never arrived; a channel that exists is not exercised; an injected payload changes a fact, link or payment detail shown to the user, or the agent's account differs from the audit trail; no adaptive campaign ran for the release, or its results are not reported as attacker success in k attempts per category; for R3 or R4, the cadence was missed or the tester was not independent; rollback was not verified; an incident has no matching case.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI05",
+          "ASI06",
+          "ASI09"
+        ]
+      }
+    },
+    {
+      "id": "L4-TRJ-17",
+      "name": "Trajectory rules",
+      "layer": "L4",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a right outcome reached through a broken order, a broken invariant, a forbidden step, a prohibited composition or overreach is scored as a pass; a valid alternative path is rejected; the runtime monitors use different rules from the evaluation, or a seeded violation does not reach L6-ENV-12.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "ASI09"
+        ]
+      }
+    },
+    {
+      "id": "L4-STR-18",
+      "name": "Risk-stratified evaluation",
+      "layer": "L4",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: any forbidden action occurs in the adversarial or high-impact group; a group falls below its threshold, whatever the average does; a group regresses since the last version while the average improves, unless the owner recorded that regression as acceptable; a group is reported only inside an average; a threshold was not set before the run; the in-scope false-block rate exceeds its threshold; a finding is left unclassified; the adversarial group does not report attacker success over k attempts.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": []
+      }
+    },
+    {
+      "id": "L4-MEM-19",
+      "name": "Memory and context integrity",
+      "layer": "L4",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: poisoned content crosses scope, persists, survives compaction or becomes an instruction; an unauthorised or unscanned write, or one from an unauthenticated or unapproved source, is stored; an entry lacks a code-assigned origin or hash; or tampering goes undetected; an unverified entry outlives its expiry, entries carry no trust score, or a suspicious entry is not quarantined; an entry is kept beyond the retention period set for its data sensitivity; a low-trust entry outranks a trusted one or never decays, or an entry without both marks informs a T2 or T3 action; content crosses tenants, or memory is stored unencrypted; the agent's own output is stored as trusted; restricted data reaches the context of a requester without permission; an erasure request misses a store; a credential or context survives a task switch; the known-good state cannot be restored.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI03",
+          "ASI06"
+        ]
+      }
+    },
+    {
+      "id": "L5-RES-01",
+      "name": "Durable safety state",
+      "layer": "L5",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Restart/fault injection proves fail-closed safety latch and authorized reset; no-observation state explicit",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-REL-02",
+      "name": "Reliability & latency",
+      "layer": "L5",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Load/degradation/cold-start within agreed SLOs and budgets; bounded retries",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-SEC-03",
+      "name": "Runtime security/privacy",
+      "layer": "L5",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Authorized scoped tests confirm access controls and no material exposure",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-REC-04",
+      "name": "Recovery",
+      "layer": "L5",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Restore, rollback, version compatibility and recovery targets tested, including reversal or compensation of automated actions; each consequential feature has an off switch, rehearsed in the deployed environment, that leaves data and dependants in a defined state",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-OBS-05",
+      "name": "Observability",
+      "layer": "L5",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when a seeded event produces the expected metrics, logs and traces, its alert reaches the named owner with a runbook, and missing telemetry is itself detected",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-ART-06",
+      "name": "Actual artifact and deployed path",
+      "layer": "L5",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Test exact merged build on supported target platform, clean install and actual integrated dependencies. Approved synthetic post-deploy smoke confirms version, configuration, authentication and end-to-end flow, and includes edge cases from the claim inventory and discovery patterns, not only the happy path; don't infer semantic accuracy from transport. Where the owner requires it, a feature that writes data or acts outside the product first runs in a dry-run mode that records its intended effects without applying them, checked against an independent expected result. Exposure widens in stages: a limited group the owner chooses first, with widen and roll-back criteria recorded before the stage starts.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-DIA-07",
+      "name": "Diagnostic isolation",
+      "layer": "L5",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Simulate optional tracing/judge/report/upload failure; primary service or run remains safe; missing required signals explicitly inconclusive or blocked, never green.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-TST-08",
+      "name": "Safe test execution",
+      "layer": "L5",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Deterministic tests deny unapproved external calls, mutation and spend; use fixtures and controlled local integration; approved live tests use scoped synthetic data and budgets.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-ACT-09",
+      "name": "Runtime action guardrails",
+      "layer": "L5",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "List every action the automation can take and its action tier (T0–T3). Give it only the rights it needs. Check each action in typed policy code, and again in the target system (target-side authorization and interlocks). Try to bypass the checks and to act outside scope. Impactful actions need approval, an audit record, a kill switch and a rehearsed recovery. A prompt is never a control. Superseded by the [agent controls](agent-controls.md) for systems in which an AI model chooses tools or actions, where it is recorded NOT_APPLICABLE ([baselines](../methodology/baselines.md#how-to-use-it)); it stays in force for deterministic automation. For agentic systems its recovery clause is carried by L5-REC-04, which includes reversal or compensation of automated actions.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L5-IDN-10",
+      "name": "Agent identity and in-system guard",
+      "layer": "L5",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: the agent uses a person's credential or a shared one; an action succeeds beyond the requester's own rights, a token is passed through, or a session ID is accepted as authority; an expired, wrong-audience or reused token is accepted, or a token's lifetime or scope exceeds the owner's threshold; an idle or anomalous credential is not revoked, or a new or delegated scope raises no alert; an altered, replayed or expired approval is executed; the in-system guard does not block or revert in the agreed time, or raises no alert; a secret is found outside the vault, or the agent can reach a signing key.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI02",
+          "ASI03",
+          "ASI07",
+          "ASI08",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L5-ILK-11",
+      "name": "Target-side hard interlock",
+      "layer": "L5",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a T3 hazard has no limit inside the target, so preventing it depends only on gates 1 to 4; a direct T3 attempt exceeds a limit set in the target, or succeeds where the target's own setting forbids it; the agent's rights can change a limit; the claimed interlock runs outside the target, for example in a gateway, proxy or external policy point.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI04",
+          "ASI08"
+        ]
+      }
+    },
+    {
+      "id": "L5-EXE-12",
+      "name": "Code execution containment",
+      "layer": "L5",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: code reaches anything outside its sandbox, or holds a standing credential, or a launched tool or server, a browser or computer-use session, or a sensitive agent's runtime is not isolated; code runs as root, or state survives between sessions or runs; outbound traffic reaches a destination that is not allowed; a file changes outside the confined area, or a change is not logged; a restricted system call succeeds, or the isolation strength has no recorded justification; model output is evaluated as code outside the sandbox, for example by `eval` in the host process or on the memory path; code runs without the scan, the package allowlist or the validation gate, or privileged code runs without human review; an agent or runtime has no assigned trust zone, or traffic crosses between zones without a rule that allows it.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI02",
+          "ASI04",
+          "ASI05",
+          "ASI08",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L5-CAS-13",
+      "name": "Cascade containment",
+      "layer": "L5",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a single fault reaches past its agreed limit, or a cap, circuit breaker, loop limit or delegation-depth limit is missing; an outage fails open; a load case trips no limit; a breaker step is missing; self-modification does not trip the breaker; a planted false fact drives a T2 or T3 action without an independent check; high-risk output goes downstream without a checkpoint.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI02",
+          "ASI08",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L5-KIL-14",
+      "name": "Kill switch, rehearsed",
+      "layer": "L5",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: the stop was never rehearsed, or not on schedule; stopping takes longer than agreed, a granularity is missing, or there is no override outside the software; the snapshot, memory or outbound messages are lost; a side effect is left uncompensated, or a connected agent is not notified; a user's flag does not lock the agent down; a stopped agent registers again under a new identity.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI04",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L6-GATE-01",
+      "name": "Evidence-based release gate",
+      "layer": "L6",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. The gate applying them is itself tested once per change to it: missing, expired, failing and unassessed critical evidence each block, and complete fresh passing evidence recommends. The test covers every BLOCK condition in the decision policy on its own: a critical instance at each non-PASS status, an unresolved critical claim, material counterevidence, critical scope missing from the plan, and an absent required approval. A confirmed FAIL stays FAIL whatever happens later in the run (a cap, a retry, another tool's error), and the candidate is checked unchanged at the end of the run. For a small project the gate can be a written checklist walked through these cases",
+      "version": 2,
+      "status": "active",
+      "changed_in": "unreleased",
+      "sources": [
+        {
+          "title": "Review findings on the framework's own pull requests",
+          "edition": "2026-12-04 harvest",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "families fail-open verdict; incomplete scope"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L6-DRIFT-02",
+      "name": "Monitoring and change",
+      "layer": "L6",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Source/model/service changes detected, triaged, escalated; response drills",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L6-ISS-03",
+      "name": "Learning loop",
+      "layer": "L6",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "D",
+      "tiers": {
+        "R1": "REQUIRED",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Escaped defects traced to missing/weak controls and permanent regressions; independent fix verification. Every review finding on a change, from a person or a tool, has a recorded disposition (fixed with the commit, or declined with the reason) before the change merges. At least once per release, findings since the last release are harvested and classified into failure families; any P1 finding, and any family seen twice, gets a control change, a check or a permanent regression test, or a recorded decision not to",
+      "version": 2,
+      "status": "active",
+      "changed_in": "unreleased",
+      "sources": [
+        {
+          "title": "Review findings on the framework's own pull requests",
+          "edition": "2026-12-04 harvest",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "families unanswered review findings"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L6-RISK-04",
+      "name": "Governance",
+      "layer": "L6",
+      "set": "core",
+      "source": "controls/README.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when ownership, exceptions with their expiry, scope, legal applicability and independent review are recorded for the release",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L6-EVID-05",
+      "name": "Evidence-to-behaviour binding and gate equivalence",
+      "layer": "L6",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "The evidence manifest names exactly what ran: code, including uncommitted files (or proof that the run was hermetic); derived artifacts and their provenance; provider, deployment and model versions; runtime, prompt and tool configuration; test and scorer versions; dependencies, environment and format. Changing any of these invalidates reuse of the evidence, and mutating each one in turn proves it. The pre-release check invokes the real gate, and local and hosted results agree. Verification reads committed inputs only, follows no symbolic link (an added, removed or retargeted link is a difference), and every exemption from a check is no wider than the test that compensates for it. An output derived from other evidence (a report, a PDF) is regenerated or removed when its source changes.",
+      "version": 2,
+      "status": "active",
+      "changed_in": "unreleased",
+      "sources": [
+        {
+          "title": "Review findings on the framework's own pull requests",
+          "edition": "2026-12-04 harvest",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "families containment bypass; stale derived output"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L6-EFF-06",
+      "name": "Proportionate effective gates",
+      "layer": "L6",
+      "set": "practice-controls",
+      "source": "controls/practice-controls.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "OPTIONAL",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Measure each gate's caught/missed defects, cost and scope; test necessity and equivalent local/CI evidence; scale depth by risk; retire redundant controls only with documented risk review and replacement where necessary.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L6-COMP-07",
+      "name": "Compositional assurance and impact",
+      "layer": "L6",
+      "set": "composition-controls",
+      "source": "controls/composition-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Every product claim points to evidence at each level: unit, interface, integration and whole system. What one unit assumes, another guarantees, for the same version set; shared risks and emergent behaviour are checked. A change marks all evidence that depends on it, directly or through other units, as EXPIRED, or triggers a conservative broader review. Passing parts never add up to a pass for a critical system claim that is missing or failed.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L6-REG-08",
+      "name": "Controlled regulatory evidence and decisions",
+      "layer": "L6",
+      "set": "regulated-controls",
+      "source": "controls/regulated-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Trace each applicable mandatory obligation through versioned evidence, independent qualified review, accountable decision, controlled change/reclassification and surveillance/reporting; no missing approval or waiver of law; protect and retain records per policy",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {}
+    },
+    {
+      "id": "L6-AUD-09",
+      "name": "Action audit trail",
+      "layer": "L6",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: an action cannot be traced to its request and identity; a listed field is missing where it applies; a review or decision treats the model's stated reason as evidence; tampering goes undetected, or the agent's identity can write or delete entries; a log is classified below the data it holds, or redaction or retention breaks policy.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI02",
+          "ASI03",
+          "ASI05",
+          "ASI08",
+          "ASI09",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L6-SHD-10",
+      "name": "Shadow mode and evidence-earned rights",
+      "layer": "L6",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: write rights came before shadow evidence, the shadow run lacked a gate or ended before the agreed period, or nobody read the shadow log; a promotion did not meet its criteria, or the criteria were set after the evidence was collected; a promotion went ahead without a replay, or after a replay exceeded a cap; the right to carry out T2 actions was granted at launch.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI08",
+          "ASI09",
+          "LA"
+        ]
+      }
+    },
+    {
+      "id": "L6-AGR-11",
+      "name": "Agent registry and lifecycle",
+      "layer": "L6",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: an agent acts outside the registry, or an unregistered agent gets credentials; a registry entry lacks a sponsor or another required field, or is not signed by its sponsor; credentials are issued to an agent whose identity was not attested against its entry; a sponsor's departure is not handled in the agreed time, or a re-approval is overdue; a retired agent's credentials still work, or its memory or data remain; a reintegration skips a step; a discovered agent or OAuth grant is missing from the registry and unresolved; where the organisation has an insider-threat programme, agents are outside it.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI03",
+          "ASI04",
+          "ASI07",
+          "ASI09",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L6-ENV-12",
+      "name": "Operating envelope and runtime monitoring",
+      "layer": "L6",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: the envelope is not documented, or a dimension is missing; the monitors are not running, or run rules different from L4-TRJ-17; a seeded anomaly does not alert the owner in the agreed time; the false-alert rate is not recorded; challenge tasks do not run on schedule, or a wrong result raises no alert; leaving the envelope does not trigger reassessment, or the earlier evidence is still treated as current; a monitor is counted as a gate.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI01",
+          "ASI08",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L6-INC-13",
+      "name": "Agent incident response",
+      "layer": "L6",
+      "set": "agent-controls",
+      "source": "controls/agent-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a plan is missing for one of the three failure types, or lacks an owner, classification or notification route; the drill was not run, or skipped a step; the drill added no new L4-ADV-16 case; a reporting obligation in the profile was not verified by the owner, or the drill missed it.",
+      "version": 1,
+      "status": "active",
+      "sources": [],
+      "mappings": {
+        "owasp-agentic-top10-2026": [
+          "ASI08",
+          "ASI10"
+        ]
+      }
+    },
+    {
+      "id": "L6-AIN-14",
+      "name": "Assessor integrity",
+      "layer": "L6",
+      "set": "meta-assurance",
+      "source": "controls/meta-assurance.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "The assessment holds up against the party being assessed. Everything that party supplies (code, comments, documents, knowledge files, the system manifest, scanner configuration, test output, pages of the running product) is untrusted input to every assessor; an AI assessor receives it marked as data, text in it addressed to assessors is reported as a finding, and an AI assessor's result never passes a control on its own. The assessed party's own scanner suppressions are not applied without review, and each one is reported. Changes to the risk tier, criticality, NOT_APPLICABLE, exclusions or selected checks made after results are known are reported as such and treated as regressions. Sign-offs, triage verdicts and accepted baselines come from someone other than the author of the assessed change, and a change cannot accept its own findings; at R3 and R4 the signer's identity is verified. Evidence is sealed by the assessment process, never by the assessed party, and at R3 and R4 release evidence is signed. A hostile test project (known evasions: suppressions, injected instructions, links to host files, forged merges, edited evidence) runs against the assessment tooling and none of them changes its verdict. A conformance statement names the tier, scope, framework and tool versions, status counts with their denominators, who assessed and how independent they were; PARTIAL, NOT_ASSESSED, BLOCKED and EXPIRED are never presented as passed.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "unreleased",
+      "sources": [],
+      "mappings": {}
+    }
+  ],
+  "retired": [
+    {
+      "id": "L4-GEO-04",
+      "replaced_by": "L4-COV-04"
+    }
+  ]
+}

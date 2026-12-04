@@ -1,5 +1,7 @@
 # Glossary
 
+**In short:** every term, status and control family, with a link to the document that governs it.
+
 The framework's term dictionary. Each entry gives a short meaning and, where a term is defined with rules, links the document that governs it; if the two ever differ, the linked document wins. The [handbook](handbook/README.md) introduces the most common terms in plain English.
 
 ## Layers
@@ -32,6 +34,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | ADV | Adversarial testing: goal pressure and injected instructions | L4 |
 | AGR | Agent registry and lifecycle | L6 |
 | AGT | Agent evaluation: task success and grounding | L4 |
+| AIN | Assessor integrity | L6 |
 | ARC | Architecture | L1 |
 | ART | Actual artifact and deployed path | L5 |
 | AUD | Action audit trail | L6 |

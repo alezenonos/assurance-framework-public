@@ -1,5 +1,7 @@
 # Assessment and release methodology
 
+**In short:** how an assessment is planned, run, recorded and turned into a release decision.
+
 The [decision policy](decision-policy.md) defines how to decide whether each control applies, how to record and count results, and how the release decision is made. The [baseline by risk tier](baselines.md) says which controls to plan. Terms are listed in the [glossary](../GLOSSARY.md).
 
 ## Workflow
@@ -33,6 +35,7 @@ Prefer local deterministic runs, cache reusable artifacts, use change-based ligh
 - [Practice lessons](practice-lessons.md): learn from project guidance, configuration and open and closed issue history. Evidence of a documented policy is distinct from evidence of enforcement.
 - [Compositional assurance](compositional-assurance.md): plan local assessments, cross-unit contracts and independent system-level verification. No local pass implies that the whole product passes.
 - [Agent QA Protocol](agent-qa.md): how to test a system in which an AI model chooses tools or actions; the [agent controls](../controls/agent-controls.md) set its pass conditions.
+- [Control lifecycle and research intake](control-lifecycle.md): how controls are versioned, deprecated and changed from new research and new editions of standards, with evidence grades and a monthly horizon scan that only proposes.
 - [Assurance case](../ASSURANCE-CASE.md): the claim–argument–evidence structure for product conclusions, including counterevidence (defeaters) and explicit limitations.
 
 ## Adoption and specialization

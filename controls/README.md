@@ -1,6 +1,11 @@
-# Control catalogue v0.2
+# Control catalogue
 
-Each row is a proposed control with an ID, minimum assessment and pass condition; the [glossary](../GLOSSARY.md) explains the ID's parts and every family. Whether an instance is critical is decided with the [decision policy](../methodology/decision-policy.md#2-risk-tiers-proposed-tailoring-not-legal-classification)'s six-item list; a profile may add categories. The Default column (C presumed critical, D decide per instance) is defined there. Controls are not implemented or passed merely because they appear here. See [control template](../templates/control.md).
+**In short:** every universal control, with what it checks and what counts as a pass. Agent controls have [their own catalogue](agent-controls.md); domain controls live in [profiles](../profiles/README.md).
+
+> [!NOTE]
+> Proposed controls. A control is not implemented or passed because it appears here.
+
+Each row is a proposed control with an ID, minimum assessment and pass condition; the [glossary](../GLOSSARY.md) explains the ID's parts and every family. Whether an instance is critical is decided with the [decision policy](../methodology/decision-policy.md#2-risk-tiers-proposed-tailoring-not-legal-classification)'s six-item list; a profile may add categories. The Default column (C presumed critical, D decide per instance) is defined there. See [control template](../templates/control.md).
 
 | ID | Control | Minimum verification / pass condition | Default |
 |---|---|---|---|
@@ -38,9 +43,9 @@ Each row is a proposed control with an ID, minimum assessment and pass condition
 | L5-SEC-03 | Runtime security/privacy | Authorized scoped tests confirm access controls and no material exposure | C |
 | L5-REC-04 | Recovery | Restore, rollback, version compatibility and recovery targets tested, including reversal or compensation of automated actions; each consequential feature has an off switch, rehearsed in the deployed environment, that leaves data and dependants in a defined state | C |
 | L5-OBS-05 | Observability | Passes when a seeded event produces the expected metrics, logs and traces, its alert reaches the named owner with a runbook, and missing telemetry is itself detected | D |
-| L6-GATE-01 | Evidence-based release gate | Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. The gate applying them is itself tested once per change to it: missing, expired, failing and unassessed critical evidence each block, and complete fresh passing evidence recommends. For a small project the gate can be a written checklist walked through these cases | C |
+| L6-GATE-01 | Evidence-based release gate | Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. The gate applying them is itself tested once per change to it: missing, expired, failing and unassessed critical evidence each block, and complete fresh passing evidence recommends. The test covers every BLOCK condition in the decision policy on its own: a critical instance at each non-PASS status, an unresolved critical claim, material counterevidence, critical scope missing from the plan, and an absent required approval. A confirmed FAIL stays FAIL whatever happens later in the run (a cap, a retry, another tool's error), and the candidate is checked unchanged at the end of the run. For a small project the gate can be a written checklist walked through these cases | C |
 | L6-DRIFT-02 | Monitoring and change | Source/model/service changes detected, triaged, escalated; response drills | C |
-| L6-ISS-03 | Learning loop | Escaped defects traced to missing/weak controls and permanent regressions; independent fix verification | D |
+| L6-ISS-03 | Learning loop | Escaped defects traced to missing/weak controls and permanent regressions; independent fix verification. Every review finding on a change, from a person or a tool, has a recorded disposition (fixed with the commit, or declined with the reason) before the change merges. At least once per release, findings since the last release are harvested and classified into failure families; any P1 finding, and any family seen twice, gets a control change, a check or a permanent regression test, or a recorded decision not to | D |
 | L6-RISK-04 | Governance | Passes when ownership, exceptions with their expiry, scope, legal applicability and independent review are recorded for the release | C |
 
 ## Tailoring

@@ -11,7 +11,7 @@ Proposed mapping for selecting work, not an execution result. The catalogue rema
 | [Agent](../controls/agent-controls.md) (method: [Agent QA Protocol](../methodology/agent-qa.md)) | L4-AGT-09, L4-EVAL-10, L4-RET-12, L4-INF-13, L1-EXP-06, L1-COM-08, L2-INT-09, L2-MSG-10, L2-DID-11, L2-OUT-12, L4-ADV-16, L4-TRJ-17, L4-STR-18, L4-MEM-19, L6-SHD-10, L6-ENV-12 | L2 protocols/identity, domain and deterministic calculation, oversight, security, actual outcomes |
 | [Security](security.md) | L1-SEC-03, L5-SEC-03, L5-TST-08, L5-ACT-09, L1-SUP-07, L5-IDN-10, L5-ILK-11, L5-EXE-12 | Privacy, regulatory obligations and resilience across all layers |
 | [Operations](operations.md) | L5-RES-01, L5-REL-02, L5-REC-04, L5-OBS-05, L5-ART-06, L5-DIA-07, L5-CAS-13, L5-KIL-14 | Actual installed artifact, deployment and recovery |
-| [Governance](../framework/L6-governance.md) | L6-GATE-01, L6-DRIFT-02, L6-ISS-03, L6-RISK-04, L6-EVID-05, L6-EFF-06, L6-COMP-07, L6-REG-08, L6-AUD-09, L6-AGR-11, L6-INC-13 | Meta-assurance, approval, composition and continuous monitoring |
+| [Governance](../framework/L6-governance.md) | L6-GATE-01, L6-DRIFT-02, L6-ISS-03, L6-RISK-04, L6-EVID-05, L6-EFF-06, L6-COMP-07, L6-REG-08, L6-AUD-09, L6-AGR-11, L6-INC-13, L6-AIN-14 | Meta-assurance, approval, composition and continuous monitoring |
 
 The [agent controls](../controls/agent-controls.md) apply to systems in which an AI model chooses tools or actions; the Test section of each agent control is its procedure, wherever its row is above. For those systems they supersede L5-ACT-09, which is then recorded NOT_APPLICABLE and stays in the Security row for deterministic automation; its recovery clause is carried by L5-REC-04, which includes reversal or compensation of automated actions.
 

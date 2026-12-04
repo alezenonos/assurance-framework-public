@@ -1,6 +1,11 @@
 # Agent controls
 
-Status: proposed extension, v0.2. Nothing here is adopted, implemented or passed. These controls extend the core catalogue in the same way as the [regulated controls](regulated-controls.md) do.
+**In short:** 23 controls for systems in which an AI model chooses tools or actions: action tiers, runtime gates, go-live evidence and containment. The [interactive guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html) walks through them on the smart-home oven.
+
+> [!NOTE]
+> Proposed extension. Nothing here is adopted, implemented or passed.
+
+These controls extend the core catalogue in the same way as the [regulated controls](regulated-controls.md) do.
 
 **Where they apply.** These controls are for systems in which an AI model chooses tools or actions. Each control applies only where the capability it covers exists: a system with no memory has nothing for the memory control to test. Where the capability does not exist, record the control as NOT_APPLICABLE with a written justification, as the [decision policy](../methodology/decision-policy.md) requires.
 

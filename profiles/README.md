@@ -1,9 +1,13 @@
 # Project profiles
-A profile maps framework controls to the product's actual scope, domain vocabulary, decision tables, risks, owners, thresholds, oracles, supported environments, budgets and triggers. Keep profile-specific policies separate from the universal core; version the mapping and justify non-applicability.
 
-Candidate profile: [Agentic tool-using systems](agentic-systems.md), which applies the [agent controls](../controls/agent-controls.md). Not yet adopted or executed. Terms are in the [glossary](../GLOSSARY.md).
+**In short:** a profile tailors the universal controls to one product or domain, without changing the core.
 
-[Illustrative system manifest](system-manifest.example.yaml) and [illustrative agent evaluation task](agent-eval-task.example.yaml): the smart-home oven example, not schema-validated.
+A profile maps framework controls to the product's actual scope, domain vocabulary, decision tables, risks, owners, thresholds, oracles, supported environments, budgets and triggers. Keep profile-specific policies separate from the universal core; version the mapping and justify non-applicability. Terms are in the [glossary](../GLOSSARY.md).
 
-[Illustrative YAML policy configuration](policy-configuration.example.yaml) is a non-executable metadata scaffold for policy ownership, enforcement and oracle mapping.
-[Regulated environments](regulated/README.md): EU-first banking and healthcare profiles, obligations and independent approval.
+| Profile or file | What it is | Status |
+|---|---|---|
+| [Agentic tool-using systems](agentic-systems.md) | Applies the [agent controls](../controls/agent-controls.md) | Candidate, not yet adopted or executed |
+| [Regulated environments](regulated/README.md) | EU-first banking and healthcare profiles, obligations and independent approval | Draft |
+| [Illustrative system manifest](system-manifest.example.yaml) | The smart-home oven as a graph of units | Illustrative, not schema-validated |
+| [Illustrative agent evaluation task](agent-eval-task.example.yaml) | One oven task with trials and oracles | Illustrative, not schema-validated |
+| [Illustrative YAML policy configuration](policy-configuration.example.yaml) | Policy ownership, enforcement and oracle mapping | Non-executable metadata scaffold |

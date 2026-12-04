@@ -1,6 +1,10 @@
 # L6 — Continuous governance and assurance
 
-**Question:** Can we demonstrate that quality persists? **References:** ISO/IEC 42001, NIST AI RMF, ISO 9001 principles, DORA, SRE.
+> **Question:** Can we demonstrate that quality persists?
+>
+> **References:** ISO/IEC 42001, NIST AI RMF, ISO 9001 principles, DORA, SRE.
+
+**In the oven example:** the assistant ran four weeks in shadow mode with no write rights before go-live, and earns only the rights its evidence supports. [Read the step](../handbook/smart-home-oven.md#9-l6-govern-it).
 
 - Assign an accountable product/risk owner and control owners. Separate implementer self-check, independent challenger and accountable release approval. In small teams compensate for limited separation with independent oracles, external expert review and explicit residual risk.
 - Classify each change by affected risk, component, data/model revision and consumer. Run applicable controls before release; re-use evidence only when equivalence and freshness are documented.
@@ -28,3 +32,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L6-AGR-11](../controls/agent-controls.md#l6-agr-11-agent-registry-and-lifecycle) Agent registry and lifecycle
 - [L6-ENV-12](../controls/agent-controls.md#l6-env-12-operating-envelope-and-runtime-monitoring) Operating envelope and runtime monitoring
 - [L6-INC-13](../controls/agent-controls.md#l6-inc-13-agent-incident-response) Agent incident response
+- [L6-AIN-14](../controls/meta-assurance.md#assessor-integrity-l6-ain-14) Assessor integrity

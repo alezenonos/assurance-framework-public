@@ -1,6 +1,8 @@
 # L4 — Data, domain and AI assurance
 
-**Question:** Is the intelligence defensible for its intended use? Apply the relevant parts (L4A to L4D) independently.
+> **Question:** Is the intelligence defensible for its intended use? Apply the relevant parts (L4A to L4D) independently.
+
+**In the oven example:** the assistant is attacked through every channel it reads, and results are judged by group, never averaged: 3 failures in 20 high-impact requests stop go-live even at a 99.4% overall pass rate. [Read the step](../handbook/smart-home-oven.md#7-l4-evaluate-the-assistant).
 
 ## L4A — Data quality
 Define schema and semantic data contracts, units, source identities, time/vintage, freshness, coverage, completeness, validity, consistency, duplication, licensing, retention and lineage. Profile distributions, detect upstream changes even if field names/values remain unchanged, quarantine invalid or incompatible data. Distinguish observation time, retrieval time and effective time. Verify data/model compatibility at the serving boundary.

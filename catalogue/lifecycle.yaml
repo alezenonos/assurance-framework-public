@@ -1,0 +1,36 @@
+# Lifecycle of each control: what the Markdown tables do not carry.
+# Read by scripts/export_catalogue.py; the rules are in methodology/control-lifecycle.md.
+#
+# A control not listed here is version 1, status active, with no recorded sources or extra
+# mappings. Versioning starts with this file: every control existing at 0.2.2 is version 1.
+#
+# Fields (all optional):
+#   version        integer; raise it whenever the pass condition's meaning changes
+#   status         proposed | active | deprecated (retired IDs live in GLOSSARY.md)
+#   introduced_in  framework version, or "unreleased" until the release that ships it
+#   changed_in     framework version of the last change that raised the version
+#   supersedes     [IDs] this control replaces in part
+#   superseded_by  ID that replaces this deprecated control
+#   sources        [{title, edition, grade, url, locator}]; grade is standard, peer-reviewed,
+#                  preprint or practitioner
+#   mappings       {taxonomy: [item IDs]}, merged into those derived from the documents
+controls:
+  L1-FIT-09:
+    introduced_in: unreleased
+  L6-GATE-01:
+    version: 2
+    changed_in: unreleased
+    sources:
+      - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families fail-open verdict; incomplete scope"}
+  L6-ISS-03:
+    version: 2
+    changed_in: unreleased
+    sources:
+      - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families unanswered review findings"}
+  L6-EVID-05:
+    version: 2
+    changed_in: unreleased
+    sources:
+      - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families containment bypass; stale derived output"}
+  L6-AIN-14:
+    introduced_in: unreleased

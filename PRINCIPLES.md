@@ -1,5 +1,7 @@
 # Principles
 
+**In short:** twelve rules every assessment follows. The release rules that apply them are in the [decision policy](methodology/decision-policy.md).
+
 1. **Intent before implementation.** Agree on intended use, scope, meaning, constraints, measurable outcomes and failure behaviour. Material ambiguity requires accountable resolution, not silent agent inference.
 2. **Evidence before assertion.** A control passes only with sufficient, relevant, reproducible evidence linked to the exact revision, data/model versions and environment. Record each result's evidence class: STATIC, ISOLATED, INTEGRATED, DEPLOYED or EXTERNAL ([decision policy](methodology/decision-policy.md)).
 3. **Independent challenge.** Tests must not merely encode the implementation's assumptions. Use independent requirements, reference calculations, external truth, withheld data and qualified reviewers. Different AI models alone do not ensure independence.

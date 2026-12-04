@@ -1,6 +1,10 @@
 # L2 — Functional verification
 
-**Question:** Does the system meet its specifications? **References:** ISO/IEC/IEEE 29119 family, test pyramid, contract testing, property-based and model-based testing.
+> **Question:** Does the system meet its specifications?
+>
+> **References:** ISO/IEC/IEEE 29119 family, test pyramid, contract testing, property-based and model-based testing.
+
+**In the oven example:** a resident of one home can never heat another home's oven, and 356 °F reaches the oven as 180 °C. [Read the step](../handbook/smart-home-oven.md#5-l2-test-the-functions).
 
 - Test positive, negative, boundary, equivalence partitions, state transitions and combinations of business rules.
 - Use unit, integration, consumer-driven and producer-driven contract tests. Execute actual implementation against independent fixtures; test compatible and incompatible versions, wrong entity IDs, timestamps, sparse metadata and malformed payloads.

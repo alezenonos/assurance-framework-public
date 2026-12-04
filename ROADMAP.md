@@ -1,6 +1,9 @@
-# Roadmap (proposed)
+# Roadmap
 
-**Current status (December 2026):** Phase 0. The documentation, control catalogue, [agent controls](controls/agent-controls.md) and their [OWASP coverage appendix](controls/agent-controls-owasp.md) exist as a v0.2 draft. The only executable code checks the documentation and pull-request descriptions. No later phase has started, and nothing here is a claim of completion beyond recorded evidence.
+**In short:** from documentation today to machine-readable controls, a defect benchmark, tool adapters and continuous assurance. Proposed phases, with no dates.
+
+> [!NOTE]
+> **Current status (December 2026):** Phase 0. The documentation, control catalogue, [agent controls](controls/agent-controls.md) and their [OWASP coverage appendix](controls/agent-controls-owasp.md) exist as a v0.4 draft. The only executable code checks the documentation and pull-request descriptions. No later phase has started, and nothing here is a claim of completion beyond recorded evidence.
 
 Every phase requires agreed scope, owners, effort or budget, and measurable acceptance criteria. There are no dates.
 

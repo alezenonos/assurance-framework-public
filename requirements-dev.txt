@@ -1,6 +1,7 @@
 # The tools the checks need (scripts/checks.sh), pinned so a new release cannot turn CI red
 # with no change here. Dependabot (.github/dependabot.yml) proposes the bumps; CI gates them.
 PyYAML==6.0.4
+jsonschema==4.26.0
 pytest==9.2.0
 pytest-cov==7.1.0
 ruff==0.17.6

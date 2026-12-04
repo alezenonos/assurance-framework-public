@@ -1,10 +1,27 @@
 # Assurance harness scaffold
 
-No runner implemented. Proposed adapter contract: input control ID, revision, environment, fixture/oracle reference, limits and parameters; output status, method, expected/actual, timestamps, artifact references, provenance, limitations and exit reason. Deterministic gate evaluator must not accept missing/expired critical evidence. Adapters may emit evidence but cannot independently approve releases.
+**In short:** the planned interface for tools that run assessments and hand their evidence to a release gate.
 
-Proposed commands (not implemented): validate-profile, plan, run --scope, assess, gate, report. Separate local and CI adapters; default dry-run for operations with side effects. Preserve exact commands, sanitized outputs and content hashes. Prioritize producer/consumer contracts, generated edge cases and safe fault simulation; then browser, scientific and agent evaluations.
+> [!NOTE]
+> No runner is implemented. Everything below is a proposed design.
 
-Suggested integrations: pytest/Hypothesis, Vitest/fast-check, Pact or schema-based contracts, Playwright/axe-core, data expectations, model evaluation, agent traces, monitors of service level objectives (SLOs). Tools are optional and replaceable. No dependency installation, CI config, deployment or spending implied by this scaffold.
+## Adapter contract (proposed)
+- **Input:** control ID, revision, environment, fixture or oracle reference, limits and parameters.
+- **Output:** status, method, expected and actual results, timestamps, artifact references, provenance, limitations and exit reason.
+- **Rules:** the deterministic gate evaluator must not accept missing or expired critical evidence. Adapters may emit evidence but cannot approve a release on their own.
+
+## Commands (proposed, not implemented)
+`validate-profile`, `plan`, `run --scope`, `assess`, `gate` and `report`.
+
+- Keep local and CI adapters separate; default to a dry run for any operation with side effects.
+- Preserve exact commands, sanitized outputs and content hashes.
+- Prioritize producer and consumer contracts, generated edge cases and safe fault simulation; then browser, scientific and agent evaluations.
+
+## Suggested integrations
+pytest and Hypothesis, Vitest and fast-check, Pact or schema-based contracts, Playwright and axe-core, data expectations, model evaluation, agent traces and monitors of service level objectives (SLOs). Tools are optional and replaceable. This scaffold implies no dependency installation, CI configuration, deployment or spending.
 
 ## Scope-aware orchestration (proposed)
-Use a product manifest and assurance-unit graph as scheduler input; pin source/artifact versions, select risk-based controls, issue bounded independent assessment tasks, verify interface/workflow claims, and compose evidence. Proposed commands: discover, validate-scope, plan --changed, run --unit, assess --product. Handle cycles, missing dependencies, budgets and unassessed claims explicitly; no orchestration implemented.
+- Use a product manifest and assurance-unit graph as the scheduler's input.
+- Pin source and artifact versions, select risk-based controls, issue bounded independent assessment tasks, verify interface and workflow claims, and compose the evidence.
+- Proposed commands: `discover`, `validate-scope`, `plan --changed`, `run --unit` and `assess --product`.
+- Handle cycles, missing dependencies, budgets and unassessed claims explicitly. No orchestration is implemented.

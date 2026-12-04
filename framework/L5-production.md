@@ -1,6 +1,10 @@
 # L5 — Production assurance
 
-**Question:** Does operation remain secure, resilient and sustainable? **References:** Google SRE, OWASP ASVS, NIST SSDF, ISO/IEC 27001 and continuity practices.
+> **Question:** Does operation remain secure, resilient and sustainable?
+>
+> **References:** Google SRE, OWASP ASVS, NIST SSDF, ISO/IEC 27001 and continuity practices.
+
+**In the oven example:** the hub refuses oven commands from the assistant's own account, and the firmware has a hard interlock. [Read the step](../handbook/smart-home-oven.md#8-l5-run-it-safely).
 
 - Define service-level indicators and objectives (SLIs and SLOs), error budgets, customer latency (including cold starts), expected demand and cost limits. Measure p50/p95/p99, errors, availability, resources and cost per transaction.
 - Test load, spikes, endurance, concurrency and saturation in approved environments. Avoid live stress tests or paid calls without authorization.

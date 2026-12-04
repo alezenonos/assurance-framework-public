@@ -1,0 +1,94 @@
+# Sources the framework tracks for change. The monthly horizon scan reads this file and
+# compares each source with the edition pinned here; see methodology/control-lifecycle.md.
+#
+#   id        stable key
+#   title     the source's name
+#   url       where new editions are announced
+#   grade     standard | peer-reviewed | preprint | practitioner
+#   pinned    the edition the controls were last reviewed against, or null if not yet reviewed
+#   affects   control IDs or sets most likely to change when it does
+sources:
+  - id: owasp-agentic-top10
+    title: OWASP Top 10 for Agentic Applications
+    url: https://genai.owasp.org/initiatives/agentic-security-initiative/
+    grade: standard
+    pinned: "2026, version 12.6"
+    affects: [agent-controls]
+  - id: owasp-securing-agentic
+    title: OWASP Securing Agentic Applications, A Builder & Defender's Guide
+    url: https://genai.owasp.org/resource/securing-agentic-applications-v2/
+    grade: standard
+    pinned: "2.0"
+    affects: [agent-controls]
+  - id: owasp-mcp-secure-dev
+    title: OWASP A Practical Guide for Secure MCP Server Development
+    url: https://genai.owasp.org/resource/a-practical-guide-for-secure-mcp-server-development/
+    grade: standard
+    pinned: "1.0"
+    affects: [L2-MSG-10, L1-SUP-07]
+  - id: owasp-acs
+    title: OWASP Agent Control Standard
+    url: https://github.com/GenAI-Security-Project/agent-control-standard
+    grade: standard
+    pinned: "release 0.1.5"
+    affects: [agent-controls]
+  - id: owasp-llm-top10
+    title: OWASP Top 10 for LLM Applications
+    url: https://genai.owasp.org/llm-top-10/
+    grade: standard
+    pinned: null
+    affects: [L4, agent-controls]
+  - id: owasp-asvs
+    title: OWASP Application Security Verification Standard
+    url: https://owasp.org/www-project-application-security-verification-standard/
+    grade: standard
+    pinned: null
+    affects: [L1-SEC-03, L5]
+  - id: nist-ssdf
+    title: NIST Secure Software Development Framework (SP 800-218)
+    url: https://csrc.nist.gov/Projects/ssdf
+    grade: standard
+    pinned: null
+    affects: [L1]
+  - id: nist-ai-rmf
+    title: NIST AI Risk Management Framework and its profiles
+    url: https://www.nist.gov/itl/ai-risk-management-framework
+    grade: standard
+    pinned: null
+    affects: [L4, L6]
+  - id: mitre-atlas
+    title: MITRE ATLAS (adversarial threats to AI systems)
+    url: https://atlas.mitre.org/
+    grade: standard
+    pinned: null
+    affects: [L4, agent-controls]
+  - id: cwe-top25
+    title: CWE Top 25 Most Dangerous Software Weaknesses
+    url: https://cwe.mitre.org/top25/
+    grade: standard
+    pinned: null
+    affects: [L1-SEC-03, L2-NEG-05]
+  - id: wcag
+    title: Web Content Accessibility Guidelines
+    url: https://www.w3.org/TR/WCAG22/
+    grade: standard
+    pinned: "2.2"
+    affects: [L3]
+  - id: eu-regulated
+    title: EU instruments in the regulated profiles (AI Act, Cyber Resilience Act, European Accessibility Act and others)
+    url: https://eur-lex.europa.eu/
+    grade: standard
+    pinned: null
+    affects: [regulated-controls]
+  - id: research-ai-generated-code
+    title: Research on the quality and security of AI-generated and agent-written code
+    url: https://arxiv.org/
+    grade: preprint
+    pinned: null
+    affects: [L1, L2, meta-assurance]
+  - id: own-review-findings
+    title: Review findings on our own pull requests, harvested and classified each release
+    url: https://github.com/alezenonos/assurance-framework-public/pulls
+    grade: practitioner
+    pinned: "2026-12-04"
+    affects: [L6-GATE-01, L6-ISS-03, L6-EVID-05]

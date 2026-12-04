@@ -4,7 +4,29 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-04
+
 ### Added
+- **Assessor integrity (L6-AIN-14):** the assessment must hold up against the party being assessed: repository content is untrusted input to AI assessors, suppressions and plan changes are reported, sign-offs and baselines are not self-accepted, evidence is sealed and (at R3 and R4) signed, a hostile test project runs against the tooling, and conformance statements never present PARTIAL as passed. REQUIRED from R2.
+
+### Changed
+- **L6-GATE-01 v2:** the gate test covers every release blocker in the decision policy on its own, and a confirmed FAIL is never downgraded later in a run.
+- **L6-ISS-03 v2:** every review finding gets a recorded disposition before merge; findings are harvested and classified each release, and a P1 or repeated family gets a control, check or regression test.
+- **L6-EVID-05 v2:** verification reads committed inputs only, follows no symbolic link, keeps exemptions no wider than their compensating test, and regenerates or removes derived outputs when their source changes.
+- Five practice lessons from our own review findings; the watchlist gains our review findings as a source.
+- README opens with the smart-home oven story as the reason the framework exists, with the five runtime gates and links to the full walkthrough.
+- Every section index and reference page opens with a one-line summary and callouts; the framework layer pages each show their question and what the layer means in the oven example.
+- The first-assessment walkthrough is rebuilt around a flow of the eight steps, a step table and the oven slice as headed steps. The other handbook pages gain summaries and section maps.
+- The agent controls guide on the site uses the landing page's fonts, colours and navigation, and routes leaders, engineers and security reviewers to the part written for them.
+
+### Security
+- The site sends a Content-Security-Policy and other security headers, serves its fonts itself and loads nothing from third parties; tests pin the script hashes and font files.
+
+## [0.3.0] - 2026-12-04
+
+### Added
+- **Machine-readable, versioned catalogue:** `catalogue/controls.json`, exported from the documents by `scripts/export_catalogue.py` and validated against `schemas/catalogue.schema.json`, so tools stop parsing Markdown tables. Each control carries a version, a status, sources and mappings; the agent controls carry their OWASP risk tags as a mapping and their **Fails if** field as the pass condition.
+- **Control lifecycle and research intake:** versioning and status rules, evidence grades, a research change proposal template and a watchlist of the standards and research the framework tracks (`standards/watchlist.yaml`).
 - **Architecture fitness (L1-FIT-09):** structural rules as executable checks on every change, with coupling, complexity and duplication thresholds; REQUIRED from risk tier R2.
 - **The smart-home oven, end to end:** a handbook chapter that follows one product through every layer to a release decision, completed example records under `examples/smart-home-oven/`, and three diagrams (runtime gates, the oven's path, OWASP coverage).
 - **Website:** a landing page at the site root; the interactive agent controls guide moves to a sub-page.
