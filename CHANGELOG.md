@@ -4,6 +4,13 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-04
+
+No control, pass condition or mapping changed in this version.
+
+### Fixed
+- Site on phones: the stacked tables in the agent controls guide wrap their control links instead of overlapping, and small links and buttons have larger tap targets.
+
 ## [0.4.0] - 2026-12-04
 
 ### Added
