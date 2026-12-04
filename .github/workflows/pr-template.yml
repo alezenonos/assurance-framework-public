@@ -31,7 +31,11 @@ jobs:
   check-template:
     # Dependabot writes its own PR bodies; the template is for people and agents. Keyed on the
     # PR's author, not github.actor: on an `edited` event the actor is whoever edited it.
+    # It runs only in a public repository: in a private one Actions minutes are billed, a full
+    # minute for this few-second job, and contributors there run the same check locally
+    # (.github/scripts/check_pr_template.py) before opening a PR.
     if: >-
+      !github.event.repository.private &&
       github.event.pull_request.user.login != 'dependabot[bot]' &&
       (github.event.action != 'edited' || github.event.changes.body != null)
     runs-on: ubuntu-latest

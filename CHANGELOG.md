@@ -4,6 +4,28 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 ## [Unreleased]
 
+Pending changes are files in [`changelog.d/`](changelog.d/), one per pull request; `python3 scripts/changelog.py preview` shows them as a section.
+
+## [0.4.4] - 2026-12-04
+
+No control or pass condition changed in this version. Controls gained mappings to further standards.
+
+### Added
+- Site: a badge verification page, `/verify.html`. It checks an assurance badge in the browser: an Ed25519 SSH signature over the claim, against the signing keys GitHub lists for the account the claim names (or a key the reader pastes), that the claim has not expired, and that it lasts no more than 90 days. The page names the signer, shows the repository the badge is published in and warns when they differ, accepts an expected signer, checks a pinned GitHub account id, and shows nothing from a claim whose signature fails. The site's content policy now allows fetches from raw.githubusercontent.com and api.github.com, the only hosts the page reads.
+- **Candidate profile for AI-written code** (`profiles/ai-written-code.md`) and its control pack: a release gate whose floor is each condition of Sonar's gate for AI code, mapped to controls with what is automated today; checks for the holes scans of AI-built web apps keep finding (source maps, CSRF, unauthenticated writes, security headers, row-level security); and eight controls made stricter or critical at low risk tiers.
+- Standards crosswalks as catalogue data: `catalogue/crosswalks/` maps the controls to OWASP ASVS 5.0 (chapters), NIST SSDF 1.1 (practices), OWASP SAMM 2 (practices), OWASP AISVS 1.01 (chapters), the Cyber Resilience Act's Annex I (requirements), the OWASP Top 10 for LLM Applications 2025 and for Agentic Applications 2026 (risks), and tags them with ISO/IEC 25010:2023 quality characteristics. Items no control covers stay listed as known gaps. Each control's `mappings` in `catalogue/controls.json` gain the items it maps to (format 1, unchanged schema), and the crosswalks are exported to a new `catalogue/standards.json` with its own schema, `schemas/standards.schema.json`. The mappings are ours and are not a compliance claim.
+- Review and QA checks: family RF-16, more code than the change needs (unused code, one-use abstractions, avoidable dependencies, oversized changes). It gives the reviewer's question, signals a tool can report under L1-MNT-04, advisory at R1 and R2 and a required disposition at R3 and R4, and how the signals were calibrated on past pull requests. New practice lesson.
+
+### Changed
+- The pull-request description check and the coverage badge workflow run only in a public repository; in a private one they would only spend billed Actions minutes, and contributors run the description check locally.
+- Removed an unused helper from the documentation checker.
+- Site: "See how it works" is a guided walkthrough of one illustrative assessment through the eight engagement steps, from scope to a release decision. It plays once when scrolled into view, can be stepped or paused, respects reduced motion, and shows every step as a card without scripts.
+- Site address test covers every text file in the repository, one canonical address per page and a robots file that blocks nothing.
+- Changelog fragments: a pull request adds `changelog.d/<topic>.<type>.md` instead of editing `CHANGELOG.md`, and `scripts/changelog.py release` folds them in at release time, so open pull requests no longer conflict on the changelog after each merge. The catalogue version counts fragments as pending changes.
+
+### Fixed
+- `scripts/changelog.py release` run again for the same version adds to that version's section and keeps its date, instead of writing a second heading. The catalogue check no longer fails when only the `+unreleased` mark differs: which changes are pending depends on what else has merged, so a release or a fragment merged by another pull request could turn main red without either pull request being wrong.
+
 ## [0.4.3] - 2026-12-04
 
 No control, pass condition or mapping changed in this version.

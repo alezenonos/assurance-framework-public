@@ -44,6 +44,7 @@ A change driven by new research or a new edition of a standard starts with a [re
    It runs `ruff`, the test suite (failing below 90% line coverage), `shellcheck` and the documentation checker, and prints one line naming the commit it checked.
 3. Fill in every section of the [pull request template](.github/PULL_REQUEST_TEMPLATE.md) and quote that line under "How was it tested?". CI checks the template is complete.
 4. Code changes follow test-driven development: write the failing test first and say what it would catch.
+5. Record a notable change as a changelog fragment, `changelog.d/<topic>.<type>.md` (type one of added, changed, deprecated, removed, fixed or security), holding `- ` entries in the changelog's style. Do not edit `CHANGELOG.md` itself: lines added at the same spot there made open pull requests conflict after every merge. A release runs `python3 scripts/changelog.py release X.Y.Z YYYY-MM-DD` to fold the fragments in.
 
 ## Licensing of contributions
 

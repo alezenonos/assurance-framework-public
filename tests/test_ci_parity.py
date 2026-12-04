@@ -24,6 +24,7 @@ EXEMPT = {
     "pr-template.yml": "reads the pull request description, which exists only on GitHub",
     "badges.yml": "publishes the coverage badge from main after scripts/checks.sh quality; "
                   "it checks nothing CI does not",
+    "keep-prs-current.yml": "flags conflicting pull requests after a merge; checks nothing",
 }
 
 

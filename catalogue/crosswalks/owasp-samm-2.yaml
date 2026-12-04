@@ -1,0 +1,32 @@
+# Mapped at practice level, grouped by business function. The framework does not compute SAMM
+# maturity levels: tools show which mapped controls have evidence, practice by practice.
+id: owasp-samm-2
+title: OWASP Software Assurance Maturity Model
+edition: "2.0"
+status: final
+url: https://owaspsamm.org/model/
+licence: CC BY-SA 4.0
+grade: standard
+granularity: practice
+groups:
+  - {id: G, title: Governance}
+  - {id: D, title: Design}
+  - {id: I, title: Implementation}
+  - {id: V, title: Verification}
+  - {id: O, title: Operations}
+items:
+  - {id: G-SM, group: G, title: Strategy and Metrics, controls: [L6-EFF-06]}
+  - {id: G-PC, group: G, title: Policy and Compliance, controls: [L0-POL-05, L0-REG-07, L6-REG-08]}
+  - {id: G-EG, group: G, title: Education and Guidance, controls: [], note: "Training and guidance for staff are outside the framework's evidence."}
+  - {id: D-TA, group: D, title: Threat Assessment, controls: [L0-USE-04, L0-TIER-08, L1-SEC-03]}
+  - {id: D-SR, group: D, title: Security Requirements, controls: [L0-REQ-02, L0-POL-05, L1-SUP-07]}
+  - {id: D-SA, group: D, title: Security Architecture, controls: [L1-ARC-01, L1-EXP-06, L1-COM-08, L1-FIT-09]}
+  - {id: I-SB, group: I, title: Secure Build, controls: [L1-BLD-02, L1-SUP-07, L6-EVID-05]}
+  - {id: I-SD, group: I, title: Secure Deployment, controls: [L5-ART-06, L6-EVID-05]}
+  - {id: I-DM, group: I, title: Defect Management, controls: [L6-ISS-03]}
+  - {id: V-AA, group: V, title: Architecture Assessment, controls: [L1-ARC-01, L1-FIT-09]}
+  - {id: V-RT, group: V, title: Requirements-driven Testing, controls: [L2-NEG-05, L2-REG-06, L2-DID-11, L4-ADV-16]}
+  - {id: V-ST, group: V, title: Security Testing, controls: [L1-SEC-03, L4-ADV-16, L5-SEC-03]}
+  - {id: O-IM, group: O, title: Incident Management, controls: [L5-OBS-05, L6-INC-13]}
+  - {id: O-EM, group: O, title: Environment Management, controls: [L1-CFG-05, L6-DRIFT-02]}
+  - {id: O-OM, group: O, title: Operational Management, controls: [L4-DAT-03, L5-REC-04, L6-AGR-11]}

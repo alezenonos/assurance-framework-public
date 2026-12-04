@@ -113,6 +113,14 @@ The assessing tool reads its own baseline, catalogue or configuration after the 
 - **Integration:** a hostile project whose build step edits the baseline, catalogue or configuration; the verdict must not change.
 - **Release:** release runs use the snapshot taken before execution and record its hash.
 
+### RF-16 More code than the change needs
+The change works, but it carries more than its purpose needs: code nothing calls, an abstraction with one use, a new dependency for a small job, configuration nobody sets, or one change doing several jobs. Each adds code to read, test and maintain later, so it is technical debt from the day it merges.
+
+- **Review:** Could the same behaviour ship with less? Is every new function, class, option and dependency used by this change, not by a future one? Does each new abstraction have more than one real use? Does each new dependency do something the code could not do in a few lines, and is it maintained? Is this one change, or several that could be reviewed apart?
+- **Signals a tool can report** (L1-MNT-04): a new definition that nothing else references; a dependency the change adds; a change whose new source lines exceed an agreed size (400 lines is a reasonable start); duplicated blocks; complexity rising against the accepted baseline. These are pointers for the reviewer, not verdicts: a large change can be right, and a dependency can be the smaller choice.
+- **How hard to enforce:** at R1 and R2, report each signal as a low-severity finding and let the reviewer decide. At R3 and R4, each signal needs a recorded disposition before merge (removed, or kept with the reason), like any other review finding, and a new runtime dependency needs its owner's agreement because it widens the supply chain ([L1-SEC-03](../controls/README.md)). A signal never blocks a release on its own; an unanswered one does, through the rule that every review finding has a disposition.
+- **Calibrate before trusting a signal.** Run each signal over your own merged changes and read what it flags. On 111 merged pull requests in this framework's own repositories, "a new class with one use" flagged four classes and only one was unneeded, so it stays a review question; a new definition that nothing references flagged one function, which was dead code; size and new dependencies flagged eight changes, all worth a sentence of justification.
+
 ## When no reviewer ran
 A review that did not run finds nothing, and a change with no findings looks exactly like a change nobody reviewed. An automated reviewer can stop without saying so loudly: a usage limit, an outage, an expired installation or a configuration change. So "no reviewer ran" is a gap of its own, never a clean review.
 

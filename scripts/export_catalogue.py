@@ -15,13 +15,19 @@ What comes from where:
 * Retired IDs: ``GLOSSARY.md``'s Retired IDs table.
 * Lifecycle (version, status, dates, sources, mappings): ``catalogue/lifecycle.yaml``. A
   control it does not list is version 1, status ``active``.
+* Standards crosswalks: ``catalogue/crosswalks/*.yaml``, one per external standard, listing its
+  items and the controls mapped to each. Each control's ``mappings`` gain the items it is mapped
+  to, and the crosswalks are written to ``catalogue/standards.json``
+  (``schemas/standards.schema.json``), a file of their own so that readers of ``controls.json``
+  format 1 are unaffected. Mappings from
+  the documents and the lifecycle file are merged in both directions, so the two views agree.
 * Catalogue version: the newest released version in ``CHANGELOG.md``, with ``+unreleased``
   appended while the Unreleased section lists changes.
 
 Usage::
 
-    export_catalogue.py [--root PATH]            # write catalogue/controls.json
-    export_catalogue.py [--root PATH] --check    # fail when the committed export is stale
+    export_catalogue.py [--root PATH]            # write catalogue/controls.json and standards.json
+    export_catalogue.py [--root PATH] --check    # fail when a committed export is stale
 
 Exit status: 0 on success, 1 when ``--check`` finds a stale export or the export is invalid.
 """
@@ -41,6 +47,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_docs  # noqa: E402
 
 OUTPUT = "catalogue/controls.json"
+STANDARDS_OUTPUT = "catalogue/standards.json"
+STANDARDS_SCHEMA = "schemas/standards.schema.json"
 LIFECYCLE = "catalogue/lifecycle.yaml"
 SCHEMA = "schemas/catalogue.schema.json"
 CHANGELOG = "CHANGELOG.md"
@@ -50,6 +58,7 @@ LIFECYCLE_FIELDS = {"version", "status", "introduced_in", "changed_in", "superse
                     "superseded_by", "sources", "mappings"}
 RELEASE_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]")
 AGENT_TAG_MAPPING = "owasp-agentic-top10-2026"
+CROSSWALKS = "catalogue/crosswalks"
 
 
 class ExportError(ValueError):
@@ -62,7 +71,7 @@ def catalogue_version(root: Path) -> str:
     released = next((m.group(1) for m in map(RELEASE_RE.match, lines) if m), None)
     if released is None:
         raise ExportError(f"{CHANGELOG} has no released version heading such as '## [0.1.0]'")
-    pending = False
+    pending = any(p.name != "README.md" for p in (root / "changelog.d").glob("*.md"))
     in_unreleased = False
     for line in lines:
         if line.startswith("## "):
@@ -169,8 +178,92 @@ def check_release_dates(root: Path, life: dict[str, dict], version: str) -> None
                           + ", ".join(unknown))
 
 
-def build(root: Path) -> dict:
-    """Assemble the catalogue document from the Markdown sources and the lifecycle file."""
+def _unique(ids: list[str], what: str, where: str) -> None:
+    seen: set[str] = set()
+    dupes = sorted({i for i in ids if i in seen or seen.add(i)})
+    if dupes:
+        raise ExportError(f"{where}: repeated {what} {', '.join(dupes)}")
+
+
+def crosswalks(root: Path, known: set[str]) -> list[dict]:
+    """Read every crosswalk file, rejecting malformed files, unknown controls and repeated items.
+
+    Each file must match the schema's ``standard`` definition first, so a missing field, a wrong
+    type or an unquoted number (YAML reads ``1.10`` as a float) is reported by file and path.
+    """
+    schema = json.loads((root / STANDARDS_SCHEMA).read_text(encoding="utf-8"))
+    validator = jsonschema.Draft202012Validator({"$defs": schema["$defs"],
+                                                 "$ref": "#/$defs/standard"})
+    standards = []
+    for path in sorted((root / CROSSWALKS).glob("*.yaml")):
+        where = check_docs.rel(root, path)
+        try:
+            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as problem:
+            raise ExportError(f"{where}: not valid YAML: {problem}") from problem
+        error = next(iter(sorted(validator.iter_errors(doc), key=lambda e: list(e.path))), None)
+        if error is not None:
+            at = "/".join(str(p) for p in error.path) or "top level"
+            raise ExportError(f"{where}: {at}: {error.message}")
+        if path.stem != doc["id"]:
+            raise ExportError(f"{where}: id '{doc['id']}' must match the file name")
+        groups = doc.get("groups") or []
+        _unique([g["id"] for g in groups], "group", where)
+        group_ids = {g["id"] for g in groups}
+        for item in doc["items"]:
+            if (groups or "group" in item) and item.get("group") not in group_ids:
+                raise ExportError(f"{where}: item {item['id']} has no known group")
+            unknown = sorted(set(item["controls"]) - known)
+            if unknown:
+                raise ExportError(f"{where}: item {item['id']} maps unknown control(s) "
+                                  + ", ".join(unknown))
+            _unique(item["controls"], f"control under {item['id']}:", where)
+        _unique([i["id"] for i in doc["items"]], "item", where)
+        standards.append(doc)
+    return standards
+
+
+def join_mappings(controls: list[dict], standards: list[dict]) -> None:
+    """Make control mappings and crosswalk items agree, in both directions, in place.
+
+    A control's mapping to a standard that has a crosswalk must name items the crosswalk lists.
+    """
+    by_id = {s["id"]: s for s in standards}
+    order = {c["id"]: n for n, c in enumerate(controls)}
+    for control in controls:
+        for taxonomy, items in control["mappings"].items():
+            standard = by_id.get(taxonomy)
+            if standard is None:
+                continue
+            listed = {i["id"]: i for i in standard["items"]}
+            unknown = [i for i in items if i not in listed]
+            if unknown:
+                raise ExportError(f"{control['id']} is mapped to {taxonomy} item(s) "
+                                  f"{', '.join(unknown)}, which {CROSSWALKS}/{taxonomy}.yaml "
+                                  "does not list")
+            for item_id in items:
+                if control["id"] not in listed[item_id]["controls"]:
+                    listed[item_id]["controls"].append(control["id"])
+    by_control = {c["id"]: c for c in controls}
+    for standard in standards:
+        for item in standard["items"]:
+            item["controls"].sort(key=order.__getitem__)
+            for control_id in item["controls"]:
+                mapped = by_control[control_id]["mappings"].setdefault(standard["id"], [])
+                if item["id"] not in mapped:
+                    mapped.append(item["id"])
+    item_order = {s["id"]: {i["id"]: n for n, i in enumerate(s["items"])} for s in standards}
+    for control in controls:
+        for taxonomy, items in control["mappings"].items():
+            if taxonomy in item_order:
+                items.sort(key=item_order[taxonomy].__getitem__)
+
+
+def build(root: Path) -> tuple[dict, dict]:
+    """Assemble the catalogue and the standards documents.
+
+    They come from the Markdown sources, the lifecycle file and the crosswalks.
+    """
     tiers = baseline(root)
     defined = definitions(root)
     missing = sorted(set(tiers) ^ set(defined))
@@ -198,48 +291,79 @@ def build(root: Path) -> dict:
         control["sources"] = rec.get("sources") or []
         control["mappings"] = mappings
         controls.append(control)
+    standards = crosswalks(root, set(defined))
+    join_mappings(controls, standards)
     retired = [{"id": old, "replaced_by": new or None}
                for old, new in sorted(check_docs.retired_ids(root).items())]
     return {"format_version": FORMAT_VERSION, "catalogue_version": version,
             "generated_by": "scripts/export_catalogue.py", "tiers": list(check_docs.TIERS),
-            "controls": controls, "retired": retired}
+            "controls": controls, "retired": retired}, {
+                "format_version": FORMAT_VERSION, "catalogue_version": version,
+                "generated_by": "scripts/export_catalogue.py", "standards": standards}
 
 
-def render(root: Path) -> str:
-    """Build, validate against the schema and serialise the catalogue."""
-    doc = build(root)
-    schema = json.loads((root / SCHEMA).read_text(encoding="utf-8"))
+def _validated(doc: dict, root: Path, schema_path: str) -> str:
+    schema = json.loads((root / schema_path).read_text(encoding="utf-8"))
     try:
         jsonschema.validate(doc, schema)
     except jsonschema.ValidationError as error:
-        raise ExportError(f"export does not match {SCHEMA}: {error.message}") from error
+        raise ExportError(f"export does not match {schema_path}: {error.message}") from error
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
+def render(root: Path) -> dict[str, str]:
+    """Build, validate against the schemas and serialise both exports, keyed by output path."""
+    catalogue, standards = build(root)
+    return {OUTPUT: _validated(catalogue, root, SCHEMA),
+            STANDARDS_OUTPUT: _validated(standards, root, STANDARDS_SCHEMA)}
+
+
+PENDING_RE = re.compile(r'("catalogue_version": "[^"+]+)\+unreleased"')
+
+
+def same_apart_from_pending(committed: str, current: str) -> bool:
+    """Whether two exports differ at most in the '+unreleased' mark on the catalogue version.
+
+    Whether changes are pending depends on which pull requests have merged, not on the change
+    being checked: a fragment merged before a release-preparation PR, or a release merged
+    before a feature PR, flips the mark without either PR touching the other. The mark is
+    refreshed by the next export; everything else must match exactly.
+    """
+    return PENDING_RE.sub(r'\1"', committed) == PENDING_RE.sub(r'\1"', current)
+
+
 def main(argv: list[str] | None = None) -> int:
-    """Write the export, or with ``--check`` compare it with the committed file."""
+    """Write the exports, or with ``--check`` compare them with the committed files."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent.parent,
                         help="repository root (default: this script's repository)")
     parser.add_argument("--check", action="store_true",
-                        help="fail when the committed export differs from a fresh one")
+                        help="fail when a committed export differs from a fresh one")
     args = parser.parse_args(argv)
     try:
-        text = render(args.root)
+        texts = render(args.root)
     except ExportError as error:
         print(f"FAIL catalogue: {error}")
         return 1
-    out = args.root / OUTPUT
-    count = len(json.loads(text)["controls"])
+    count = len(json.loads(texts[OUTPUT])["controls"])
+    standards = len(json.loads(texts[STANDARDS_OUTPUT])["standards"])
     if args.check:
-        if not out.is_file() or out.read_text(encoding="utf-8") != text:
-            print(f"FAIL catalogue: {OUTPUT} is stale. Run: python3 scripts/export_catalogue.py")
+        stale = [rel for rel, text in texts.items()
+                 if not (args.root / rel).is_file()
+                 or not same_apart_from_pending(
+                     (args.root / rel).read_text(encoding="utf-8"), text)]
+        if stale:
+            print(f"FAIL catalogue: {', '.join(stale)} stale. "
+                  "Run: python3 scripts/export_catalogue.py")
             return 1
-        print(f"PASS catalogue: {OUTPUT} matches the documents ({count} controls)")
+        print(f"PASS catalogue: {OUTPUT} and {STANDARDS_OUTPUT} match the documents "
+              f"({count} controls, {standards} standards)")
         return 0
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text, encoding="utf-8")
-    print(f"wrote {count} controls to {OUTPUT}")
+    for rel, text in texts.items():
+        out = args.root / rel
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+    print(f"wrote {count} controls to {OUTPUT} and {standards} standards to {STANDARDS_OUTPUT}")
     return 0
 
 

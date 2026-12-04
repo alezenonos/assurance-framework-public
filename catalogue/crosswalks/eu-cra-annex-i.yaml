@@ -1,0 +1,37 @@
+# Mapped at requirement level. Reporting duties (Article 14) and the technical documentation
+# (Annex VII) are not Annex I items; a CRA readiness control pack can add controls for them.
+# Applicability, product class and the manufacturer's role are decided under L0-REG-07.
+id: eu-cra-annex-i
+title: "Cyber Resilience Act, Regulation (EU) 2024/2847, Annex I"
+edition: "OJ L, 20.11.2024"
+status: final
+url: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+licence: "EU legal text; reuse authorised under Decision 2011/833/EU"
+grade: standard
+granularity: requirement
+groups:
+  - {id: I, title: "Part I: cybersecurity requirements for the properties of products"}
+  - {id: II, title: "Part II: vulnerability handling requirements"}
+items:
+  - {id: I.1, group: I, title: Appropriate level of cybersecurity based on the risks, controls: [L0-USE-04, L1-SEC-03]}
+  - {id: I.2.a, group: I, title: No known exploitable vulnerabilities when made available, controls: [L1-SEC-03, L6-GATE-01]}
+  - {id: I.2.b, group: I, title: "Secure by default configuration, with reset to the original state", controls: [L1-CFG-05]}
+  - {id: I.2.c, group: I, title: Vulnerabilities addressable through security updates, controls: [L5-REC-04, L6-DRIFT-02]}
+  - {id: I.2.d, group: I, title: Protection from unauthorised access, controls: [L5-SEC-03, L5-IDN-10]}
+  - {id: I.2.e, group: I, title: "Confidentiality of stored, transmitted or processed data", controls: [L1-SEC-03]}
+  - {id: I.2.f, group: I, title: "Integrity of data, commands, programs and configuration", controls: [L1-CFG-05, L2-MSG-10]}
+  - {id: I.2.g, group: I, title: Data minimisation, controls: [L1-SEC-03, L4-DAT-03]}
+  - {id: I.2.h, group: I, title: "Availability of essential functions, including resilience against denial of service", controls: [L5-RES-01, L5-REL-02]}
+  - {id: I.2.i, group: I, title: Minimise negative impact on the availability of other devices or networks, controls: [L5-CAS-13]}
+  - {id: I.2.j, group: I, title: "Limit attack surfaces, including external interfaces", controls: [L1-SEC-03, L1-EXP-06]}
+  - {id: I.2.k, group: I, title: Reduce the impact of an incident using exploitation mitigation, controls: [L2-DID-11, L5-ILK-11, L5-EXE-12]}
+  - {id: I.2.l, group: I, title: "Record and monitor relevant internal activity, with a user opt-out", controls: [L5-OBS-05, L6-AUD-09]}
+  - {id: I.2.m, group: I, title: "Users can securely remove all data and settings, and transfer them", controls: [], note: "No control checks data removal or transfer."}
+  - {id: II.1, group: II, title: "Identify and document vulnerabilities and components, including a software bill of materials", controls: [L1-SEC-03, L1-SUP-07]}
+  - {id: II.2, group: II, title: "Address and remediate vulnerabilities without delay, including security updates", controls: [L6-DRIFT-02, L6-ISS-03]}
+  - {id: II.3, group: II, title: Effective and regular tests and reviews of the product's security, controls: [L1-SEC-03, L5-SEC-03]}
+  - {id: II.4, group: II, title: Share and publicly disclose information about fixed vulnerabilities, controls: [], note: "Not covered by a framework control; a CRA readiness control pack can add one."}
+  - {id: II.5, group: II, title: Put in place and enforce a coordinated vulnerability disclosure policy, controls: [], note: "Not covered by a framework control; a CRA readiness control pack can add one."}
+  - {id: II.6, group: II, title: "Facilitate sharing of vulnerability information, including a contact address", controls: [], note: "Not covered by a framework control; a CRA readiness control pack can add one."}
+  - {id: II.7, group: II, title: Mechanisms to securely distribute updates, controls: [], note: "Not covered by a framework control; a CRA readiness control pack can add one."}
+  - {id: II.8, group: II, title: "Disseminate security updates without delay and free of charge, with advisory messages", controls: [], note: "Not covered by a framework control; a CRA readiness control pack can add one."}

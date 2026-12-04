@@ -1,0 +1,22 @@
+# Mapped at chapter level.
+id: owasp-aisvs-1.01
+title: OWASP Artificial Intelligence Security Verification Standard
+edition: "1.01"
+status: final
+url: https://github.com/OWASP/AISVS
+licence: CC BY-SA 4.0
+grade: standard
+granularity: chapter
+items:
+  - {id: C1, title: Training Data Integrity and Traceability, controls: [L4-DAT-02, L4-DAT-03]}
+  - {id: C2, title: Input Validation, controls: [L2-NEG-05, L4-ADV-16]}
+  - {id: C3, title: Model Lifecycle Management and Change Control, controls: [L4-ML-08, L4-DER-11, L6-DRIFT-02]}
+  - {id: C4, title: "Infrastructure, Configuration and Deployment Security", controls: [L1-CFG-05, L5-ART-06, L5-EXE-12]}
+  - {id: C5, title: Access Control and Identity for AI Components and Users, controls: [L1-EXP-06, L5-IDN-10]}
+  - {id: C6, title: Supply Chain Security for Models, controls: [L1-SUP-07]}
+  - {id: C7, title: "Model Behavior, Output Control and Safety Assurance", controls: [L2-OUT-12, L4-ML-07, L4-AGT-09]}
+  - {id: C8, title: "Memory, Embeddings and Vector Database Security", controls: [L4-RET-12, L4-MEM-19]}
+  - {id: C9, title: Orchestration and Agentic Security, controls: [L0-TIER-08, L2-INT-09, L4-TRJ-17, L5-CAS-13, L5-KIL-14]}
+  - {id: C10, title: Model Context Protocol (MCP) Security, controls: [L1-SUP-07, L2-MSG-10]}
+  - {id: C11, title: Adversarial Robustness, controls: [L4-ADV-16, L4-STR-18]}
+  - {id: C12, title: "Monitoring, Logging and Anomaly Detection", controls: [L5-OBS-05, L6-AUD-09, L6-ENV-12]}

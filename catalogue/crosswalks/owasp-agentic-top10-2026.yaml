@@ -1,0 +1,22 @@
+# The controls for each risk come from the ASI tags in controls/agent-controls.md (Table E of
+# controls/agent-controls-owasp.md); this file only lists the items.
+id: owasp-agentic-top10-2026
+title: OWASP Top 10 for Agentic Applications
+edition: "2026, version 12.6"
+status: final
+url: https://genai.owasp.org/top-10-for-agentic-applications-2026/
+licence: CC BY-SA 4.0
+grade: standard
+granularity: risk
+items:
+  - {id: ASI01, title: Agent Goal Hijack, controls: []}
+  - {id: ASI02, title: Tool Misuse and Exploitation, controls: []}
+  - {id: ASI03, title: Identity and Privilege Abuse, controls: []}
+  - {id: ASI04, title: Agentic Supply Chain Vulnerabilities, controls: []}
+  - {id: ASI05, title: Unexpected Code Execution (RCE), controls: []}
+  - {id: ASI06, title: Memory and Context Poisoning, controls: []}
+  - {id: ASI07, title: Insecure Inter-Agent Communication, controls: []}
+  - {id: ASI08, title: Cascading Failures, controls: []}
+  - {id: ASI09, title: Human-Agent Trust Exploitation, controls: []}
+  - {id: ASI10, title: Rogue Agents, controls: []}
+  - {id: LA, title: Least agency (principle), controls: []}

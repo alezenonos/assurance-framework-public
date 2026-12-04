@@ -132,13 +132,62 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .process{background:var(--navy);color:rgba(255,255,255,.75)}
 .process .h2,.process h3{color:#fff}
 .process .eyebrow{color:#6fe3d1}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden;margin-top:56px}
-.step{background:var(--navy);padding:28px 24px;position:relative}
-.step .k{font:700 12px/1 Inter,sans-serif;letter-spacing:.12em;color:#6fe3d1;margin-bottom:14px}
-.step h3{font-size:20px;margin-bottom:8px}
-.step p{font-size:14.5px;margin:0}
-@media (max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.steps{grid-template-columns:1fr}}
+.demo{margin-top:48px;display:grid;gap:16px}
+.dctl{display:none}
+.dnav{list-style:none;margin:0;padding:0;display:none}
+.dstage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.dp{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px 24px}
+.dp .k{font:700 12px/1 Inter,sans-serif;letter-spacing:.12em;color:#6fe3d1;margin:0 0 12px}
+.dp h3{font-size:22px;margin-bottom:8px}
+.dp>p{font-size:15px;margin:0 0 18px;max-width:60ch}
+.art{background:rgba(6,13,29,.55);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:16px;font-size:14px;color:rgba(255,255,255,.8)}
+.art h4{font:600 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:0 0 12px}
+.art dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+.art dt{color:rgba(255,255,255,.55)}
+.art dd{margin:0;color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{background:rgba(255,255,255,.05);border-radius:10px;padding:12px;text-align:center}
+.tile b{display:block;font:800 26px/1 "Inter Tight",sans-serif;color:#fff}
+.tile span{font-size:12.5px;color:rgba(255,255,255,.62)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.chips li{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;font-size:12.5px}
+.tiers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tiers button{font:600 13px/1 Inter,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
+.tiers button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#04201c}
+.lay{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:0;list-style:none}
+.lay li{background:rgba(255,255,255,.05);border-radius:8px;padding:8px 2px;text-align:center;font-size:12px;color:rgba(255,255,255,.62)}
+.lay b{display:block;font:700 17px/1.2 "Inter Tight",sans-serif;color:#6fe3d1}
+.art .rows{gap:6px}
+.art .row{padding:8px 10px}
+.art .note{margin:12px 0 0;font-size:13px;color:rgba(255,255,255,.62)}
+.art .verdict{margin-top:12px}
+.verdict.cond{background:rgba(224,164,58,.14);border-color:rgba(224,164,58,.5)}
+.dfix{margin-top:14px;font:600 14px/1 Inter,sans-serif;color:#04201c;background:var(--accent);border:0;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;display:none}
+.illus2{margin:4px 0 0;font-size:12.5px;color:rgba(255,255,255,.5)}
+.demo.on{grid-template-columns:230px minmax(0,1fr);align-items:start}
+.demo.on .dnav{display:grid;gap:6px}
+.demo.on .dnav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:600 15px/1.2 Inter,sans-serif;color:rgba(255,255,255,.7);background:transparent;border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:46px;cursor:pointer}
+.demo.on .dnav button span{font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;color:#6fe3d1}
+.demo.on .dnav button:hover{color:#fff;background:rgba(255,255,255,.05)}
+.demo.on .dnav button[aria-current]{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
+.demo.on .dstage{grid-template-columns:minmax(0,1fr);gap:0}
+.demo.on .dp{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
+.demo.on .dp.cur{visibility:visible;opacity:1;transition:opacity .35s ease}
+.demo.on .dp.cur .art>*{animation:din .5s ease both}
+.demo.on .dp.cur .art>:nth-child(2){animation-delay:.25s}
+.demo.on .dp.cur .art>:nth-child(3){animation-delay:.5s}
+.demo.on .dp.cur .art>:nth-child(4){animation-delay:.75s}
+.demo.on .dp.cur .row{animation:din .4s ease both}
+.demo.on .dp.cur .row:nth-child(2){animation-delay:.2s}.demo.on .dp.cur .row:nth-child(3){animation-delay:.4s}.demo.on .dp.cur .row:nth-child(4){animation-delay:.6s}.demo.on .dp.cur .row:nth-child(5){animation-delay:.8s}.demo.on .dp.cur .row:nth-child(6){animation-delay:1s}.demo.on .dp.cur .row:nth-child(7){animation-delay:1.2s}
+@keyframes din{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.demo.on .dfix{display:inline-flex;align-items:center}
+.demo.on .dctl{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dctl button{font:600 14px/1 Inter,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:0 16px;min-height:44px;min-width:44px;cursor:pointer}
+.dctl button:hover{border-color:#fff}
+.dctl .dcount{margin-left:auto;font-size:13px;color:rgba(255,255,255,.62)}
+.demo button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (max-width:900px){.dstage{grid-template-columns:1fr}.demo.on{grid-template-columns:minmax(0,1fr)}.demo.on .dnav{grid-template-columns:repeat(4,minmax(0,1fr))}.demo.on .dnav button{flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:12.5px;padding:6px 2px;min-height:52px}.dp{padding:22px 18px}}
+@media (max-width:420px){.lay{grid-template-columns:repeat(4,minmax(0,1fr))}.art dl{grid-template-columns:1fr;gap:2px 0}.art dd{margin-bottom:8px}}
 
 /* deliverables */
 .deliv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:48px}
@@ -225,7 +274,7 @@ footer .small{grid-column:1/-1;max-width:90ch}
 
 .js .reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.lens{transition:none}}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}.btn,.lens{transition:none}.demo.on .dp,.demo.on .dp.cur{transition:none}.demo.on .dp.cur .art>*,.demo.on .dp.cur .row{animation:none}}
 </style>
 </head>
 <body>
@@ -261,7 +310,7 @@ footer .small{grid-column:1/-1;max-width:90ch}
       <p class="lead">Independent, evidence-based assurance for products built by people, AI coding agents or both. We test your product from every angle, from what “correct” means and whether its architecture will hold, to how it behaves in production, and give you one release decision you can stand behind.</p>
       <div class="ctas">
         <a class="btn btn-primary" href="#contact">Request an assessment</a>
-        <a class="btn btn-ghost" href="#approach">See how it works</a>
+        <a class="btn btn-ghost" href="#engagement">See how it works</a>
       </div>
       <div class="trust">
         <span>Risk-based, not checkbox</span>
@@ -338,18 +387,80 @@ footer .small{grid-column:1/-1;max-width:90ch}
 
 <section class="process" id="engagement">
   <div class="wrap">
-    <p class="eyebrow reveal">How an engagement works</p>
-    <h2 class="h2 reveal">From scope to a signed-off release decision in eight steps.</h2>
-    <p class="lead reveal">Each assessment follows the same published method, scaled to your risk. You choose the risk tier; we bring the independent evidence.</p>
-    <div class="steps">
-      <div class="step reveal"><p class="k">01</p><h3>Authorize</h3><p>Agree scope, access, limits and who owns the decision.</p></div>
-      <div class="step reveal"><p class="k">02</p><h3>Discover</h3><p>Map the product: units, interfaces, workflows and the version set.</p></div>
-      <div class="step reveal"><p class="k">03</p><h3>Plan</h3><p>You set the risk tier; we select the controls that baseline requires.</p></div>
-      <div class="step reveal"><p class="k">04</p><h3>Verify</h3><p>Test each unit against independent expected results.</p></div>
-      <div class="step reveal"><p class="k">05</p><h3>Integrate</h3><p>Prove the contracts and end-to-end journeys across the parts.</p></div>
-      <div class="step reveal"><p class="k">06</p><h3>Challenge</h3><p>Attack the evidence: known-bad cases, adversarial inputs, missed paths.</p></div>
-      <div class="step reveal"><p class="k">07</p><h3>Decide</h3><p>A release recommendation with its argument, conditions and residual risk.</p></div>
-      <div class="step reveal"><p class="k">08</p><h3>Learn</h3><p>Turn findings into regression tests and re-assessment triggers.</p></div>
+    <p class="eyebrow reveal">See how it works</p>
+    <h2 class="h2 reveal">Watch one assessment, from scope to a release decision.</h2>
+    <p class="lead reveal">Every engagement follows the same eight published steps, scaled to your risk. Here they are on one product: a checkout service about to ship version 2.4.</p>
+    <div class="demo reveal" id="demo">
+      <ol class="dnav" aria-label="Assessment steps">
+        <li><button type="button"><span>01</span>Authorize</button></li>
+        <li><button type="button"><span>02</span>Discover</button></li>
+        <li><button type="button"><span>03</span>Plan</button></li>
+        <li><button type="button"><span>04</span>Verify</button></li>
+        <li><button type="button"><span>05</span>Integrate</button></li>
+        <li><button type="button"><span>06</span>Challenge</button></li>
+        <li><button type="button"><span>07</span>Decide</button></li>
+        <li><button type="button"><span>08</span>Learn</button></li>
+      </ol>
+      <div class="dstage">
+        <article class="dp">
+          <p class="k">01</p><h3>Authorize</h3><p>Agree scope, access, limits and who owns the decision, before anything is tested.</p>
+          <div class="art"><h4>Scope agreement</h4>
+            <dl><dt>In scope</dt><dd>Checkout service, payments interface, web app</dd><dt>Out of scope</dt><dd>Load tests against production</dd><dt>Limits</dt><dd>Sandbox only, synthetic customers and cards</dd><dt>Decision owner</dt><dd>Head of Engineering</dd></dl>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">02</p><h3>Discover</h3><p>Map the product as it really is: its units, the interfaces between them, the journeys users take and the exact versions under test.</p>
+          <div class="art"><h4>Product map · checkout v2.4</h4>
+            <div class="tiles"><div class="tile"><b>14</b><span>units</span></div><div class="tile"><b>9</b><span>contracts</span></div><div class="tile"><b>6</b><span>journeys</span></div></div>
+            <ul class="chips"><li>Cart</li><li>Pricing</li><li>Payments</li><li>Ledger</li><li>Fraud score</li><li>Notifications</li><li>Web app</li></ul>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">03</p><h3>Plan</h3><p>You set the risk tier. The tier decides which controls are required, so effort follows consequence, not size.</p>
+          <div class="art"><h4>Critical controls required, by layer</h4>
+            <div class="tiers" role="group" aria-label="Risk tier"><button type="button" aria-pressed="false" data-t="0">Moderate</button><button type="button" aria-pressed="true" data-t="1">High</button><button type="button" aria-pressed="false" data-t="2">Critical</button></div>
+            <ul class="lay"><li><b data-c="6,12,15">12</b>L0</li><li><b data-c="9,18,22">18</b>L1</li><li><b data-c="8,14,19">14</b>L2</li><li><b data-c="4,8,11">8</b>L3</li><li><b data-c="3,7,12">7</b>L4</li><li><b data-c="5,9,13">9</b>L5</li><li><b data-c="4,6,9">6</b>L6</li></ul>
+            <p class="note">Payments move money, so this product is assessed at High.</p>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">04</p><h3>Verify</h3><p>Test each unit against expected results that come from the specification, not from the code or its author.</p>
+          <div class="art"><h4>Unit results</h4>
+            <div class="rows"><div class="row"><span class="lid">L0</span><span class="ln">Specification<span class="lq">Requirements are testable</span></span><span class="st pass">12 / 12</span></div><div class="row"><span class="lid">L1</span><span class="ln">Engineering<span class="lq">Architecture rules hold</span></span><span class="st pass">18 / 18</span></div><div class="row"><span class="lid">L2</span><span class="ln">Functional<span class="lq">Each unit meets its contract</span></span><span class="st pass">14 / 14</span></div><div class="row"><span class="lid">L3</span><span class="ln">Product<span class="lq">Customers can tell a payment went through</span></span><span class="st pass">8 / 8</span></div></div>
+            <p class="note">Everything is green. Most reviews stop here.</p>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">05</p><h3>Integrate</h3><p>Prove the contracts and the end-to-end journeys across the parts, because passing units can still fail together.</p>
+          <div class="art"><h4>Across the product</h4>
+            <div class="rows"><div class="row"><span class="lid">9</span><span class="ln">Contracts<span class="lq">Each interface, checked from both sides</span></span><span class="st pass">9 / 9</span></div><div class="row"><span class="lid">6</span><span class="ln">Journeys<span class="lq">Browse, pay, refund, recover</span></span><span class="st pass">6 / 6</span></div><div class="row"><span class="lid">L4</span><span class="ln">Data &amp; AI<span class="lq">Fraud score drift monitor has no owner</span></span><span class="st cond">Condition</span></div><div class="row"><span class="lid">L5</span><span class="ln">Production<span class="lq">Outage recovery loses no transaction</span></span><span class="st pass">Pass</span></div></div>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">06</p><h3>Challenge</h3><p>Attack the evidence itself: known-bad cases, hostile inputs and the paths nobody tested.</p>
+          <div class="art"><h4>Challenge results</h4>
+            <div class="rows"><div class="row"><span class="lid">A</span><span class="ln">Known-bad build<span class="lq">A deliberately broken build must fail the suite</span></span><span class="st pass">Caught</span></div><div class="row"><span class="lid">B</span><span class="ln">Hostile input<span class="lq">Malformed and oversized payment requests</span></span><span class="st pass">Refused</span></div><div class="row"><span class="lid">C</span><span class="ln">Timeout, then retry<span class="lq">The customer is charged twice</span></span><span class="st block">Blocker</span></div></div>
+            <p class="note">No existing test retried a payment after a timeout. The green results never asked the question.</p>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">07</p><h3>Decide</h3><p>One release recommendation, with its argument, its conditions and the risk that remains. The owner still decides.</p>
+          <div class="art"><h4>Release report · checkout v2.4</h4>
+            <dl><dt>Finding</dt><dd>P0: a retried payment is taken twice</dd><dt>Evidence</dt><dd>The independent ledger shows two charges for one order</dd><dt>Fix</dt><dd>One idempotency key per payment attempt</dd><dt>Condition</dt><dd>Name an owner for the drift monitor within 30 days</dd></dl>
+            <div class="verdict"><b>Blocked</b><span>99 of 100 decisive tests pass. One critical defect cannot be averaged away.</span></div>
+            <button type="button" class="dfix">Apply the fix and rerun</button>
+          </div>
+        </article>
+        <article class="dp">
+          <p class="k">08</p><h3>Learn</h3><p>The finding becomes a regression test, and changes that would make the evidence stale trigger a new assessment.</p>
+          <div class="art"><h4>After the fix</h4>
+            <div class="rows"><div class="row"><span class="lid">C</span><span class="ln">Timeout, then retry<span class="lq">The customer is charged once</span></span><span class="st pass">Pass</span></div><div class="row"><span class="lid">+1</span><span class="ln">Regression test<span class="lq">Runs on every change to payments</span></span><span class="st pass">Added</span></div><div class="row"><span class="lid">↻</span><span class="ln">Re-assess when<span class="lq">The payment provider, fraud model or policy changes</span></span><span class="st cond">Trigger</span></div></div>
+            <div class="verdict cond"><b>Release with conditions</b><span>No blockers. One condition, with an owner and an expiry.</span></div>
+          </div>
+        </article>
+      </div>
+      <div class="dctl"><button type="button" class="dprev" aria-label="Previous step">←</button><button type="button" class="dplay" aria-pressed="false">Play</button><button type="button" class="dnext" aria-label="Next step">→</button><span class="dcount" aria-live="polite">Step 1 of 8</span></div>
+      <p class="illus2">Illustrative example, not a real assessment. For an AI agent, see the <a href="agent-controls-guide.html">agent controls guide</a>.</p>
     </div>
   </div>
 </section>
@@ -535,6 +646,19 @@ decision: <span class="r">BLOCKED</span>  (1 release blocker)</pre>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>io.observe(e))})();
 </script>
+<script>(()=>{const d=document.getElementById('demo');if(!d)return;const P=[...d.querySelectorAll('.dp')],B=[...d.querySelectorAll('.dnav button')],pl=d.querySelector('.dplay'),ct=d.querySelector('.dcount'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t=null;
+const show=n=>{i=(n+P.length)%P.length;P.forEach((p,k)=>p.classList.toggle('cur',k===i));B.forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));ct.textContent='Step '+(i+1)+' of '+P.length};
+const stop=()=>{clearInterval(t);t=null;pl.textContent='Play';pl.setAttribute('aria-pressed','false');ct.setAttribute('aria-live','polite')};
+const play=()=>{if(t)return;if(i===P.length-1)show(0);pl.textContent='Pause';pl.setAttribute('aria-pressed','true');ct.setAttribute('aria-live','off');t=setInterval(()=>{if(i===P.length-1)stop();else show(i+1)},4500)};
+B.forEach((b,k)=>b.addEventListener('click',()=>{stop();show(k)}));
+d.querySelector('.dprev').addEventListener('click',()=>{stop();show(i-1)});
+d.querySelector('.dnext').addEventListener('click',()=>{stop();show(i+1)});
+pl.addEventListener('click',()=>t?stop():play());
+d.addEventListener('focusin',e=>{if(e.target!==pl)stop()});
+d.querySelector('.dfix').addEventListener('click',()=>{stop();show(P.length-1);B[P.length-1].focus()});
+const T=[...d.querySelectorAll('.tiers button')];T.forEach(b=>b.addEventListener('click',()=>{stop();T.forEach(x=>x.setAttribute('aria-pressed',x===b));d.querySelectorAll('.lay b').forEach(e=>e.textContent=e.dataset.c.split(',')[b.dataset.t])}));
+d.classList.add('on');show(0);
+if(!still&&'IntersectionObserver'in window){let seen=false;new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!seen){seen=true;play()}else if(!e.isIntersecting&&t)stop()}),{threshold:.35}).observe(d)}})();</script>
 <script>document.querySelectorAll('details.menu').forEach(d=>{const s=d.querySelector('summary');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;s.focus()}})})</script>
 </body>
 </html>

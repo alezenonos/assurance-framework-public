@@ -1,0 +1,28 @@
+# Mapped at chapter level: a control maps to a chapter when it produces evidence for some of the
+# chapter's requirements. ASVS levels are not modelled; use the source to pick requirements.
+id: owasp-asvs-5.0
+title: OWASP Application Security Verification Standard
+edition: "5.0.0"
+status: final
+url: https://owasp.org/www-project-application-security-verification-standard/
+licence: CC BY-SA 4.0
+grade: standard
+granularity: chapter
+items:
+  - {id: V1, title: Encoding and Sanitization, controls: [L2-NEG-05, L2-OUT-12]}
+  - {id: V2, title: Validation and Business Logic, controls: [L0-DEC-03, L2-ID-01, L2-NUM-03, L2-STATE-04, L2-NEG-05]}
+  - {id: V3, title: Web Frontend Security, controls: [L2-OUT-12, L5-SEC-03]}
+  - {id: V4, title: API and Web Service, controls: [L2-CON-02, L2-MSG-10, L5-SEC-03]}
+  - {id: V5, title: File Handling, controls: [], note: "No control targets file upload, storage or download handling."}
+  - {id: V6, title: Authentication, controls: [L5-SEC-03, L5-IDN-10]}
+  - {id: V7, title: Session Management, controls: [L5-SEC-03]}
+  - {id: V8, title: Authorization, controls: [L1-SEC-03, L1-EXP-06, L5-SEC-03, L5-IDN-10]}
+  - {id: V9, title: Self-contained Tokens, controls: [L5-IDN-10]}
+  - {id: V10, title: OAuth and OIDC, controls: [], note: "No control checks OAuth or OpenID Connect flows specifically."}
+  - {id: V11, title: Cryptography, controls: [], note: "No control checks algorithms, key management or randomness."}
+  - {id: V12, title: Secure Communication, controls: [L2-MSG-10]}
+  - {id: V13, title: Configuration, controls: [L1-BLD-02, L1-SEC-03, L1-CFG-05]}
+  - {id: V14, title: Data Protection, controls: [L1-SEC-03, L4-DAT-03]}
+  - {id: V15, title: Secure Coding and Architecture, controls: [L1-ARC-01, L1-SEC-03, L1-MNT-04, L1-SUP-07]}
+  - {id: V16, title: Security Logging and Error Handling, controls: [L3-ERR-02, L5-OBS-05, L5-DIA-07, L6-AUD-09]}
+  - {id: V17, title: WebRTC, controls: [], note: "Out of the framework's scope unless a profile adds it."}

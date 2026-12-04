@@ -18,6 +18,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 # on demand only.
 PUSH_ALLOWED = {
     "badges.yml": "publishes the coverage badge from main; it is not a check",
+    "keep-prs-current.yml": "flags conflicting pull requests after a merge to main; not a check",
 }
 
 
@@ -72,3 +73,11 @@ def test_badge_runs_only_when_measured_code_changes():
     for needed in ("scripts/**", ".github/scripts/**", "tests/**", "pyproject.toml",
                    "requirements-dev.txt"):
         assert needed in paths, needed
+
+
+def test_template_and_badge_jobs_spend_no_minutes_in_a_private_repository():
+    # Private repositories pay for Actions minutes; the public copy, where both matter, does not.
+    template = load("pr-template.yml")["jobs"]["check-template"]["if"]
+    badge = load("badges.yml")["jobs"]["coverage"]["if"]
+    for condition in (template, badge):
+        assert "!github.event.repository.private" in condition
