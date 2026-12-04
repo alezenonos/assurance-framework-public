@@ -28,6 +28,8 @@ Proposed general practices. Several concern policy-as-code: keeping rules as ver
 | A failure stays a failure | A later error, retry, cap or partial rerun never replaces a confirmed FAIL; report the missing coverage separately | L6-GATE-01 |
 | An exemption is no wider than its compensation | Scope each skip, allow-list entry or suffix exemption to exactly what its compensating test covers, and test a case just outside it | L6-EVID-05 |
 | Test CI semantics, not only CI steps | Concurrency groups, expression scope (paths outside the workspace), clean-runner dependencies and working directories behave differently from a local shell; cover them with a lint rule or a test | L6-EVID-05, L1-BLD-02 |
+| Every path carries every warning | A merge, a rebuilt report, a second output format or a second target carries the same data, warnings and blockers as the first path; test them for parity | L6-GATE-01, L6-EVID-05 |
+| Capture trusted inputs before running untrusted code | Read the baseline, catalogue and configuration the assessment trusts before any assessed command runs, and use that snapshot afterwards | L6-AIN-14 |
 | Destructive commands refuse the unexpected | A command that deletes or replaces a folder refuses a non-empty target it did not create, before doing any work | L2-NEG-05 |
 
 ## Relationship to delivery

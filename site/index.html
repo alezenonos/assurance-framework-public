@@ -51,6 +51,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 @media (max-width:900px){.nav ul{display:none}}
 .nav .short{display:none}
 @media (max-width:520px){.nav .long{display:none}.nav .short{display:inline}}
+.nav .tools{display:flex;align-items:center;gap:10px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.28);color:#fff}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:focus-visible{outline:3px solid #2bb8a6;outline-offset:3px}
+.menu svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.menu .x,.menu[open] .bars{display:none}.menu[open] .x{display:block}
+.nav .menu ul{display:grid;gap:2px;position:absolute;right:0;top:calc(100% + 10px);min-width:230px;margin:0;padding:8px;list-style:none;background:#0b1730;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}
+.nav .menu a{display:block;padding:12px 14px;border-radius:8px;color:#fff;text-decoration:none;font-size:16px;font-weight:500}
+.nav .menu a:hover,.nav .menu a[aria-current]{background:rgba(255,255,255,.08)}
+.nav .menu a:focus-visible{outline:3px solid #2bb8a6;outline-offset:-3px}
+@media (max-width:900px){.menu{display:block}}
+.nav .brand{white-space:nowrap}
+.menu-cta{display:none}
+@media (max-width:420px){.nav .tools>.btn{display:none}.menu-cta{display:block;margin-top:6px}.nav .menu .menu-cta a{background:#2bb8a6;color:#04201c;font-weight:600;text-align:center}}
 
 /* hero */
 .hero{background:radial-gradient(1200px 600px at 85% -10%,rgba(43,184,166,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(64,104,201,.28),transparent 60%),var(--navy);color:rgba(255,255,255,.78);padding:clamp(64px,9vw,120px) 0 clamp(72px,10vw,128px);position:relative;overflow:hidden}
@@ -226,7 +241,10 @@ footer .small{grid-column:1/-1;max-width:90ch}
       <li><a href="#platform">Platform</a></li>
       <li><a href="#open">Open framework</a></li>
     </ul>
-    <a class="btn btn-primary" href="#contact"><span class="long">Request an assessment</span><span class="short">Contact</span></a>
+    <div class="tools">
+      <a class="btn btn-primary" href="#contact"><span class="long">Request an assessment</span><span class="short">Contact</span></a>
+      <details class="menu"><summary aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary><nav aria-label="Sections"><ul><li><a href="#approach">Approach</a></li><li><a href="#engagement">Engagement</a></li><li><a href="#agents">AI agents</a></li><li><a href="#industries">Industries</a></li><li><a href="#platform">Platform</a></li><li><a href="#open">Open framework</a></li><li class="menu-cta"><a href="#contact">Request an assessment</a></li></ul></nav></details>
+    </div>
   </div>
 </header>
 
@@ -514,5 +532,6 @@ decision: <span class="r">BLOCKED</span>  (1 release blocker)</pre>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>io.observe(e))})();
 </script>
+<script>document.querySelectorAll('details.menu').forEach(d=>{const s=d.querySelector('summary');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;s.focus()}})})</script>
 </body>
 </html>

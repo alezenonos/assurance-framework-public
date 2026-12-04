@@ -27,7 +27,7 @@ Green tests are not the same as a product you can trust. An AI coding agent can 
 The Assurance Framework is a specification-driven, risk-based method for deciding whether software, data products and AI systems are fit to release. It looks at a product through **seven complementary layers**, from what “correct” means to how it holds up in production, challenges its own evidence, and ends in a **release decision** that states its argument, its evidence and the uncertainty that remains.
 
 > [!NOTE]
-> **Status: v0.4 draft.** The controls are proposed, not a certification or evidence of conformance. The repository is documentation and scaffolding: its only executable code checks the documentation and pull-request descriptions. No assessment runner is implemented yet; see the [roadmap](ROADMAP.md). Adopting these documents is not the same as achieving assurance.
+> **Status: v0.4 draft.** The controls are proposed, not a certification or evidence of conformance. The repository is documentation and scaffolding. Its executable code checks the documentation and pull-request descriptions and exports the controls as a versioned, machine-readable [catalogue](catalogue/controls.json) with a [JSON Schema](schemas/catalogue.schema.json). No assessment runner is published here yet; see the [roadmap](ROADMAP.md). Adopting these documents is not the same as achieving assurance.
 
 ## Why it matters: the oven that heats the kitchen
 
@@ -149,7 +149,7 @@ The [first-assessment walkthrough](handbook/first-assessment.md) follows all eig
 - **Not an evaluation framework for AI agents.** It provides no benchmarks, leaderboards or general capability scores, and does not rank models or agents. It assures that software, including agentic software, is safe, secure and fit to release for its intended use. Agent evaluation is one piece of evidence within it: [L4-AGT-09](controls/README.md) requires task results against thresholds the owner agreed in advance, and [L4-EVAL-10](controls/meta-assurance.md) checks that the evaluators themselves catch known-bad cases. The verdict comes from the release decision, not from a score.
 - **Not a certification or a compliance guarantee.** Controls are mapped to named versions of OWASP and other sources; passing them is not conformance with any standard or regulation.
 - **Not the release decision.** It produces a recommendation with its evidence, conditions and residual risk. The accountable owner decides.
-- **Not a scanner or test tool.** It is a method: what must be proven and what counts as proof. Existing tools supply evidence; no assessment runner is implemented yet.
+- **Not a scanner or test tool.** It is a method: what must be proven and what counts as proof. Existing tools supply evidence; no assessment runner is published here yet.
 - **Not a replacement for a delivery process, security programme or quality system.** It works alongside them.
 - **Not content moderation, yet.** What an AI's output says (harmful, toxic or untrue content) is for a planned content-safety profile, not covered today.
 
