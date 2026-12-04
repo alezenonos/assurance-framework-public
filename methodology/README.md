@@ -32,6 +32,7 @@ Prefer local deterministic runs, cache reusable artifacts, use change-based ligh
 
 ## Methods
 - [Meta-assurance](meta-assurance.md): check material claims and the mechanisms that verify them, including negative controls and evidence invalidation.
+- [Review and QA checks by defect family](review-and-qa-checks.md): the question a reviewer asks and the check that catches each recurring defect family at unit, integration, end-to-end and release level.
 - [Practice lessons](practice-lessons.md): learn from project guidance, configuration and open and closed issue history. Evidence of a documented policy is distinct from evidence of enforcement.
 - [Compositional assurance](compositional-assurance.md): plan local assessments, cross-unit contracts and independent system-level verification. No local pass implies that the whole product passes.
 - [Agent QA Protocol](agent-qa.md): how to test a system in which an AI model chooses tools or actions; the [agent controls](../controls/agent-controls.md) set its pass conditions.

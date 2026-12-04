@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/alezenonos/assurance-framework-public"
 url: "https://assurance-framework-six.vercel.app"
 license: CC-BY-4.0
-version: "0.4.1"
+version: "0.4.2"
 date-released: "2026-12-04"
 keywords:
   - software assurance

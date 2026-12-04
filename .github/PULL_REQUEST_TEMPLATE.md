@@ -25,6 +25,7 @@
 
 ## Review
 - [ ] A human has reviewed the complete diff before merge
+- [ ] The review questions for each defect family (`methodology/review-and-qa-checks.md`) were asked of the diff, and every review comment has a reply (fixed with the commit, or declined with the reason)
 - [ ] Behaviour-shaping change (prompt, domain rule, corpus, model, tool spec)? The behavioural
       eval was re-run, at least two runs on the same configuration, and the result is stated
       under "How was it tested?" (n/a otherwise)

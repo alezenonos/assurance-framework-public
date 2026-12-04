@@ -4,6 +4,20 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-04
+
+No control, pass condition or mapping changed in this version.
+
+### Added
+- **Review and QA checks by defect family:** fifteen families of defects that code review keeps finding, each with the reviewer's question and the check that catches it at unit, integration, end-to-end and release level. Two new families from the latest review round: a second path (merge, rebuilt report, second format) dropping what the first carries, and trusted inputs read after the assessed code ran.
+- Two practice lessons for those families; the pull request template asks for the family questions.
+
+### Changed
+- README and roadmap status: the machine-readable catalogue and its schema are the first part of Phase 1, so the status no longer says the only executable code checks the documentation.
+
+### Fixed
+- Site on phones: the navigation opens from a menu button, and the menu stays within short and landscape screens.
+
 ## [0.4.1] - 2026-12-04
 
 No control, pass condition or mapping changed in this version.
