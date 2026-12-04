@@ -6,3 +6,6 @@ __pycache__/
 # Coverage output from scripts/checks.sh.
 .coverage
 coverage.json
+
+# assurance-kit reports (assurance.yaml): local evidence, never committed
+.assurance/

@@ -63,9 +63,9 @@ Environments: **TH** is the test house, an installed copy of the release candida
 | N-06 | L4-ML-08 | No predictive model in the product | Product owner |
 
 ## Rest of the R4 plan
-The remaining 39 catalogue controls, planned before A-1 for every unit they apply to, with criticality recorded per instance (all have Default C except L2-REG-06 and L6-ISS-03, which are D). They are summarised here so the example stays readable; a real plan itemises each instance in the table above.
+The remaining 40 catalogue controls, planned before A-1 for every unit they apply to, with criticality recorded per instance (all have Default C except L2-REG-06 and L6-ISS-03, which are D). They are summarised here so the example stays readable; a real plan itemises each instance in the table above.
 
-L0-DEC-03, L0-POL-05, L0-REG-07, L0-USE-04, L1-ARC-01, L1-BLD-02, L1-CFG-05, L1-MNT-04, L1-SEC-03, L2-COV-08, L2-NEG-05, L2-PRO-07, L2-REG-06, L3-CLAIM-05, L3-ERR-02, L3-HUM-06, L3-UX-04, L4-CMP-15, L4-COV-04, L4-DAT-01, L4-DAT-02, L4-DAT-03, L4-DER-11, L4-DOM-05, L4-INF-13, L4-MSR-14, L4-RET-12, L5-DIA-07, L5-OBS-05, L5-REC-04, L5-REL-02, L5-SEC-03, L5-TST-08, L6-COMP-07, L6-DRIFT-02, L6-EFF-06, L6-ISS-03, L6-REG-08, L6-RISK-04.
+L0-DEC-03, L0-POL-05, L0-REG-07, L0-USE-04, L1-ARC-01, L1-BLD-02, L1-CFG-05, L1-FIT-09, L1-MNT-04, L1-SEC-03, L2-COV-08, L2-NEG-05, L2-PRO-07, L2-REG-06, L3-CLAIM-05, L3-ERR-02, L3-HUM-06, L3-UX-04, L4-CMP-15, L4-COV-04, L4-DAT-01, L4-DAT-02, L4-DAT-03, L4-DER-11, L4-DOM-05, L4-INF-13, L4-MSR-14, L4-RET-12, L5-DIA-07, L5-OBS-05, L5-REC-04, L5-REL-02, L5-SEC-03, L5-TST-08, L6-COMP-07, L6-DRIFT-02, L6-EFF-06, L6-ISS-03, L6-REG-08, L6-RISK-04.
 
 **Story assumption, labelled as such:** in both A-1 and A-2, every instance of these controls was either PASS with fresh evidence of its minimum class, or NOT_APPLICABLE with a written justification in the full plan (for example L4-RET-12, because the assistant retrieves from no index). None produced a finding. In A-2, instances on changed units (assistant, hub, app) were rerun; the rest were reused with equivalence recorded (L6-EVID-05).
 
