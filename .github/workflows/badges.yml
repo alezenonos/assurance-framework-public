@@ -27,6 +27,9 @@ concurrency:
 jobs:
   coverage:
     name: Publish coverage badge
+    # Only the public repository's badge is shown; in a private one this would only spend
+    # billed Actions minutes.
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

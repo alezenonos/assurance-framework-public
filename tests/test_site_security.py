@@ -64,6 +64,11 @@ def test_csp_is_restrictive():
     assert csp["form-action"] == ["'none'"]
 
 
+def test_pages_may_fetch_only_from_github():
+    # verify.html reads a badge, its signature and the signer's keys from these hosts only.
+    assert _csp()["connect-src"] == ["https://raw.githubusercontent.com", "https://api.github.com"]
+
+
 def test_no_inline_event_handlers():
     # script-src without 'unsafe-inline' blocks on*= attributes, so one would be dead code.
     for page in PAGES:

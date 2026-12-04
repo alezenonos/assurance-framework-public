@@ -11,7 +11,7 @@ The Markdown documents are what a person edits. `scripts/export_catalogue.py` tu
 What the tables do not carry lives in [`catalogue/lifecycle.yaml`](../catalogue/lifecycle.yaml): each control's version, status, dates, sources and extra mappings.
 
 ## Versions
-**Catalogue version.** The export carries the framework's release version from the [changelog](../CHANGELOG.md), with `+unreleased` while changes are pending. While the framework is 0.x, a minor release may change controls. From 1.0:
+**Catalogue version.** The export carries the framework's release version from the [changelog](../CHANGELOG.md), with `+unreleased` while changes are pending (entries under Unreleased, or fragments in `changelog.d/`). While the framework is 0.x, a minor release may change controls. From 1.0:
 
 | Change | Release |
 |---|---|
@@ -49,7 +49,7 @@ Cite a source by title and edition, and never copy its text. Mapping a control t
 1. **Notice.** A new edition, paper or incident appears, often through the [watchlist](../standards/watchlist.yaml).
 2. **Propose.** Write a [research change proposal](../templates/research-change-proposal.md): what is new, its grade, which controls it affects, the exact proposed change and its effect on existing results.
 3. **Review.** A maintainer who did not write the proposal checks the source, the grade and the effect. Disagreement is recorded, not hidden.
-4. **Decide and merge.** The pull request changes the Markdown, `catalogue/lifecycle.yaml` and the changelog together, and regenerates the export.
+4. **Decide and merge.** The pull request changes the Markdown and `catalogue/lifecycle.yaml`, adds a changelog fragment, and regenerates the export.
 5. **Release.** The next tagged release carries the change in its catalogue version.
 
 A person approves every step. Automation may notice and draft, never decide or merge.

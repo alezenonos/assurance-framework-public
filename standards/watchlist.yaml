@@ -6,7 +6,7 @@
 #   url       where new editions are announced
 #   grade     standard | peer-reviewed | preprint | practitioner
 #   pinned    the edition the controls were last reviewed against, or null if not yet reviewed
-#   affects   control IDs or sets most likely to change when it does
+#   affects   control IDs, sets or crosswalk files most likely to change when it does
 sources:
   - id: owasp-agentic-top10
     title: OWASP Top 10 for Agentic Applications
@@ -36,20 +36,20 @@ sources:
     title: OWASP Top 10 for LLM Applications
     url: https://genai.owasp.org/llm-top-10/
     grade: standard
-    pinned: null
-    affects: [L4, agent-controls]
+    pinned: "2025"
+    affects: [L4, agent-controls, catalogue/crosswalks/owasp-llm-top10-2025.yaml]
   - id: owasp-asvs
     title: OWASP Application Security Verification Standard
     url: https://owasp.org/www-project-application-security-verification-standard/
     grade: standard
-    pinned: null
-    affects: [L1-SEC-03, L5]
+    pinned: "5.0.0"
+    affects: [L1-SEC-03, L5, catalogue/crosswalks/owasp-asvs-5.0.yaml]
   - id: nist-ssdf
     title: NIST Secure Software Development Framework (SP 800-218)
     url: https://csrc.nist.gov/Projects/ssdf
     grade: standard
-    pinned: null
-    affects: [L1]
+    pinned: "1.1; 1.2 (SP 800-218 Rev. 1) was a public draft adding PO.6 and PW.10"
+    affects: [L1, catalogue/crosswalks/nist-ssdf-1.1.yaml]
   - id: nist-ai-rmf
     title: NIST AI Risk Management Framework and its profiles
     url: https://www.nist.gov/itl/ai-risk-management-framework
@@ -92,3 +92,27 @@ sources:
     grade: practitioner
     pinned: "2026-12-04"
     affects: [L6-GATE-01, L6-ISS-03, L6-EVID-05]
+  - id: owasp-samm
+    title: OWASP Software Assurance Maturity Model
+    url: https://owaspsamm.org/
+    grade: standard
+    pinned: "2.0"
+    affects: [catalogue/crosswalks/owasp-samm-2.yaml]
+  - id: owasp-aisvs
+    title: OWASP Artificial Intelligence Security Verification Standard
+    url: https://github.com/OWASP/AISVS
+    grade: standard
+    pinned: "1.01"
+    affects: [catalogue/crosswalks/owasp-aisvs-1.01.yaml]
+  - id: eu-cra
+    title: Cyber Resilience Act, Regulation (EU) 2024/2847, and its implementing and harmonised standards
+    url: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+    grade: standard
+    pinned: "OJ L, 20.11.2024"
+    affects: [catalogue/crosswalks/eu-cra-annex-i.yaml, L0-REG-07, L6-REG-08]
+  - id: iso-25010
+    title: ISO/IEC 25010 product quality model
+    url: https://www.iso.org/standard/78176.html
+    grade: standard
+    pinned: "2023"
+    affects: [catalogue/crosswalks/iso-25010-2023.yaml]

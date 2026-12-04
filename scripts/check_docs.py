@@ -375,11 +375,6 @@ def check_defaults(root: Path) -> list[str]:
 FIELD_LABEL_RE = re.compile(r"^\s*(?:[-*]\s+)?\*\*[^*]+:?\*\*")
 
 
-def field_label_present(lines: list[str], label: str) -> bool:
-    """Return whether a bold field label such as ``**Proves:**`` starts any of ``lines``."""
-    return field_content(lines, label) is not None
-
-
 def field_content(lines: list[str], label: str) -> str | None:
     """Return the text of field ``label`` in ``lines``, or ``None`` when the label is absent.
 

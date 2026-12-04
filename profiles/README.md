@@ -7,6 +7,7 @@ A profile maps framework controls to the product's actual scope, domain vocabula
 | Profile or file | What it is | Status |
 |---|---|---|
 | [Agentic tool-using systems](agentic-systems.md) | Applies the [agent controls](../controls/agent-controls.md) | Candidate, not yet adopted or executed |
+| [AI-written code](ai-written-code.md) | A release gate at least as strict as Sonar's gate for AI code, checks for AI-built web apps, and stricter low tiers; [control pack](ai-written-code.pack.yaml) | Candidate, not yet adopted or executed |
 | [Regulated environments](regulated/README.md) | EU-first banking and healthcare profiles, obligations and independent approval | Draft |
 | [Illustrative system manifest](system-manifest.example.yaml) | The smart-home oven as a graph of units | Illustrative, not schema-validated |
 | [Illustrative agent evaluation task](agent-eval-task.example.yaml) | One oven task with trials and oracles | Illustrative, not schema-validated |

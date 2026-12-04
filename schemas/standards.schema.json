@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alezenonos/assurance-framework-public/schemas/standards.schema.json",
+  "title": "Assurance framework standards crosswalks",
+  "description": "The crosswalks that scripts/export_catalogue.py writes to catalogue/standards.json from catalogue/crosswalks/*.yaml. Each crosswalk file is itself checked against $defs/standard. The mappings are the framework's own and are not a compliance claim.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "catalogue_version", "generated_by", "standards"],
+  "properties": {
+    "format_version": {"const": 1},
+    "catalogue_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+(\\+unreleased)?$"},
+    "generated_by": {"type": "string"},
+    "standards": {"type": "array", "items": {"$ref": "#/$defs/standard"}}
+  },
+  "$defs": {
+    "control_id": {"type": "string", "pattern": "^L[0-6]-[A-Z]+-\\d{2}$"},
+    "standard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "edition", "status", "url", "licence", "grade", "granularity", "items"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*$"},
+        "title": {"type": "string", "minLength": 1},
+        "edition": {"type": "string", "minLength": 1},
+        "status": {"enum": ["final", "draft"]},
+        "url": {"type": "string", "format": "uri"},
+        "licence": {"type": "string", "minLength": 1},
+        "grade": {"enum": ["standard", "peer-reviewed", "preprint", "practitioner"]},
+        "granularity": {"type": "string", "minLength": 1, "description": "What one item is: chapter, practice, requirement, risk or characteristic."},
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "title"],
+            "properties": {"id": {"type": "string", "minLength": 1}, "title": {"type": "string", "minLength": 1}}
+          }
+        },
+        "items": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "title", "controls"],
+            "properties": {
+              "id": {"type": "string", "minLength": 1},
+              "title": {"type": "string", "minLength": 1},
+              "group": {"type": "string", "minLength": 1},
+              "controls": {"type": "array", "items": {"$ref": "#/$defs/control_id"}, "description": "Controls whose evidence bears on the item; empty is a known gap."},
+              "note": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  }
+}

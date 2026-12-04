@@ -1,0 +1,20 @@
+# Mapped at risk level: a control maps to a risk when its evidence bears on that risk.
+id: owasp-llm-top10-2025
+title: OWASP Top 10 for LLM Applications
+edition: "2025"
+status: final
+url: https://genai.owasp.org/llm-top-10/
+licence: CC BY-SA 4.0
+grade: standard
+granularity: risk
+items:
+  - {id: LLM01, title: Prompt Injection, controls: [L1-COM-08, L2-INT-09, L4-ADV-16]}
+  - {id: LLM02, title: Sensitive Information Disclosure, controls: [L2-OUT-12, L5-SEC-03]}
+  - {id: LLM03, title: Supply Chain, controls: [L1-SEC-03, L1-SUP-07]}
+  - {id: LLM04, title: Data and Model Poisoning, controls: [L4-DAT-03, L4-DER-11, L4-MEM-19]}
+  - {id: LLM05, title: Improper Output Handling, controls: [L2-OUT-12]}
+  - {id: LLM06, title: Excessive Agency, controls: [L0-TIER-08, L1-EXP-06, L5-ACT-09]}
+  - {id: LLM07, title: System Prompt Leakage, controls: [], note: "No control tests for leaked system prompts or secrets placed in them."}
+  - {id: LLM08, title: Vector and Embedding Weaknesses, controls: [L4-RET-12, L4-MEM-19]}
+  - {id: LLM09, title: Misinformation, controls: [L3-CLAIM-05, L4-DOM-05, L4-AGT-09]}
+  - {id: LLM10, title: Unbounded Consumption, controls: [L5-REL-02, L5-CAS-13]}

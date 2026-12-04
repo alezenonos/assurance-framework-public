@@ -1,0 +1,35 @@
+# Mapped at practice level. Version 1.2 (SP 800-218 Rev. 1) was a public draft when this was
+# written; it adds PO.6 and PW.10. The standards watchlist tracks it.
+id: nist-ssdf-1.1
+title: NIST Secure Software Development Framework (SP 800-218)
+edition: "1.1"
+status: final
+url: https://csrc.nist.gov/pubs/sp/800/218/final
+licence: Public domain (US Government work)
+grade: standard
+granularity: practice
+groups:
+  - {id: PO, title: Prepare the Organization}
+  - {id: PS, title: Protect the Software}
+  - {id: PW, title: Produce Well-Secured Software}
+  - {id: RV, title: Respond to Vulnerabilities}
+items:
+  - {id: PO.1, group: PO, title: Define security requirements for software development, controls: [L0-REQ-02, L0-POL-05, L0-REG-07]}
+  - {id: PO.2, group: PO, title: Implement roles and responsibilities, controls: [L0-POL-05, L6-RISK-04]}
+  - {id: PO.3, group: PO, title: Implement supporting toolchains, controls: [L1-BLD-02, L6-EVID-05]}
+  - {id: PO.4, group: PO, title: Define and use criteria for software security checks, controls: [L6-GATE-01, L6-EFF-06]}
+  - {id: PO.5, group: PO, title: Implement and maintain secure environments for software development, controls: [], note: "Development environment hardening and separation are not assessed by a framework control."}
+  - {id: PS.1, group: PS, title: Protect all forms of code from unauthorized access and tampering, controls: [], note: "Repository protection is not assessed by a framework control."}
+  - {id: PS.2, group: PS, title: Provide a mechanism for verifying software release integrity, controls: [], note: "No control checks that releases are signed or verifiable by their recipients; L6-EVID-05 binds assessment evidence, not releases."}
+  - {id: PS.3, group: PS, title: Archive and protect each software release, controls: [L5-REC-04, L6-EVID-05]}
+  - {id: PW.1, group: PW, title: Design software to meet security requirements and mitigate security risks, controls: [L1-ARC-01, L1-SEC-03]}
+  - {id: PW.2, group: PW, title: Review the software design to verify compliance with security requirements, controls: [L1-ARC-01, L1-FIT-09]}
+  - {id: PW.4, group: PW, title: "Reuse existing, well-secured software when feasible", controls: [L1-SEC-03, L1-SUP-07]}
+  - {id: PW.5, group: PW, title: Create source code by adhering to secure coding practices, controls: [L1-SEC-03, L1-MNT-04]}
+  - {id: PW.6, group: PW, title: "Configure the compilation, interpreter and build processes to improve executable security", controls: [L1-BLD-02]}
+  - {id: PW.7, group: PW, title: Review and/or analyze human-readable code, controls: [L1-SEC-03, L1-MNT-04, L6-ISS-03]}
+  - {id: PW.8, group: PW, title: Test executable code, controls: [L2-NEG-05, L2-REG-06, L2-COV-08, L5-SEC-03]}
+  - {id: PW.9, group: PW, title: Configure software to have secure settings by default, controls: [L1-CFG-05]}
+  - {id: RV.1, group: RV, title: Identify and confirm vulnerabilities on an ongoing basis, controls: [L1-SEC-03, L6-DRIFT-02]}
+  - {id: RV.2, group: RV, title: "Assess, prioritize and remediate vulnerabilities", controls: [L6-DRIFT-02, L6-ISS-03]}
+  - {id: RV.3, group: RV, title: Analyze vulnerabilities to identify their root causes, controls: [L6-ISS-03]}

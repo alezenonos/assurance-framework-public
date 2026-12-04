@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/alezenonos/assurance-framework-public/schemas/catalogue.schema.json",
+  "title": "Assurance framework control catalogue",
+  "description": "The machine-readable control catalogue that scripts/export_catalogue.py writes to catalogue/controls.json. format_version changes only when this schema changes incompatibly; catalogue_version follows the framework's releases.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format_version", "catalogue_version", "generated_by", "tiers", "controls", "retired"],
+  "properties": {
+    "format_version": {"const": 1},
+    "catalogue_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+(\\+unreleased)?$",
+      "description": "Newest released framework version; '+unreleased' while the changelog lists pending changes."
+    },
+    "generated_by": {"type": "string"},
+    "tiers": {"type": "array", "items": {"$ref": "#/$defs/tier"}, "minItems": 1},
+    "controls": {"type": "array", "items": {"$ref": "#/$defs/control"}},
+    "retired": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "replaced_by"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"},
+          "replaced_by": {"oneOf": [{"$ref": "#/$defs/id"}, {"type": "null"}]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^L[0-6]-[A-Z]+-\\d{2}$"},
+    "tier": {"enum": ["R1", "R2", "R3", "R4"]},
+    "version_ref": {"type": "string", "pattern": "^(\\d+\\.\\d+\\.\\d+|unreleased)$"},
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "layer", "set", "source", "default", "tiers", "pass_condition",
+                   "version", "status", "sources", "mappings"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"},
+        "name": {"type": "string", "minLength": 1},
+        "layer": {"type": "string", "pattern": "^L[0-6]$"},
+        "set": {"type": "string", "description": "The control set: the controls/*.md file stem that defines it, or core for controls/README.md."},
+        "source": {"type": "string"},
+        "default": {"enum": ["C", "D"], "description": "C presumed critical; D decide per instance."},
+        "tiers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["R1", "R2", "R3", "R4"],
+          "patternProperties": {"^R[1-4]$": {"enum": ["REQUIRED", "OPTIONAL"]}}
+        },
+        "pass_condition": {"type": "string", "minLength": 1},
+        "version": {
+          "type": "integer", "minimum": 1,
+          "description": "Raised whenever the pass condition's meaning changes; evidence and sign-offs bind to it."
+        },
+        "status": {"enum": ["proposed", "active", "deprecated"]},
+        "introduced_in": {"$ref": "#/$defs/version_ref"},
+        "changed_in": {"$ref": "#/$defs/version_ref"},
+        "supersedes": {"type": "array", "items": {"$ref": "#/$defs/id"}},
+        "superseded_by": {"$ref": "#/$defs/id"},
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "edition", "grade"],
+            "properties": {
+              "title": {"type": "string"},
+              "edition": {"type": "string"},
+              "grade": {"enum": ["standard", "peer-reviewed", "preprint", "practitioner"]},
+              "url": {"type": "string", "format": "uri"},
+              "locator": {"type": "string", "description": "Section, item or page cited."}
+            }
+          }
+        },
+        "mappings": {
+          "type": "object",
+          "description": "External taxonomy name to the item IDs this control covers, e.g. owasp-agentic-top10-2026: [ASI01].",
+          "additionalProperties": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

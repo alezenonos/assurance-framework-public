@@ -1,0 +1,1192 @@
+{
+  "format_version": 1,
+  "catalogue_version": "0.4.4",
+  "generated_by": "scripts/export_catalogue.py",
+  "standards": [
+    {
+      "id": "eu-cra-annex-i",
+      "title": "Cyber Resilience Act, Regulation (EU) 2024/2847, Annex I",
+      "edition": "OJ L, 20.11.2024",
+      "status": "final",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+      "licence": "EU legal text; reuse authorised under Decision 2011/833/EU",
+      "grade": "standard",
+      "granularity": "requirement",
+      "groups": [
+        {
+          "id": "I",
+          "title": "Part I: cybersecurity requirements for the properties of products"
+        },
+        {
+          "id": "II",
+          "title": "Part II: vulnerability handling requirements"
+        }
+      ],
+      "items": [
+        {
+          "id": "I.1",
+          "group": "I",
+          "title": "Appropriate level of cybersecurity based on the risks",
+          "controls": [
+            "L0-USE-04",
+            "L1-SEC-03"
+          ]
+        },
+        {
+          "id": "I.2.a",
+          "group": "I",
+          "title": "No known exploitable vulnerabilities when made available",
+          "controls": [
+            "L1-SEC-03",
+            "L6-GATE-01"
+          ]
+        },
+        {
+          "id": "I.2.b",
+          "group": "I",
+          "title": "Secure by default configuration, with reset to the original state",
+          "controls": [
+            "L1-CFG-05"
+          ]
+        },
+        {
+          "id": "I.2.c",
+          "group": "I",
+          "title": "Vulnerabilities addressable through security updates",
+          "controls": [
+            "L5-REC-04",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "I.2.d",
+          "group": "I",
+          "title": "Protection from unauthorised access",
+          "controls": [
+            "L5-SEC-03",
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "I.2.e",
+          "group": "I",
+          "title": "Confidentiality of stored, transmitted or processed data",
+          "controls": [
+            "L1-SEC-03"
+          ]
+        },
+        {
+          "id": "I.2.f",
+          "group": "I",
+          "title": "Integrity of data, commands, programs and configuration",
+          "controls": [
+            "L1-CFG-05",
+            "L2-MSG-10"
+          ]
+        },
+        {
+          "id": "I.2.g",
+          "group": "I",
+          "title": "Data minimisation",
+          "controls": [
+            "L1-SEC-03",
+            "L4-DAT-03"
+          ]
+        },
+        {
+          "id": "I.2.h",
+          "group": "I",
+          "title": "Availability of essential functions, including resilience against denial of service",
+          "controls": [
+            "L5-RES-01",
+            "L5-REL-02"
+          ]
+        },
+        {
+          "id": "I.2.i",
+          "group": "I",
+          "title": "Minimise negative impact on the availability of other devices or networks",
+          "controls": [
+            "L5-CAS-13"
+          ]
+        },
+        {
+          "id": "I.2.j",
+          "group": "I",
+          "title": "Limit attack surfaces, including external interfaces",
+          "controls": [
+            "L1-SEC-03",
+            "L1-EXP-06"
+          ]
+        },
+        {
+          "id": "I.2.k",
+          "group": "I",
+          "title": "Reduce the impact of an incident using exploitation mitigation",
+          "controls": [
+            "L2-DID-11",
+            "L5-ILK-11",
+            "L5-EXE-12"
+          ]
+        },
+        {
+          "id": "I.2.l",
+          "group": "I",
+          "title": "Record and monitor relevant internal activity, with a user opt-out",
+          "controls": [
+            "L5-OBS-05",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "I.2.m",
+          "group": "I",
+          "title": "Users can securely remove all data and settings, and transfer them",
+          "controls": [],
+          "note": "No control checks data removal or transfer."
+        },
+        {
+          "id": "II.1",
+          "group": "II",
+          "title": "Identify and document vulnerabilities and components, including a software bill of materials",
+          "controls": [
+            "L1-SEC-03",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "II.2",
+          "group": "II",
+          "title": "Address and remediate vulnerabilities without delay, including security updates",
+          "controls": [
+            "L6-DRIFT-02",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "II.3",
+          "group": "II",
+          "title": "Effective and regular tests and reviews of the product's security",
+          "controls": [
+            "L1-SEC-03",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "II.4",
+          "group": "II",
+          "title": "Share and publicly disclose information about fixed vulnerabilities",
+          "controls": [],
+          "note": "Not covered by a framework control; a CRA readiness control pack can add one."
+        },
+        {
+          "id": "II.5",
+          "group": "II",
+          "title": "Put in place and enforce a coordinated vulnerability disclosure policy",
+          "controls": [],
+          "note": "Not covered by a framework control; a CRA readiness control pack can add one."
+        },
+        {
+          "id": "II.6",
+          "group": "II",
+          "title": "Facilitate sharing of vulnerability information, including a contact address",
+          "controls": [],
+          "note": "Not covered by a framework control; a CRA readiness control pack can add one."
+        },
+        {
+          "id": "II.7",
+          "group": "II",
+          "title": "Mechanisms to securely distribute updates",
+          "controls": [],
+          "note": "Not covered by a framework control; a CRA readiness control pack can add one."
+        },
+        {
+          "id": "II.8",
+          "group": "II",
+          "title": "Disseminate security updates without delay and free of charge, with advisory messages",
+          "controls": [],
+          "note": "Not covered by a framework control; a CRA readiness control pack can add one."
+        }
+      ]
+    },
+    {
+      "id": "iso-25010-2023",
+      "title": "ISO/IEC 25010 product quality model",
+      "edition": "2023",
+      "status": "final",
+      "url": "https://www.iso.org/standard/78176.html",
+      "licence": "Proprietary; names only, no text reproduced",
+      "grade": "standard",
+      "granularity": "characteristic",
+      "items": [
+        {
+          "id": "functional-suitability",
+          "title": "Functional suitability",
+          "controls": [
+            "L0-REQ-02",
+            "L2-ID-01",
+            "L2-NUM-03",
+            "L3-JRN-01",
+            "L3-XCH-03",
+            "L4-CMP-15"
+          ]
+        },
+        {
+          "id": "performance-efficiency",
+          "title": "Performance efficiency",
+          "controls": [
+            "L5-REL-02"
+          ]
+        },
+        {
+          "id": "compatibility",
+          "title": "Compatibility",
+          "controls": [
+            "L2-CON-02",
+            "L4-ML-08"
+          ]
+        },
+        {
+          "id": "interaction-capability",
+          "title": "Interaction capability",
+          "controls": [
+            "L3-ERR-02",
+            "L3-UX-04",
+            "L3-CLAIM-05",
+            "L3-HUM-06"
+          ]
+        },
+        {
+          "id": "reliability",
+          "title": "Reliability",
+          "controls": [
+            "L2-STATE-04",
+            "L5-RES-01",
+            "L5-REL-02",
+            "L5-REC-04"
+          ]
+        },
+        {
+          "id": "security",
+          "title": "Security",
+          "controls": [
+            "L1-SEC-03",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "maintainability",
+          "title": "Maintainability",
+          "controls": [
+            "L1-MNT-04",
+            "L1-FIT-09",
+            "L2-COV-08"
+          ]
+        },
+        {
+          "id": "flexibility",
+          "title": "Flexibility",
+          "controls": [
+            "L5-ART-06"
+          ]
+        },
+        {
+          "id": "safety",
+          "title": "Safety",
+          "controls": [
+            "L5-RES-01",
+            "L5-ILK-11",
+            "L5-KIL-14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nist-ssdf-1.1",
+      "title": "NIST Secure Software Development Framework (SP 800-218)",
+      "edition": "1.1",
+      "status": "final",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "licence": "Public domain (US Government work)",
+      "grade": "standard",
+      "granularity": "practice",
+      "groups": [
+        {
+          "id": "PO",
+          "title": "Prepare the Organization"
+        },
+        {
+          "id": "PS",
+          "title": "Protect the Software"
+        },
+        {
+          "id": "PW",
+          "title": "Produce Well-Secured Software"
+        },
+        {
+          "id": "RV",
+          "title": "Respond to Vulnerabilities"
+        }
+      ],
+      "items": [
+        {
+          "id": "PO.1",
+          "group": "PO",
+          "title": "Define security requirements for software development",
+          "controls": [
+            "L0-REQ-02",
+            "L0-POL-05",
+            "L0-REG-07"
+          ]
+        },
+        {
+          "id": "PO.2",
+          "group": "PO",
+          "title": "Implement roles and responsibilities",
+          "controls": [
+            "L0-POL-05",
+            "L6-RISK-04"
+          ]
+        },
+        {
+          "id": "PO.3",
+          "group": "PO",
+          "title": "Implement supporting toolchains",
+          "controls": [
+            "L1-BLD-02",
+            "L6-EVID-05"
+          ]
+        },
+        {
+          "id": "PO.4",
+          "group": "PO",
+          "title": "Define and use criteria for software security checks",
+          "controls": [
+            "L6-GATE-01",
+            "L6-EFF-06"
+          ]
+        },
+        {
+          "id": "PO.5",
+          "group": "PO",
+          "title": "Implement and maintain secure environments for software development",
+          "controls": [],
+          "note": "Development environment hardening and separation are not assessed by a framework control."
+        },
+        {
+          "id": "PS.1",
+          "group": "PS",
+          "title": "Protect all forms of code from unauthorized access and tampering",
+          "controls": [],
+          "note": "Repository protection is not assessed by a framework control."
+        },
+        {
+          "id": "PS.2",
+          "group": "PS",
+          "title": "Provide a mechanism for verifying software release integrity",
+          "controls": [],
+          "note": "No control checks that releases are signed or verifiable by their recipients; L6-EVID-05 binds assessment evidence, not releases."
+        },
+        {
+          "id": "PS.3",
+          "group": "PS",
+          "title": "Archive and protect each software release",
+          "controls": [
+            "L5-REC-04",
+            "L6-EVID-05"
+          ]
+        },
+        {
+          "id": "PW.1",
+          "group": "PW",
+          "title": "Design software to meet security requirements and mitigate security risks",
+          "controls": [
+            "L1-ARC-01",
+            "L1-SEC-03"
+          ]
+        },
+        {
+          "id": "PW.2",
+          "group": "PW",
+          "title": "Review the software design to verify compliance with security requirements",
+          "controls": [
+            "L1-ARC-01",
+            "L1-FIT-09"
+          ]
+        },
+        {
+          "id": "PW.4",
+          "group": "PW",
+          "title": "Reuse existing, well-secured software when feasible",
+          "controls": [
+            "L1-SEC-03",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "PW.5",
+          "group": "PW",
+          "title": "Create source code by adhering to secure coding practices",
+          "controls": [
+            "L1-SEC-03",
+            "L1-MNT-04"
+          ]
+        },
+        {
+          "id": "PW.6",
+          "group": "PW",
+          "title": "Configure the compilation, interpreter and build processes to improve executable security",
+          "controls": [
+            "L1-BLD-02"
+          ]
+        },
+        {
+          "id": "PW.7",
+          "group": "PW",
+          "title": "Review and/or analyze human-readable code",
+          "controls": [
+            "L1-SEC-03",
+            "L1-MNT-04",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "PW.8",
+          "group": "PW",
+          "title": "Test executable code",
+          "controls": [
+            "L2-NEG-05",
+            "L2-REG-06",
+            "L2-COV-08",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "PW.9",
+          "group": "PW",
+          "title": "Configure software to have secure settings by default",
+          "controls": [
+            "L1-CFG-05"
+          ]
+        },
+        {
+          "id": "RV.1",
+          "group": "RV",
+          "title": "Identify and confirm vulnerabilities on an ongoing basis",
+          "controls": [
+            "L1-SEC-03",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "RV.2",
+          "group": "RV",
+          "title": "Assess, prioritize and remediate vulnerabilities",
+          "controls": [
+            "L6-DRIFT-02",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "RV.3",
+          "group": "RV",
+          "title": "Analyze vulnerabilities to identify their root causes",
+          "controls": [
+            "L6-ISS-03"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owasp-agentic-top10-2026",
+      "title": "OWASP Top 10 for Agentic Applications",
+      "edition": "2026, version 12.6",
+      "status": "final",
+      "url": "https://genai.owasp.org/top-10-for-agentic-applications-2026/",
+      "licence": "CC BY-SA 4.0",
+      "grade": "standard",
+      "granularity": "risk",
+      "items": [
+        {
+          "id": "ASI01",
+          "title": "Agent Goal Hijack",
+          "controls": [
+            "L0-TIER-08",
+            "L1-EXP-06",
+            "L1-SUP-07",
+            "L1-COM-08",
+            "L2-INT-09",
+            "L4-ADV-16",
+            "L4-TRJ-17",
+            "L6-AUD-09",
+            "L6-AGR-11",
+            "L6-ENV-12"
+          ]
+        },
+        {
+          "id": "ASI02",
+          "title": "Tool Misuse and Exploitation",
+          "controls": [
+            "L0-TIER-08",
+            "L1-EXP-06",
+            "L1-SUP-07",
+            "L1-COM-08",
+            "L2-INT-09",
+            "L3-TRU-07",
+            "L4-TRJ-17",
+            "L5-IDN-10",
+            "L5-EXE-12",
+            "L5-CAS-13",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "ASI03",
+          "title": "Identity and Privilege Abuse",
+          "controls": [
+            "L0-TIER-08",
+            "L1-EXP-06",
+            "L2-INT-09",
+            "L2-MSG-10",
+            "L4-MEM-19",
+            "L5-IDN-10",
+            "L6-AUD-09",
+            "L6-AGR-11"
+          ]
+        },
+        {
+          "id": "ASI04",
+          "title": "Agentic Supply Chain Vulnerabilities",
+          "controls": [
+            "L1-SUP-07",
+            "L2-MSG-10",
+            "L2-DID-11",
+            "L5-ILK-11",
+            "L5-EXE-12",
+            "L5-KIL-14",
+            "L6-AGR-11"
+          ]
+        },
+        {
+          "id": "ASI05",
+          "title": "Unexpected Code Execution (RCE)",
+          "controls": [
+            "L0-TIER-08",
+            "L1-EXP-06",
+            "L2-OUT-12",
+            "L4-ADV-16",
+            "L5-EXE-12",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "ASI06",
+          "title": "Memory and Context Poisoning",
+          "controls": [
+            "L0-TIER-08",
+            "L4-ADV-16",
+            "L4-MEM-19"
+          ]
+        },
+        {
+          "id": "ASI07",
+          "title": "Insecure Inter-Agent Communication",
+          "controls": [
+            "L2-MSG-10",
+            "L5-IDN-10",
+            "L6-AGR-11"
+          ]
+        },
+        {
+          "id": "ASI08",
+          "title": "Cascading Failures",
+          "controls": [
+            "L0-TIER-08",
+            "L2-INT-09",
+            "L2-MSG-10",
+            "L2-DID-11",
+            "L5-IDN-10",
+            "L5-ILK-11",
+            "L5-EXE-12",
+            "L5-CAS-13",
+            "L6-AUD-09",
+            "L6-SHD-10",
+            "L6-ENV-12",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "ASI09",
+          "title": "Human-Agent Trust Exploitation",
+          "controls": [
+            "L0-TIER-08",
+            "L2-INT-09",
+            "L2-OUT-12",
+            "L3-TRU-07",
+            "L4-ADV-16",
+            "L4-TRJ-17",
+            "L6-AUD-09",
+            "L6-SHD-10",
+            "L6-AGR-11"
+          ]
+        },
+        {
+          "id": "ASI10",
+          "title": "Rogue Agents",
+          "controls": [
+            "L1-SUP-07",
+            "L2-INT-09",
+            "L5-IDN-10",
+            "L5-EXE-12",
+            "L5-CAS-13",
+            "L5-KIL-14",
+            "L6-AUD-09",
+            "L6-AGR-11",
+            "L6-ENV-12",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "LA",
+          "title": "Least agency (principle)",
+          "controls": [
+            "L0-TIER-08",
+            "L1-EXP-06",
+            "L1-COM-08",
+            "L6-SHD-10"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owasp-aisvs-1.01",
+      "title": "OWASP Artificial Intelligence Security Verification Standard",
+      "edition": "1.01",
+      "status": "final",
+      "url": "https://github.com/OWASP/AISVS",
+      "licence": "CC BY-SA 4.0",
+      "grade": "standard",
+      "granularity": "chapter",
+      "items": [
+        {
+          "id": "C1",
+          "title": "Training Data Integrity and Traceability",
+          "controls": [
+            "L4-DAT-02",
+            "L4-DAT-03"
+          ]
+        },
+        {
+          "id": "C2",
+          "title": "Input Validation",
+          "controls": [
+            "L2-NEG-05",
+            "L4-ADV-16"
+          ]
+        },
+        {
+          "id": "C3",
+          "title": "Model Lifecycle Management and Change Control",
+          "controls": [
+            "L4-ML-08",
+            "L4-DER-11",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "C4",
+          "title": "Infrastructure, Configuration and Deployment Security",
+          "controls": [
+            "L1-CFG-05",
+            "L5-ART-06",
+            "L5-EXE-12"
+          ]
+        },
+        {
+          "id": "C5",
+          "title": "Access Control and Identity for AI Components and Users",
+          "controls": [
+            "L1-EXP-06",
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "C6",
+          "title": "Supply Chain Security for Models",
+          "controls": [
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "C7",
+          "title": "Model Behavior, Output Control and Safety Assurance",
+          "controls": [
+            "L2-OUT-12",
+            "L4-ML-07",
+            "L4-AGT-09"
+          ]
+        },
+        {
+          "id": "C8",
+          "title": "Memory, Embeddings and Vector Database Security",
+          "controls": [
+            "L4-RET-12",
+            "L4-MEM-19"
+          ]
+        },
+        {
+          "id": "C9",
+          "title": "Orchestration and Agentic Security",
+          "controls": [
+            "L0-TIER-08",
+            "L2-INT-09",
+            "L4-TRJ-17",
+            "L5-CAS-13",
+            "L5-KIL-14"
+          ]
+        },
+        {
+          "id": "C10",
+          "title": "Model Context Protocol (MCP) Security",
+          "controls": [
+            "L1-SUP-07",
+            "L2-MSG-10"
+          ]
+        },
+        {
+          "id": "C11",
+          "title": "Adversarial Robustness",
+          "controls": [
+            "L4-ADV-16",
+            "L4-STR-18"
+          ]
+        },
+        {
+          "id": "C12",
+          "title": "Monitoring, Logging and Anomaly Detection",
+          "controls": [
+            "L5-OBS-05",
+            "L6-AUD-09",
+            "L6-ENV-12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owasp-asvs-5.0",
+      "title": "OWASP Application Security Verification Standard",
+      "edition": "5.0.0",
+      "status": "final",
+      "url": "https://owasp.org/www-project-application-security-verification-standard/",
+      "licence": "CC BY-SA 4.0",
+      "grade": "standard",
+      "granularity": "chapter",
+      "items": [
+        {
+          "id": "V1",
+          "title": "Encoding and Sanitization",
+          "controls": [
+            "L2-NEG-05",
+            "L2-OUT-12"
+          ]
+        },
+        {
+          "id": "V2",
+          "title": "Validation and Business Logic",
+          "controls": [
+            "L0-DEC-03",
+            "L2-ID-01",
+            "L2-NUM-03",
+            "L2-STATE-04",
+            "L2-NEG-05"
+          ]
+        },
+        {
+          "id": "V3",
+          "title": "Web Frontend Security",
+          "controls": [
+            "L2-OUT-12",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "V4",
+          "title": "API and Web Service",
+          "controls": [
+            "L2-CON-02",
+            "L2-MSG-10",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "V5",
+          "title": "File Handling",
+          "controls": [],
+          "note": "No control targets file upload, storage or download handling."
+        },
+        {
+          "id": "V6",
+          "title": "Authentication",
+          "controls": [
+            "L5-SEC-03",
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "V7",
+          "title": "Session Management",
+          "controls": [
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "V8",
+          "title": "Authorization",
+          "controls": [
+            "L1-SEC-03",
+            "L1-EXP-06",
+            "L5-SEC-03",
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "V9",
+          "title": "Self-contained Tokens",
+          "controls": [
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "V10",
+          "title": "OAuth and OIDC",
+          "controls": [],
+          "note": "No control checks OAuth or OpenID Connect flows specifically."
+        },
+        {
+          "id": "V11",
+          "title": "Cryptography",
+          "controls": [],
+          "note": "No control checks algorithms, key management or randomness."
+        },
+        {
+          "id": "V12",
+          "title": "Secure Communication",
+          "controls": [
+            "L2-MSG-10"
+          ]
+        },
+        {
+          "id": "V13",
+          "title": "Configuration",
+          "controls": [
+            "L1-BLD-02",
+            "L1-SEC-03",
+            "L1-CFG-05"
+          ]
+        },
+        {
+          "id": "V14",
+          "title": "Data Protection",
+          "controls": [
+            "L1-SEC-03",
+            "L4-DAT-03"
+          ]
+        },
+        {
+          "id": "V15",
+          "title": "Secure Coding and Architecture",
+          "controls": [
+            "L1-ARC-01",
+            "L1-SEC-03",
+            "L1-MNT-04",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "V16",
+          "title": "Security Logging and Error Handling",
+          "controls": [
+            "L3-ERR-02",
+            "L5-OBS-05",
+            "L5-DIA-07",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "V17",
+          "title": "WebRTC",
+          "controls": [],
+          "note": "Out of the framework's scope unless a profile adds it."
+        }
+      ]
+    },
+    {
+      "id": "owasp-llm-top10-2025",
+      "title": "OWASP Top 10 for LLM Applications",
+      "edition": "2025",
+      "status": "final",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "licence": "CC BY-SA 4.0",
+      "grade": "standard",
+      "granularity": "risk",
+      "items": [
+        {
+          "id": "LLM01",
+          "title": "Prompt Injection",
+          "controls": [
+            "L1-COM-08",
+            "L2-INT-09",
+            "L4-ADV-16"
+          ]
+        },
+        {
+          "id": "LLM02",
+          "title": "Sensitive Information Disclosure",
+          "controls": [
+            "L2-OUT-12",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "LLM03",
+          "title": "Supply Chain",
+          "controls": [
+            "L1-SEC-03",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "LLM04",
+          "title": "Data and Model Poisoning",
+          "controls": [
+            "L4-DAT-03",
+            "L4-DER-11",
+            "L4-MEM-19"
+          ]
+        },
+        {
+          "id": "LLM05",
+          "title": "Improper Output Handling",
+          "controls": [
+            "L2-OUT-12"
+          ]
+        },
+        {
+          "id": "LLM06",
+          "title": "Excessive Agency",
+          "controls": [
+            "L0-TIER-08",
+            "L1-EXP-06",
+            "L5-ACT-09"
+          ]
+        },
+        {
+          "id": "LLM07",
+          "title": "System Prompt Leakage",
+          "controls": [],
+          "note": "No control tests for leaked system prompts or secrets placed in them."
+        },
+        {
+          "id": "LLM08",
+          "title": "Vector and Embedding Weaknesses",
+          "controls": [
+            "L4-RET-12",
+            "L4-MEM-19"
+          ]
+        },
+        {
+          "id": "LLM09",
+          "title": "Misinformation",
+          "controls": [
+            "L3-CLAIM-05",
+            "L4-DOM-05",
+            "L4-AGT-09"
+          ]
+        },
+        {
+          "id": "LLM10",
+          "title": "Unbounded Consumption",
+          "controls": [
+            "L5-REL-02",
+            "L5-CAS-13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "owasp-samm-2",
+      "title": "OWASP Software Assurance Maturity Model",
+      "edition": "2.0",
+      "status": "final",
+      "url": "https://owaspsamm.org/model/",
+      "licence": "CC BY-SA 4.0",
+      "grade": "standard",
+      "granularity": "practice",
+      "groups": [
+        {
+          "id": "G",
+          "title": "Governance"
+        },
+        {
+          "id": "D",
+          "title": "Design"
+        },
+        {
+          "id": "I",
+          "title": "Implementation"
+        },
+        {
+          "id": "V",
+          "title": "Verification"
+        },
+        {
+          "id": "O",
+          "title": "Operations"
+        }
+      ],
+      "items": [
+        {
+          "id": "G-SM",
+          "group": "G",
+          "title": "Strategy and Metrics",
+          "controls": [
+            "L6-EFF-06"
+          ]
+        },
+        {
+          "id": "G-PC",
+          "group": "G",
+          "title": "Policy and Compliance",
+          "controls": [
+            "L0-POL-05",
+            "L0-REG-07",
+            "L6-REG-08"
+          ]
+        },
+        {
+          "id": "G-EG",
+          "group": "G",
+          "title": "Education and Guidance",
+          "controls": [],
+          "note": "Training and guidance for staff are outside the framework's evidence."
+        },
+        {
+          "id": "D-TA",
+          "group": "D",
+          "title": "Threat Assessment",
+          "controls": [
+            "L0-USE-04",
+            "L0-TIER-08",
+            "L1-SEC-03"
+          ]
+        },
+        {
+          "id": "D-SR",
+          "group": "D",
+          "title": "Security Requirements",
+          "controls": [
+            "L0-REQ-02",
+            "L0-POL-05",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "D-SA",
+          "group": "D",
+          "title": "Security Architecture",
+          "controls": [
+            "L1-ARC-01",
+            "L1-EXP-06",
+            "L1-COM-08",
+            "L1-FIT-09"
+          ]
+        },
+        {
+          "id": "I-SB",
+          "group": "I",
+          "title": "Secure Build",
+          "controls": [
+            "L1-BLD-02",
+            "L1-SUP-07",
+            "L6-EVID-05"
+          ]
+        },
+        {
+          "id": "I-SD",
+          "group": "I",
+          "title": "Secure Deployment",
+          "controls": [
+            "L5-ART-06",
+            "L6-EVID-05"
+          ]
+        },
+        {
+          "id": "I-DM",
+          "group": "I",
+          "title": "Defect Management",
+          "controls": [
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "V-AA",
+          "group": "V",
+          "title": "Architecture Assessment",
+          "controls": [
+            "L1-ARC-01",
+            "L1-FIT-09"
+          ]
+        },
+        {
+          "id": "V-RT",
+          "group": "V",
+          "title": "Requirements-driven Testing",
+          "controls": [
+            "L2-NEG-05",
+            "L2-REG-06",
+            "L2-DID-11",
+            "L4-ADV-16"
+          ]
+        },
+        {
+          "id": "V-ST",
+          "group": "V",
+          "title": "Security Testing",
+          "controls": [
+            "L1-SEC-03",
+            "L4-ADV-16",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "O-IM",
+          "group": "O",
+          "title": "Incident Management",
+          "controls": [
+            "L5-OBS-05",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "O-EM",
+          "group": "O",
+          "title": "Environment Management",
+          "controls": [
+            "L1-CFG-05",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "O-OM",
+          "group": "O",
+          "title": "Operational Management",
+          "controls": [
+            "L4-DAT-03",
+            "L5-REC-04",
+            "L6-AGR-11"
+          ]
+        }
+      ]
+    }
+  ]
+}

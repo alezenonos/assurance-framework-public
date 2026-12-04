@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.4.3",
+  "catalogue_version": "0.4.4",
   "generated_by": "scripts/export_catalogue.py",
   "tiers": [
     "R1",
@@ -45,7 +45,17 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "functional-suitability"
+        ],
+        "nist-ssdf-1.1": [
+          "PO.1"
+        ],
+        "owasp-samm-2": [
+          "D-SR"
+        ]
+      }
     },
     {
       "id": "L0-DEC-03",
@@ -64,7 +74,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-asvs-5.0": [
+          "V2"
+        ]
+      }
     },
     {
       "id": "L0-USE-04",
@@ -83,7 +97,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.1"
+        ],
+        "owasp-samm-2": [
+          "D-TA"
+        ]
+      }
     },
     {
       "id": "L0-POL-05",
@@ -102,7 +123,16 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PO.1",
+          "PO.2"
+        ],
+        "owasp-samm-2": [
+          "G-PC",
+          "D-SR"
+        ]
+      }
     },
     {
       "id": "L0-SCP-06",
@@ -140,7 +170,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PO.1"
+        ],
+        "owasp-samm-2": [
+          "G-PC"
+        ]
+      }
     },
     {
       "id": "L0-TIER-08",
@@ -169,6 +206,15 @@
           "ASI08",
           "ASI09",
           "LA"
+        ],
+        "owasp-aisvs-1.01": [
+          "C9"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM06"
+        ],
+        "owasp-samm-2": [
+          "D-TA"
         ]
       }
     },
@@ -189,7 +235,19 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PW.1",
+          "PW.2"
+        ],
+        "owasp-asvs-5.0": [
+          "V15"
+        ],
+        "owasp-samm-2": [
+          "D-SA",
+          "V-AA"
+        ]
+      }
     },
     {
       "id": "L1-BLD-02",
@@ -208,7 +266,18 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PO.3",
+          "PW.6"
+        ],
+        "owasp-asvs-5.0": [
+          "V13"
+        ],
+        "owasp-samm-2": [
+          "I-SB"
+        ]
+      }
     },
     {
       "id": "L1-SEC-03",
@@ -227,7 +296,40 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.1",
+          "I.2.a",
+          "I.2.e",
+          "I.2.g",
+          "I.2.j",
+          "II.1",
+          "II.3"
+        ],
+        "iso-25010-2023": [
+          "security"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.1",
+          "PW.4",
+          "PW.5",
+          "PW.7",
+          "RV.1"
+        ],
+        "owasp-asvs-5.0": [
+          "V8",
+          "V13",
+          "V14",
+          "V15"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM03"
+        ],
+        "owasp-samm-2": [
+          "D-TA",
+          "V-ST"
+        ]
+      }
     },
     {
       "id": "L1-MNT-04",
@@ -246,7 +348,18 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "maintainability"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.5",
+          "PW.7"
+        ],
+        "owasp-asvs-5.0": [
+          "V15"
+        ]
+      }
     },
     {
       "id": "L1-CFG-05",
@@ -265,7 +378,24 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.b",
+          "I.2.f"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.9"
+        ],
+        "owasp-aisvs-1.01": [
+          "C4"
+        ],
+        "owasp-asvs-5.0": [
+          "V13"
+        ],
+        "owasp-samm-2": [
+          "O-EM"
+        ]
+      }
     },
     {
       "id": "L1-EXP-06",
@@ -291,6 +421,21 @@
           "ASI03",
           "ASI05",
           "LA"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.j"
+        ],
+        "owasp-aisvs-1.01": [
+          "C5"
+        ],
+        "owasp-asvs-5.0": [
+          "V8"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM06"
+        ],
+        "owasp-samm-2": [
+          "D-SA"
         ]
       }
     },
@@ -317,6 +462,26 @@
           "ASI02",
           "ASI04",
           "ASI10"
+        ],
+        "eu-cra-annex-i": [
+          "II.1"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.4"
+        ],
+        "owasp-aisvs-1.01": [
+          "C6",
+          "C10"
+        ],
+        "owasp-asvs-5.0": [
+          "V15"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM03"
+        ],
+        "owasp-samm-2": [
+          "D-SR",
+          "I-SB"
         ]
       }
     },
@@ -342,6 +507,12 @@
           "ASI01",
           "ASI02",
           "LA"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM01"
+        ],
+        "owasp-samm-2": [
+          "D-SA"
         ]
       }
     },
@@ -363,7 +534,18 @@
       "status": "active",
       "introduced_in": "0.3.0",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "maintainability"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.2"
+        ],
+        "owasp-samm-2": [
+          "D-SA",
+          "V-AA"
+        ]
+      }
     },
     {
       "id": "L2-ID-01",
@@ -382,7 +564,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "functional-suitability"
+        ],
+        "owasp-asvs-5.0": [
+          "V2"
+        ]
+      }
     },
     {
       "id": "L2-CON-02",
@@ -401,7 +590,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "compatibility"
+        ],
+        "owasp-asvs-5.0": [
+          "V4"
+        ]
+      }
     },
     {
       "id": "L2-NUM-03",
@@ -420,7 +616,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "functional-suitability"
+        ],
+        "owasp-asvs-5.0": [
+          "V2"
+        ]
+      }
     },
     {
       "id": "L2-STATE-04",
@@ -439,7 +642,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "reliability"
+        ],
+        "owasp-asvs-5.0": [
+          "V2"
+        ]
+      }
     },
     {
       "id": "L2-NEG-05",
@@ -458,7 +668,21 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PW.8"
+        ],
+        "owasp-aisvs-1.01": [
+          "C2"
+        ],
+        "owasp-asvs-5.0": [
+          "V1",
+          "V2"
+        ],
+        "owasp-samm-2": [
+          "V-RT"
+        ]
+      }
     },
     {
       "id": "L2-REG-06",
@@ -477,7 +701,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PW.8"
+        ],
+        "owasp-samm-2": [
+          "V-RT"
+        ]
+      }
     },
     {
       "id": "L2-PRO-07",
@@ -515,7 +746,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "maintainability"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.8"
+        ]
+      }
     },
     {
       "id": "L2-INT-09",
@@ -542,6 +780,12 @@
           "ASI08",
           "ASI09",
           "ASI10"
+        ],
+        "owasp-aisvs-1.01": [
+          "C9"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM01"
         ]
       }
     },
@@ -568,6 +812,16 @@
           "ASI04",
           "ASI07",
           "ASI08"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.f"
+        ],
+        "owasp-aisvs-1.01": [
+          "C10"
+        ],
+        "owasp-asvs-5.0": [
+          "V4",
+          "V12"
         ]
       }
     },
@@ -592,6 +846,12 @@
         "owasp-agentic-top10-2026": [
           "ASI04",
           "ASI08"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.k"
+        ],
+        "owasp-samm-2": [
+          "V-RT"
         ]
       }
     },
@@ -616,6 +876,17 @@
         "owasp-agentic-top10-2026": [
           "ASI05",
           "ASI09"
+        ],
+        "owasp-aisvs-1.01": [
+          "C7"
+        ],
+        "owasp-asvs-5.0": [
+          "V1",
+          "V3"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM02",
+          "LLM05"
         ]
       }
     },
@@ -636,7 +907,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "functional-suitability"
+        ]
+      }
     },
     {
       "id": "L3-ERR-02",
@@ -655,7 +930,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "interaction-capability"
+        ],
+        "owasp-asvs-5.0": [
+          "V16"
+        ]
+      }
     },
     {
       "id": "L3-XCH-03",
@@ -674,7 +956,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "functional-suitability"
+        ]
+      }
     },
     {
       "id": "L3-UX-04",
@@ -693,7 +979,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "interaction-capability"
+        ]
+      }
     },
     {
       "id": "L3-CLAIM-05",
@@ -712,7 +1002,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "interaction-capability"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM09"
+        ]
+      }
     },
     {
       "id": "L3-HUM-06",
@@ -731,7 +1028,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "interaction-capability"
+        ]
+      }
     },
     {
       "id": "L3-TRU-07",
@@ -793,7 +1094,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-aisvs-1.01": [
+          "C1"
+        ]
+      }
     },
     {
       "id": "L4-DAT-03",
@@ -812,7 +1117,23 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.g"
+        ],
+        "owasp-aisvs-1.01": [
+          "C1"
+        ],
+        "owasp-asvs-5.0": [
+          "V14"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM04"
+        ],
+        "owasp-samm-2": [
+          "O-OM"
+        ]
+      }
     },
     {
       "id": "L4-COV-04",
@@ -850,7 +1171,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-llm-top10-2025": [
+          "LLM09"
+        ]
+      }
     },
     {
       "id": "L4-ML-06",
@@ -888,7 +1213,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-aisvs-1.01": [
+          "C7"
+        ]
+      }
     },
     {
       "id": "L4-ML-08",
@@ -907,7 +1236,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "compatibility"
+        ],
+        "owasp-aisvs-1.01": [
+          "C3"
+        ]
+      }
     },
     {
       "id": "L4-AGT-09",
@@ -926,7 +1262,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-aisvs-1.01": [
+          "C7"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM09"
+        ]
+      }
     },
     {
       "id": "L4-EVAL-10",
@@ -964,7 +1307,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-aisvs-1.01": [
+          "C3"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM04"
+        ]
+      }
     },
     {
       "id": "L4-RET-12",
@@ -983,7 +1333,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-aisvs-1.01": [
+          "C8"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM08"
+        ]
+      }
     },
     {
       "id": "L4-INF-13",
@@ -1040,7 +1397,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "functional-suitability"
+        ]
+      }
     },
     {
       "id": "L4-ADV-16",
@@ -1065,6 +1426,17 @@
           "ASI05",
           "ASI06",
           "ASI09"
+        ],
+        "owasp-aisvs-1.01": [
+          "C2",
+          "C11"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM01"
+        ],
+        "owasp-samm-2": [
+          "V-RT",
+          "V-ST"
         ]
       }
     },
@@ -1090,6 +1462,9 @@
           "ASI01",
           "ASI02",
           "ASI09"
+        ],
+        "owasp-aisvs-1.01": [
+          "C9"
         ]
       }
     },
@@ -1111,7 +1486,10 @@
       "status": "active",
       "sources": [],
       "mappings": {
-        "owasp-agentic-top10-2026": []
+        "owasp-agentic-top10-2026": [],
+        "owasp-aisvs-1.01": [
+          "C11"
+        ]
       }
     },
     {
@@ -1135,6 +1513,13 @@
         "owasp-agentic-top10-2026": [
           "ASI03",
           "ASI06"
+        ],
+        "owasp-aisvs-1.01": [
+          "C8"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM04",
+          "LLM08"
         ]
       }
     },
@@ -1155,7 +1540,15 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.h"
+        ],
+        "iso-25010-2023": [
+          "reliability",
+          "safety"
+        ]
+      }
     },
     {
       "id": "L5-REL-02",
@@ -1174,7 +1567,18 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.h"
+        ],
+        "iso-25010-2023": [
+          "performance-efficiency",
+          "reliability"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM10"
+        ]
+      }
     },
     {
       "id": "L5-SEC-03",
@@ -1193,7 +1597,31 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.d",
+          "II.3"
+        ],
+        "iso-25010-2023": [
+          "security"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.8"
+        ],
+        "owasp-asvs-5.0": [
+          "V3",
+          "V4",
+          "V6",
+          "V7",
+          "V8"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM02"
+        ],
+        "owasp-samm-2": [
+          "V-ST"
+        ]
+      }
     },
     {
       "id": "L5-REC-04",
@@ -1212,7 +1640,20 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.c"
+        ],
+        "iso-25010-2023": [
+          "reliability"
+        ],
+        "nist-ssdf-1.1": [
+          "PS.3"
+        ],
+        "owasp-samm-2": [
+          "O-OM"
+        ]
+      }
     },
     {
       "id": "L5-OBS-05",
@@ -1231,7 +1672,20 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.l"
+        ],
+        "owasp-aisvs-1.01": [
+          "C12"
+        ],
+        "owasp-asvs-5.0": [
+          "V16"
+        ],
+        "owasp-samm-2": [
+          "O-IM"
+        ]
+      }
     },
     {
       "id": "L5-ART-06",
@@ -1250,7 +1704,17 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-25010-2023": [
+          "flexibility"
+        ],
+        "owasp-aisvs-1.01": [
+          "C4"
+        ],
+        "owasp-samm-2": [
+          "I-SD"
+        ]
+      }
     },
     {
       "id": "L5-DIA-07",
@@ -1269,7 +1733,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-asvs-5.0": [
+          "V16"
+        ]
+      }
     },
     {
       "id": "L5-TST-08",
@@ -1307,7 +1775,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-llm-top10-2025": [
+          "LLM06"
+        ]
+      }
     },
     {
       "id": "L5-IDN-10",
@@ -1333,6 +1805,17 @@
           "ASI07",
           "ASI08",
           "ASI10"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.d"
+        ],
+        "owasp-aisvs-1.01": [
+          "C5"
+        ],
+        "owasp-asvs-5.0": [
+          "V6",
+          "V8",
+          "V9"
         ]
       }
     },
@@ -1357,6 +1840,12 @@
         "owasp-agentic-top10-2026": [
           "ASI04",
           "ASI08"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.k"
+        ],
+        "iso-25010-2023": [
+          "safety"
         ]
       }
     },
@@ -1384,6 +1873,12 @@
           "ASI05",
           "ASI08",
           "ASI10"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.k"
+        ],
+        "owasp-aisvs-1.01": [
+          "C4"
         ]
       }
     },
@@ -1409,6 +1904,15 @@
           "ASI02",
           "ASI08",
           "ASI10"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.i"
+        ],
+        "owasp-aisvs-1.01": [
+          "C9"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM10"
         ]
       }
     },
@@ -1433,6 +1937,12 @@
         "owasp-agentic-top10-2026": [
           "ASI04",
           "ASI10"
+        ],
+        "iso-25010-2023": [
+          "safety"
+        ],
+        "owasp-aisvs-1.01": [
+          "C9"
         ]
       }
     },
@@ -1462,7 +1972,14 @@
           "locator": "families fail-open verdict; incomplete scope"
         }
       ],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.a"
+        ],
+        "nist-ssdf-1.1": [
+          "PO.4"
+        ]
+      }
     },
     {
       "id": "L6-DRIFT-02",
@@ -1481,7 +1998,22 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "I.2.c",
+          "II.2"
+        ],
+        "nist-ssdf-1.1": [
+          "RV.1",
+          "RV.2"
+        ],
+        "owasp-aisvs-1.01": [
+          "C3"
+        ],
+        "owasp-samm-2": [
+          "O-EM"
+        ]
+      }
     },
     {
       "id": "L6-ISS-03",
@@ -1509,7 +2041,19 @@
           "locator": "families unanswered review findings"
         }
       ],
-      "mappings": {}
+      "mappings": {
+        "eu-cra-annex-i": [
+          "II.2"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.7",
+          "RV.2",
+          "RV.3"
+        ],
+        "owasp-samm-2": [
+          "I-DM"
+        ]
+      }
     },
     {
       "id": "L6-RISK-04",
@@ -1528,7 +2072,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PO.2"
+        ]
+      }
     },
     {
       "id": "L6-EVID-05",
@@ -1556,7 +2104,16 @@
           "locator": "families containment bypass; stale derived output"
         }
       ],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PO.3",
+          "PS.3"
+        ],
+        "owasp-samm-2": [
+          "I-SB",
+          "I-SD"
+        ]
+      }
     },
     {
       "id": "L6-EFF-06",
@@ -1575,7 +2132,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "nist-ssdf-1.1": [
+          "PO.4"
+        ],
+        "owasp-samm-2": [
+          "G-SM"
+        ]
+      }
     },
     {
       "id": "L6-COMP-07",
@@ -1613,7 +2177,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "owasp-samm-2": [
+          "G-PC"
+        ]
+      }
     },
     {
       "id": "L6-AUD-09",
@@ -1641,6 +2209,15 @@
           "ASI08",
           "ASI09",
           "ASI10"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.l"
+        ],
+        "owasp-aisvs-1.01": [
+          "C12"
+        ],
+        "owasp-asvs-5.0": [
+          "V16"
         ]
       }
     },
@@ -1694,6 +2271,9 @@
           "ASI07",
           "ASI09",
           "ASI10"
+        ],
+        "owasp-samm-2": [
+          "O-OM"
         ]
       }
     },
@@ -1719,6 +2299,9 @@
           "ASI01",
           "ASI08",
           "ASI10"
+        ],
+        "owasp-aisvs-1.01": [
+          "C12"
         ]
       }
     },
@@ -1743,6 +2326,9 @@
         "owasp-agentic-top10-2026": [
           "ASI08",
           "ASI10"
+        ],
+        "owasp-samm-2": [
+          "O-IM"
         ]
       }
     },

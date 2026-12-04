@@ -1,9 +1,11 @@
 # Schemas
 
-**In short:** the machine-readable side of the framework. One schema exists today; the rest is planned.
+**In short:** the machine-readable side of the framework. Two schemas exist today; the rest is planned.
 
 ## Available now
 [`catalogue.schema.json`](catalogue.schema.json) defines the machine-readable control catalogue, [`catalogue/controls.json`](../catalogue/controls.json). The [control lifecycle](../methodology/control-lifecycle.md) explains its versions and statuses.
+
+[`standards.schema.json`](standards.schema.json) defines the [standards crosswalks](../catalogue/crosswalks/README.md) export, [`catalogue/standards.json`](../catalogue/standards.json), and each crosswalk file.
 
 ## Planned
 > [!NOTE]

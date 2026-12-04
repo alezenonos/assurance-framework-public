@@ -1,0 +1,20 @@
+# Control pack for the AI-written code profile (profiles/ai-written-code.md). Candidate, not adopted.
+# The format is the reference tooling's control-pack format; this repository has no schema for it yet.
+# A project opts in with, in assurance.yaml:
+#   control_packs: [<path to this file>]   # applies the overlays
+#   profile: ai-written-code/gate          # also selects the profile's controls
+# A pack only tightens: the tooling refuses one that lowers a tier or unmarks a critical control.
+pack: ai-written-code
+version: 1
+overlays:
+  L1-SEC-03: {critical: true}
+  L1-FIT-09: {tiers: {R1: REQUIRED}, default: C, critical: true}
+  L1-MNT-04: {tiers: {R1: REQUIRED, R2: REQUIRED}}
+  L2-COV-08: {tiers: {R1: REQUIRED}, default: C, critical: true}
+  L5-SEC-03: {tiers: {R1: REQUIRED}, critical: true}
+  L6-AIN-14: {tiers: {R1: REQUIRED}}
+  L6-EVID-05: {tiers: {R1: REQUIRED}}
+  L6-GATE-01: {critical: true}
+profiles:
+  gate:
+    select: [L1-SEC-03, L1-FIT-09, L1-MNT-04, L2-COV-08, L3-JRN-01, L5-SEC-03, L6-AIN-14, L6-EVID-05, L6-GATE-01]
