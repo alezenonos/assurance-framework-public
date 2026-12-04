@@ -7,5 +7,5 @@ __pycache__/
 .coverage
 coverage.json
 
-# assurance-kit reports (assurance.yaml): local evidence, never committed
+# Local assessment reports: evidence stays on the machine that produced it
 .assurance/
