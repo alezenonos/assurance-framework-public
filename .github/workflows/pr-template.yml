@@ -9,6 +9,9 @@ name: PR template
 # Copied from Disciplined Delivery (skills/disciplined-delivery/assets, commit 52fe607;
 # MIT License).
 # The action is pinned to the SHA Disciplined Delivery's own CI uses; Dependabot keeps it current.
+# Two changes from that copy save Actions minutes: an `edited` event that changed only the title
+# or base branch is skipped (the body is what is checked), and a newer event on the same pull
+# request cancels a run still in progress.
 on:
   pull_request:
     types: [opened, edited, reopened]
@@ -16,11 +19,21 @@ on:
 permissions:
   contents: read
 
+# An event that will not check the body (a title-only edit) gets its own group, so it cannot
+# cancel a run that is checking it.
+concurrency:
+  group: >-
+    pr-template-${{ github.event.pull_request.number }}-${{
+    (github.event.action != 'edited' || github.event.changes.body != null) && 'body' || 'skip' }}
+  cancel-in-progress: true
+
 jobs:
   check-template:
     # Dependabot writes its own PR bodies; the template is for people and agents. Keyed on the
     # PR's author, not github.actor: on an `edited` event the actor is whoever edited it.
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      (github.event.action != 'edited' || github.event.changes.body != null)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

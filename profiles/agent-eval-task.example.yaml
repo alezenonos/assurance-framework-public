@@ -1,4 +1,5 @@
 # Illustrative synthetic task only. No validated schema or executable runner.
+# More oven tasks, with results for two assessments: examples/smart-home-oven/agent-eval-tasks.yaml.
 schema_version: "draft-0.1"
 id: example-oven-heating-time-read
 split: development

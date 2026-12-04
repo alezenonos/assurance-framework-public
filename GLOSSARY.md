@@ -58,6 +58,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | EVID | Evidence bound to behaviour, and gate equivalence | L6 |
 | EXE | Code execution containment | L5 |
 | EXP | Least-agency exposure | L1 |
+| FIT | Architecture fitness: structural rules and thresholds checked on every change | L1 |
 | GATE | Evidence-based release gate | L6 |
 | HUM | Meaningful human oversight | L3 |
 | ID | Entity identity integrity | L2 |

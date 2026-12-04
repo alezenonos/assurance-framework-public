@@ -3,3 +3,6 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .venv/
+# Coverage output from scripts/checks.sh.
+.coverage
+coverage.json

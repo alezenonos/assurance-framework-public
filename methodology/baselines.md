@@ -49,6 +49,7 @@ One table per layer. Each control name links to the file that defines it.
 | L1-EXP-06 | [Least-agency exposure](../controls/agent-controls.md#l1-exp-06-least-agency-exposure) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L1-SUP-07 | [Agentic supply chain](../controls/agent-controls.md#l1-sup-07-agentic-supply-chain) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L1-COM-08 | [Session composition (Rule of Two)](../controls/agent-controls.md#l1-com-08-session-composition-rule-of-two) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L1-FIT-09 | [Architecture fitness](../controls/README.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 
 ### L2 Functional verification
 

@@ -18,3 +18,12 @@ convention = "google"
 # documentation. Every other rule still applies.
 "tests/**" = ["D"]
 "**/tests/**" = ["D"]
+
+[tool.coverage.run]
+# The repository's own code: the documentation checker, the coverage badge and the PR template
+# check. scripts/checks.sh enforces the minimum (--cov-fail-under) on every run.
+source = ["scripts", ".github/scripts"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

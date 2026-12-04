@@ -1,0 +1,56 @@
+name: Badges
+
+# Publishes the README's coverage badge. On a push to main that changes the code coverage
+# measures (or its tests and tools) it runs the quality checks (which write coverage.json) and
+# commits a Shields.io endpoint file to the orphan `badges` branch. A push that changes only
+# documentation leaves the figure as it was, so it does not run. It checks nothing that CI does
+# not; tests/test_ci_parity.py lists it as exempt.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/scripts/**"
+      - "tests/**"
+      - "pyproject.toml"
+      - "requirements-dev.txt"
+      - ".github/workflows/badges.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: badges
+  cancel-in-progress: true
+
+jobs:
+  coverage:
+    name: Publish coverage badge
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install dev tools
+        run: pip install -r requirements-dev.txt
+      - name: Run scripts/checks.sh quality
+        run: scripts/checks.sh quality
+      - name: Write the badge file
+        run: python3 scripts/coverage_badge.py coverage.json "$RUNNER_TEMP/badges/coverage.json"
+      - name: Commit it to the badges branch
+        env:
+          # The address is assembled from two parts so that no complete e-mail address appears
+          # in a published file.
+          BOT_ID: 41898282+github-actions[bot]
+          NOREPLY: users.noreply.github.com
+        run: |
+          cd "$RUNNER_TEMP/badges"
+          git init -q -b badges
+          git add coverage.json
+          git -c user.name="github-actions[bot]" -c user.email="${BOT_ID}@${NOREPLY}" \
+            commit -q -m "coverage badge for ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" badges

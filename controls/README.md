@@ -8,10 +8,11 @@ Each row is a proposed control with an ID, minimum assessment and pass condition
 | L0-REQ-02 | Testable requirements | Atomic requirements, acceptance examples, traceability, resolved consequential ambiguities | C |
 | L0-DEC-03 | Decision completeness | Decision table covers conflicts, missing evidence, failures and boundaries | C |
 | L0-USE-04 | Intended use | Users, outcomes, exclusions and misuse risks approved | C |
-| L1-ARC-01 | Architecture | Passes when an independent reviewer has traced every critical path and boundary in the actual code and the architecture decision records (ADRs) agree with it; no critical path is left unexplained | D |
+| L1-ARC-01 | Architecture | Passes when an independent reviewer has traced every critical path and boundary in the actual code and the architecture decision records (ADRs) agree with it; no critical path is left unexplained; and every quality the architecture claims (for example scalability, modifiability or availability) has a concrete scenario with evidence that it holds | D |
 | L1-BLD-02 | Reproducible build | Pinned dependencies, clean build, supported runtimes | D |
 | L1-SEC-03 | Secure design | Threat model, dependency/secrets scans, least privilege and privacy controls verified | C |
 | L1-MNT-04 | Maintainability | Critical changes reviewed for complexity, dead code, duplication, docs/tests | D |
+| L1-FIT-09 | Architecture fitness | Passes when the architecture's structural rules (which modules and layers may depend on which, no dependency cycles among critical modules, unit boundaries respected) are executable checks that run on every change and pass on the release revision, and agreed thresholds for coupling, complexity and duplication hold for critical modules; each breach is a recorded finding, and a rule is relaxed only by an approved ADR | D |
 | L2-ID-01 | Entity integrity | Wrong/missing IDs rejected before display, cache or persistence; canonical valid ID accepted | C |
 | L2-CON-02 | Consumer compatibility | Actual producer responses across all states and boundary cases pass consumer; incompatible version rejected | C |
 | L2-NUM-03 | Numeric invariants | Independent oracle validates ranges, units, rounding, finiteness and totals before and after serialization | C |

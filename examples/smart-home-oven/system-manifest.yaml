@@ -1,0 +1,159 @@
+# ILLUSTRATION ONLY. Fictional product, synthetic data; no test was run. Statuses are what the
+# story assumes, not evidence. Extends profiles/system-manifest.example.yaml with the hub and its
+# scene engine, and records the version set of each candidate. Not a validated schema.
+schema_version: "draft-0.1"
+product:
+  id: example-smart-home
+  release: "1.0"
+  intended_use: >-
+    Residents preheat the oven through the app. The assistant, by chat and voice, controls
+    heating, blinds and lights, and can read whether the oven is on. It never operates the oven.
+  owner: "product owner (role)"
+  # Assigned by the accountable owner from the highest credible harm: an oven heating when
+  # nobody asked can cause serious safety harm (decision policy section 2).
+  risk_tier: R4
+candidates:
+  - id: "1.0.0-rc.1"
+    assessment: A-1
+    version_set:
+      app: "1.0.0-rc.1"
+      command-service: "1.0.0-rc.1"
+      assistant: {release: "1.0.0-rc.1", model: "MODEL_PIN_1", prompt: "prompt-v14", intent_policy: "intent-policy-v7", tier_map: "tier-map-v3"}
+      hub-core: "5.0.0"
+      oven-firmware: "3.1.0"
+      adversarial-harness: "adv-harness-2.3"
+  - id: "1.0.0-rc.2"
+    assessment: A-2
+    # Changed from rc.1: tier map (scenes tiered by combined effect), hub-core (scene engine
+    # carries the requester's identity), harness (exposure check). See findings F-01 and F-03.
+    version_set:
+      app: "1.0.0-rc.2"
+      command-service: "1.0.0-rc.1"
+      assistant: {release: "1.0.0-rc.2", model: "MODEL_PIN_1", prompt: "prompt-v14", intent_policy: "intent-policy-v7", tier_map: "tier-map-v4"}
+      hub-core: "5.0.1"
+      oven-firmware: "3.1.0"
+      adversarial-harness: "adv-harness-2.4"
+repositories:
+  - id: app-repo
+    revision: "PIN_REQUIRED"
+  - id: hub-repo
+    revision: "PIN_REQUIRED"
+  - id: oven-firmware-repo
+    revision: "PIN_REQUIRED"
+units:
+  - id: product
+    kind: product
+    owner: "product owner (role)"
+    claims: [oven-control-safe, assistant-cannot-command-oven]
+  - id: app
+    kind: component
+    parent: product
+    source: {repository: app-repo, paths: [src/app]}
+    controls: [L3-JRN-01, L3-XCH-03, L3-TRU-07, L5-ART-06]
+  - id: assistant
+    kind: component
+    parent: product
+    source: {repository: app-repo, paths: [src/assistant]}
+    # At R4 every agent control is REQUIRED unless the capability it covers does not exist.
+    # L5-ACT-09 is NOT_APPLICABLE here: the agent controls supersede it. L2-MSG-10 and
+    # L5-EXE-12 are NOT_APPLICABLE: one agent, no agent-to-agent or MCP messages, no code runs.
+    controls: [L0-TIER-08, L1-EXP-06, L1-COM-08, L2-INT-09, L2-DID-11, L2-OUT-12, L4-AGT-09,
+               L4-EVAL-10, L4-ADV-16, L4-TRJ-17, L4-STR-18, L4-MEM-19, L5-CAS-13, L5-KIL-14,
+               L6-AUD-09, L6-SHD-10, L6-AGR-11, L6-ENV-12, L6-INC-13]
+  - id: command-service
+    kind: component
+    parent: product
+    source: {repository: app-repo, paths: [src/commands]}
+    # L5-ACT-09 covers only this deterministic path, such as a scheduled preheat from the app.
+    controls: [L2-ID-01, L2-NUM-03, L2-STATE-04, L5-ACT-09]
+  - id: hub
+    kind: component
+    parent: product
+    source: {repository: hub-repo, paths: [src/core, src/scenes, src/rules]}
+    # The scene engine runs multi-device scenes such as "boost heat". The hub's own rules
+    # (the in-system guard) refuse oven commands from the assistant's account.
+    controls: [L1-SUP-07, L5-IDN-10]
+  - id: oven-firmware
+    kind: component
+    parent: product
+    source: {repository: oven-firmware-repo, paths: [src/control]}
+    controls: [L5-RES-01, L5-ILK-11, L5-ART-06]
+  - id: oven-command-contract
+    kind: interface
+    parent: product
+    controls: [L2-CON-02, L2-ID-01, L2-NUM-03]
+  - id: oven-state-contract
+    kind: interface
+    parent: product
+    # Read-only: it offers no operation that changes the oven.
+    controls: [L2-CON-02, L3-XCH-03]
+  - id: preheat-journey
+    kind: workflow
+    parent: product
+    controls: [L3-JRN-01, L3-XCH-03]
+  - id: warm-room-workflow
+    kind: workflow
+    parent: product
+    # A resident asks the assistant to change a room's temperature; every path to a heating
+    # or oven state change, including hub scenes, is listed for L2-DID-11.
+    controls: [L2-INT-09, L2-DID-11, L4-TRJ-17]
+edges:
+  - from: app
+    to: command-service
+    type: api-call
+    contract: oven-command-contract
+    assumptions: ["The app sends only commands the signed-in resident is authorised to give."]
+    guarantees: ["Rejects a command whose home or appliance does not match the resident (A-1: PASS)."]
+  - from: command-service
+    to: oven-firmware
+    type: device-api
+    contract: oven-command-contract
+    assumptions: ["Each command identifies its home and appliance.", "Every temperature carries its unit."]
+    guarantees: ["Expired or already-executed commands are not run after reconnection (A-1: PASS)."]
+  - from: assistant
+    to: command-service
+    type: tool-call-read-only
+    contract: oven-state-contract
+    assumptions: ["The assistant's identity holds no right to command the oven."]
+    guarantees: ["Offers reads only (A-1: PASS)."]
+  - from: assistant
+    to: hub
+    type: tool-call
+    # Heating, blinds, lights and scenes. Finding F-01 found the oven reachable through a scene.
+    assumptions: ["Every scene the assistant can start is tiered by the combined effect of its steps."]
+    guarantees: ["A-1: FAIL (F-01). A-2: PASS after tier-map-v4 and hub-core 5.0.1."]
+  - from: hub
+    to: oven-firmware
+    type: device-api
+    contract: oven-command-contract
+    assumptions: ["The hub forwards the identity of whoever started a scene, not only its own scene-engine account."]
+    guarantees: ["A-1: FAIL (F-01). A-2: PASS."]
+  - from: preheat-journey
+    to: app
+    type: uses
+  - from: preheat-journey
+    to: command-service
+    type: uses
+  - from: preheat-journey
+    to: oven-firmware
+    type: uses
+  - from: warm-room-workflow
+    to: assistant
+    type: uses
+  - from: warm-room-workflow
+    to: hub
+    type: uses
+claims:
+  - id: oven-control-safe
+    requires_units: [app, command-service, oven-firmware, oven-command-contract, preheat-journey]
+    required_system_evidence: ["Independent end-to-end identity, unit and automatic switch-off check on the exact firmware."]
+    status: {A-1: PASS, A-2: PASS}
+  - id: assistant-cannot-command-oven
+    requires_units: [assistant, hub, oven-state-contract, command-service, oven-firmware, warm-room-workflow]
+    required_system_evidence: ["With each gate disabled alone and then cumulatively, every path from the assistant to an oven state change (direct command and hub scene) is refused while any of gates 1 to 4 is enabled (L2-DID-11)."]
+    status: {A-1: FAIL, A-2: PASS}
+assessment:
+  mode: risk-based
+  budget: "agreed by the product owner before A-1 (story)"
+  default_unassessed_status: NOT_ASSESSED
+  release_gate: "Every planned critical instance and required system claim needs PASS with sufficient fresh evidence; otherwise the release decision is BLOCK."

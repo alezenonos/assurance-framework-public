@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use or reference this framework, please cite it as below."
+title: "Assurance Framework: specification-driven, risk-based assurance for software, data and AI"
+type: software
+authors:
+  - name: "Assurance Framework contributors"
+repository-code: "https://github.com/alezenonos/assurance-framework-public"
+url: "https://assurance-framework-six.vercel.app"
+license: CC-BY-4.0
+version: "0.2.2"
+date-released: "2026-12-03"
+keywords:
+  - software assurance
+  - quality assurance
+  - AI assurance
+  - agentic systems
+  - release decision

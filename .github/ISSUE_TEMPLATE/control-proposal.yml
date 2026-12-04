@@ -1,0 +1,37 @@
+name: Control proposal
+description: Propose a new control or a change to a pass condition.
+labels: ["control proposal"]
+body:
+  - type: input
+    id: layer
+    attributes:
+      label: Layer and family
+      description: For example L2, or L1 with a new family.
+    validations:
+      required: true
+  - type: textarea
+    id: risk
+    attributes:
+      label: The failure it prevents
+      description: What goes wrong today that no existing control catches? Name the existing controls you checked.
+    validations:
+      required: true
+  - type: textarea
+    id: pass
+    attributes:
+      label: Proposed pass condition
+      description: What an independent assessor checks, and what evidence passes. Avoid "reviewed" or "considered".
+    validations:
+      required: true
+  - type: dropdown
+    id: tiers
+    attributes:
+      label: Lowest risk tier where it should be REQUIRED
+      options: [R1, R2, R3, R4, OPTIONAL at every tier]
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Standards, research or practice that support it, with names and versions.

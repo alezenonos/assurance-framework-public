@@ -1,12 +1,19 @@
 name: CI
 
+# Pull requests only, plus a manual run. Local CI (scripts/ci_local.sh --merge-preview) is the
+# primary gate; this is the lean check on GitHub. It does not run again on the push to main a
+# merge makes: the pull request run already tested the merge result. A newer push to the same
+# pull request cancels the run it replaces. tests/test_ci_budget.py keeps it that way.
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 # The checks live in scripts/checks.sh so local CI (scripts/ci_local.sh) runs exactly what runs
 # here. A step here installs tools or calls that script, nothing else. One Python version: the
@@ -20,6 +27,8 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
       - name: Install dev tools
         run: pip install -r requirements-dev.txt
       - name: Run scripts/checks.sh

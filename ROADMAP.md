@@ -16,7 +16,6 @@ Every phase requires agreed scope, owners, effort or budget, and measurable acce
 | 5 Research and wider adoption | Compare conventional specifications with controlled language, structured requirements and formal decisions, using randomized tasks and held-out oracles; publish the methodology and a reproducible benchmark if authorized | Expand profiles (web, predictive ML, agentic systems) without forcing irrelevant controls | | |
 
 ## Next documentation work
-- **The smart-home oven, end to end:** a handbook chapter that follows the oven through every layer to a release decision, with completed example records for each template and diagrams of the runtime gates, the oven's path and the OWASP coverage.
 - **Content-safety profile:** what an agent's output says (harmful or toxic content, misuse uplift, output that infringes intellectual property, personal data in output, misinformation and AI disclosure). Promised by the [agent controls](controls/agent-controls.md); not yet published.
 - **Independent review** of the [decision policy](methodology/decision-policy.md), a canonical schema for control instances, negative gate tests, validation of external references and diagrams, and authorization of the first prospective assessment. The [handbook](handbook/README.md), [specialist playbook](playbook/README.md) and [regulated profiles](profiles/regulated/README.md) remain draft manual procedures. No automatic release decisions until the applicable evidence and approvals exist. The framework never claims regulatory conformance.
 

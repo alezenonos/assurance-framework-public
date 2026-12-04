@@ -62,6 +62,8 @@ Use a sandbox or synthetic recipient, inspect the actual target state, validate 
 | Banking | Duplicate payment or unauthorized disclosure | Independent transaction and authorization checks, reconciliation, approved risk evidence |
 | Healthcare | Wrong patient or misleading prediction | Patient identity, independent clinical validation where applicable, safety and oversight evidence |
 
+The smart-home row is told in full, from the first agreed term to the release decision, in [The smart-home oven, end to end](smart-home-oven.md).
+
 The method is risk-proportionate: a small application can be high risk, and a large product is not automatically high risk. Banking and healthcare have additional obligations, qualified reviewers and approval requirements. This framework is not a certification or regulatory approval.
 
 ## 7. Choose your reading path
