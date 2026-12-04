@@ -4,6 +4,18 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-04
+
+No control, pass condition or mapping changed in this version.
+
+### Changed
+- Review and QA checks: "When no reviewer ran" says an unreviewed change is never evidence for a PASS and that a critical instance blocks under the release rules, and describes an independent fallback review and its limits.
+- Review and QA checks name the cases a third round of review findings turned up: checks triggered by data the checked party controls (RF-01), uncommon parser features and entry types (RF-03), sentinel states (RF-06), shallow checkouts (RF-07), projects in a subfolder (RF-10), short landscape screens (RF-11) and every lifecycle step in a round trip (RF-14). New practice lesson: measure a findings classifier on findings it was not tuned to.
+- The site's address is https://codeassurance.dev. Pages declare it as their canonical and sharing address, a sitemap and robots file list them, and the links in this repository point to it.
+
+### Fixed
+- The control catalogue no longer dates shipped controls as unreleased: L1-FIT-09 was introduced in 0.3.0, and L6-AIN-14 and the v2 changes to L6-GATE-01, L6-ISS-03 and L6-EVID-05 in 0.4.0. The export now refuses a released catalogue that still says `unreleased`, and a lifecycle date that names no release.
+
 ## [0.4.2] - 2026-12-04
 
 No control, pass condition or mapping changed in this version.

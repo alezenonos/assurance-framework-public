@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.4.2",
+  "catalogue_version": "0.4.3",
   "generated_by": "scripts/export_catalogue.py",
   "tiers": [
     "R1",
@@ -361,7 +361,7 @@
       "pass_condition": "Passes when the architecture's structural rules (which modules and layers may depend on which, no dependency cycles among critical modules, unit boundaries respected) are executable checks that run on every change and pass on the release revision, and agreed thresholds for coupling, complexity and duplication hold for critical modules; each breach is a recorded finding, and a rule is relaxed only by an approved ADR",
       "version": 1,
       "status": "active",
-      "introduced_in": "unreleased",
+      "introduced_in": "0.3.0",
       "sources": [],
       "mappings": {}
     },
@@ -1452,7 +1452,7 @@
       "pass_condition": "Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. The gate applying them is itself tested once per change to it: missing, expired, failing and unassessed critical evidence each block, and complete fresh passing evidence recommends. The test covers every BLOCK condition in the decision policy on its own: a critical instance at each non-PASS status, an unresolved critical claim, material counterevidence, critical scope missing from the plan, and an absent required approval. A confirmed FAIL stays FAIL whatever happens later in the run (a cap, a retry, another tool's error), and the candidate is checked unchanged at the end of the run. For a small project the gate can be a written checklist walked through these cases",
       "version": 2,
       "status": "active",
-      "changed_in": "unreleased",
+      "changed_in": "0.4.0",
       "sources": [
         {
           "title": "Review findings on the framework's own pull requests",
@@ -1499,7 +1499,7 @@
       "pass_condition": "Escaped defects traced to missing/weak controls and permanent regressions; independent fix verification. Every review finding on a change, from a person or a tool, has a recorded disposition (fixed with the commit, or declined with the reason) before the change merges. At least once per release, findings since the last release are harvested and classified into failure families; any P1 finding, and any family seen twice, gets a control change, a check or a permanent regression test, or a recorded decision not to",
       "version": 2,
       "status": "active",
-      "changed_in": "unreleased",
+      "changed_in": "0.4.0",
       "sources": [
         {
           "title": "Review findings on the framework's own pull requests",
@@ -1546,7 +1546,7 @@
       "pass_condition": "The evidence manifest names exactly what ran: code, including uncommitted files (or proof that the run was hermetic); derived artifacts and their provenance; provider, deployment and model versions; runtime, prompt and tool configuration; test and scorer versions; dependencies, environment and format. Changing any of these invalidates reuse of the evidence, and mutating each one in turn proves it. The pre-release check invokes the real gate, and local and hosted results agree. Verification reads committed inputs only, follows no symbolic link (an added, removed or retargeted link is a difference), and every exemption from a check is no wider than the test that compensates for it. An output derived from other evidence (a report, a PDF) is regenerated or removed when its source changes.",
       "version": 2,
       "status": "active",
-      "changed_in": "unreleased",
+      "changed_in": "0.4.0",
       "sources": [
         {
           "title": "Review findings on the framework's own pull requests",
@@ -1762,7 +1762,7 @@
       "pass_condition": "The assessment holds up against the party being assessed. Everything that party supplies (code, comments, documents, knowledge files, the system manifest, scanner configuration, test output, pages of the running product) is untrusted input to every assessor; an AI assessor receives it marked as data, text in it addressed to assessors is reported as a finding, and an AI assessor's result never passes a control on its own. The assessed party's own scanner suppressions are not applied without review, and each one is reported. Changes to the risk tier, criticality, NOT_APPLICABLE, exclusions or selected checks made after results are known are reported as such and treated as regressions. Sign-offs, triage verdicts and accepted baselines come from someone other than the author of the assessed change, and a change cannot accept its own findings; at R3 and R4 the signer's identity is verified. Evidence is sealed by the assessment process, never by the assessed party, and at R3 and R4 release evidence is signed. A hostile test project (known evasions: suppressions, injected instructions, links to host files, forged merges, edited evidence) runs against the assessment tooling and none of them changes its verdict. A conformance statement names the tier, scope, framework and tool versions, status counts with their denominators, who assessed and how independent they were; PARTIAL, NOT_ASSESSED, BLOCKED and EXPIRED are never presented as passed.",
       "version": 1,
       "status": "active",
-      "introduced_in": "unreleased",
+      "introduced_in": "0.4.0",
       "sources": [],
       "mappings": {}
     }

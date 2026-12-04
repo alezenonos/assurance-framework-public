@@ -132,4 +132,4 @@ The fix touched the assistant and the hub's account rights. That change made the
 - The [worked records](../examples/smart-home-oven/README.md), in reading order.
 - The [agent controls](../controls/agent-controls.md#the-oven), where each control's "In the house" line comes from this story, and their [OWASP coverage appendix](../controls/agent-controls-owasp.md).
 - [Your first assessment](first-assessment.md), which walks the preheat path through the eight steps of the adoption guide.
-- The [interactive agent controls guide](https://assurance-framework-six.vercel.app/agent-controls-guide.html), where you can switch the gates off yourself.
+- The [interactive agent controls guide](https://codeassurance.dev/agent-controls-guide.html), where you can switch the gates off yourself.

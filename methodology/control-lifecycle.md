@@ -21,6 +21,8 @@ What the tables do not carry lives in [`catalogue/lifecycle.yaml`](../catalogue/
 
 **Control version.** An integer, starting at 1. Raise it in `catalogue/lifecycle.yaml`, and set `changed_in`, whenever the meaning of the pass condition changes. Tools record results, baselines and sign-offs against `ID@version`; evidence or a sign-off for an earlier version does not satisfy a later one and is reported as needing review. A wording fix keeps the version.
 
+**Release dates.** While a change is pending, write `introduced_in: unreleased` or `changed_in: unreleased`. The release that moves the changelog's Unreleased section under a version number replaces each of those with that version; the export refuses a released catalogue that still says `unreleased`, and any date that is not a release in the changelog.
+
 ## Status
 | Status | Meaning | Planned by tools |
 |---|---|---|

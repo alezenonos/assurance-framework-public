@@ -192,3 +192,22 @@ def test_lifecycle_mapping_adds_to_derived_taxonomy(tmp_path):
     life = f"controls:\n  L1-EXP-06:\n    mappings: {{{tag}: [ASI10, ASI01]}}\n"
     c = by_id(export.build(make_repo(tmp_path, {"catalogue/lifecycle.yaml": life})))["L1-EXP-06"]
     assert c["mappings"][export.AGENT_TAG_MAPPING] == ["ASI01", "ASI03", "LA", "ASI10"]
+
+
+def test_released_catalogue_has_no_unreleased_lifecycle_dates(tmp_path):
+    life = ("controls:\n  L0-SEM-01: {introduced_in: unreleased}\n"
+            "  L1-EXP-06: {version: 2, changed_in: unreleased}\n")
+    root = make_repo(tmp_path, {"catalogue/lifecycle.yaml": life})
+    with pytest.raises(export.ExportError, match="L0-SEM-01 introduced_in, L1-EXP-06 changed_in"):
+        export.build(root)  # the changelog has no pending changes: 0.3.1 shipped them
+    pending = CHANGELOG.replace("## [Unreleased]\n", "## [Unreleased]\n- New control.\n")
+    (root / "CHANGELOG.md").write_text(pending)
+    # Changes are pending, so "unreleased" is right.
+    assert export.build(root)["catalogue_version"] == "0.3.1+unreleased"
+
+
+
+def test_lifecycle_dates_must_name_a_release(tmp_path):
+    life = "controls:\n  L0-SEM-01: {introduced_in: 0.9.9}\n"
+    with pytest.raises(export.ExportError, match="L0-SEM-01 introduced_in 0.9.9"):
+        export.build(make_repo(tmp_path, {"catalogue/lifecycle.yaml": life}))

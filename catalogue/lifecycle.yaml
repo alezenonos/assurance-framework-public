@@ -16,21 +16,21 @@
 #   mappings       {taxonomy: [item IDs]}, merged into those derived from the documents
 controls:
   L1-FIT-09:
-    introduced_in: unreleased
+    introduced_in: 0.3.0
   L6-GATE-01:
     version: 2
-    changed_in: unreleased
+    changed_in: 0.4.0
     sources:
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families fail-open verdict; incomplete scope"}
   L6-ISS-03:
     version: 2
-    changed_in: unreleased
+    changed_in: 0.4.0
     sources:
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families unanswered review findings"}
   L6-EVID-05:
     version: 2
-    changed_in: unreleased
+    changed_in: 0.4.0
     sources:
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families containment bypass; stale derived output"}
   L6-AIN-14:
-    introduced_in: unreleased
+    introduced_in: 0.4.0
