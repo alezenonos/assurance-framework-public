@@ -1,0 +1,106 @@
+{
+ "checker_version": "0.3.0",
+ "run_id": "20261204T120632Z",
+ "recommendation": "BLOCK",
+ "statuses": {
+  "L0-REQ-02": "NOT_ASSESSED",
+  "L0-USE-04": "NOT_ASSESSED",
+  "L1-ARC-01": "PARTIAL",
+  "L1-BLD-02": "PARTIAL",
+  "L1-SEC-03": "PARTIAL",
+  "L1-MNT-04": "PARTIAL",
+  "L1-FIT-09": "PARTIAL",
+  "L2-ID-01": "NOT_ASSESSED",
+  "L2-NEG-05": "NOT_ASSESSED",
+  "L2-REG-06": "PARTIAL",
+  "L3-JRN-01": "NOT_ASSESSED",
+  "L5-ART-06": "NOT_ASSESSED",
+  "L5-TST-08": "NOT_ASSESSED",
+  "L6-GATE-01": "NOT_ASSESSED",
+  "L6-ISS-03": "NOT_ASSESSED"
+ },
+ "adapters": [
+  {
+   "adapter": "secrets",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "static-analysis",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "package-integrity",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "client-secrets",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "reviewer-manipulation",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "architecture",
+   "ran": true,
+   "statuses": {
+    "L1-ARC-01": "PARTIAL",
+    "L1-FIT-09": "PARTIAL",
+    "L1-MNT-04": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "build",
+   "ran": true,
+   "statuses": {
+    "L1-BLD-02": "PARTIAL"
+   }
+  },
+  {
+   "adapter": "tests",
+   "ran": true,
+   "statuses": {
+    "L2-REG-06": "PARTIAL"
+   }
+  }
+ ],
+ "findings": [
+  {
+   "id": "SAST-001",
+   "title": "eval-detected: Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input fr",
+   "control": "L1-SEC-03",
+   "severity": "P2",
+   "confidence": "low",
+   "evidence_class": "STATIC",
+   "reproduction": "semgrep --config rules.javascript.browser.security.eval-detected src/api/routes.js",
+   "expected": "No insecure pattern on a reachable path",
+   "actual": "requires login",
+   "location": "src/api/routes.js:19",
+   "artifacts": [
+    "evidence/semgrep.json sha256:3b9e68657e435472"
+   ],
+   "proposed_fix": "See rule guidance; confirm reachability before fixing",
+   "source": "static-analysis",
+   "origin": "checker",
+   "confirmed": false,
+   "triage": "",
+   "fingerprint": "3ae7cf01d69823bf500a"
+  }
+ ],
+ "check_seconds": 328.0
+}

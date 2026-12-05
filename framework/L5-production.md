@@ -33,3 +33,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L5-EXE-12](../controls/agent-controls.md#l5-exe-12-code-execution-containment) Code execution containment
 - [L5-CAS-13](../controls/agent-controls.md#l5-cas-13-cascade-containment) Cascade containment
 - [L5-KIL-14](../controls/agent-controls.md#l5-kil-14-kill-switch-rehearsed) Kill switch, rehearsed
+- [L5-ROL-15](../controls/blast-radius-controls.md#staged-release-and-automatic-rollback-l5-rol-15) Staged release and automatic rollback

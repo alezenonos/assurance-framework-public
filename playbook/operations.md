@@ -1,6 +1,6 @@
 # Operational QA
 **Purpose:** ensure the actual delivered product operates safely and sustainably. Primary layers: L5 and L6; cover installed and hosted systems.
-**Controls covered:** L5-RES-01, L5-REL-02, L5-REC-04, L5-OBS-05, L5-ART-06, L5-DIA-07, L5-CAS-13, L5-KIL-14 (see the [control map](control-map.md)).
+**Controls covered:** L5-RES-01, L5-REL-02, L5-REC-04, L5-OBS-05, L5-ART-06, L5-DIA-07, L5-CAS-13, L5-KIL-14, L5-ROL-15 (see the [control map](control-map.md)).
 **Inputs:** deployment and version set, service inventory, service level objectives (SLOs), traffic/workload, dependency SLA, recovery targets, incident owners, privacy and budgets. Agree environment and authorized actions first.
 
 | Family | Test procedure / oracle | Acceptance |

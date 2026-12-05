@@ -1,0 +1,27 @@
+# Mapped at pillar level, for the framework and for its AI and ML perspective, which covers five
+# of the six pillars (not sustainability). The pillars are design guidance, not testable
+# requirements: a mapped control gives evidence a reviewer can cite for the pillar, never a
+# finding that the pillar's principles are followed. Names only, no text reproduced.
+id: google-cloud-well-architected
+title: Google Cloud Well-Architected Framework
+edition: "Online edition, framework page updated 2026-10-13, AI and ML perspective reviewed 2026-10-29"
+status: final
+url: https://docs.cloud.google.com/architecture/framework
+licence: "Vendor documentation; names only, no text reproduced"
+grade: practitioner
+granularity: pillar
+groups:
+  - {id: framework, title: Framework pillars}
+  - {id: ai-ml, title: AI and ML perspective}
+items:
+  - {id: operational-excellence, group: framework, title: Operational excellence, controls: [L1-BLD-02, L1-CFG-05, L5-OBS-05, L5-ART-06, L5-ROL-15, L6-GATE-01, L6-DRIFT-02, L6-ISS-03]}
+  - {id: security, group: framework, title: "Security, privacy, and compliance", controls: [L0-REG-07, L1-SEC-03, L1-CFG-05, L1-PRIV-10, L5-SEC-03, L6-REG-08]}
+  - {id: reliability, group: framework, title: Reliability, controls: [L2-STATE-04, L5-RES-01, L5-REL-02, L5-REC-04, L5-ROL-15]}
+  - {id: cost-optimization, group: framework, title: Cost optimization, controls: [], note: "Cloud spend is outside the framework's evidence; the release gate's own cost is L6-EFF-06, which is not workload cost."}
+  - {id: performance-optimization, group: framework, title: Performance optimization, controls: [L5-REL-02]}
+  - {id: sustainability, group: framework, title: Sustainability, controls: [], note: "Energy and carbon use are outside the framework's evidence."}
+  - {id: ai-operational-excellence, group: ai-ml, title: Operational excellence, controls: [L4-ML-08, L4-AGT-09, L4-EVAL-10, L5-ROL-15, L6-DRIFT-02, L6-SHD-10, L6-AGR-11, L6-ENV-12, L6-INC-13]}
+  - {id: ai-security, group: ai-ml, title: Security, controls: [L1-EXP-06, L1-SUP-07, L1-COM-08, L1-PRIV-10, L2-CTX-13, L2-MSG-10, L2-OUT-12, L4-DAT-03, L4-ADV-16, L4-MEM-19, L5-ACT-09, L5-IDN-10, L5-EXE-12]}
+  - {id: ai-reliability, group: ai-ml, title: Reliability, controls: [L4-DAT-01, L4-DAT-02, L4-ML-07, L4-RET-12, L5-REL-02, L5-CAS-13, L5-KIL-14, L5-ROL-15]}
+  - {id: ai-cost-optimization, group: ai-ml, title: Cost optimization, controls: [L4-TOK-20], note: "Token and cost budgets per task type; infrastructure spend stays outside the framework's evidence."}
+  - {id: ai-performance-optimization, group: ai-ml, title: Performance optimization, controls: [L4-ML-06, L4-ML-07, L4-EVAL-10, L5-REL-02], note: "Covers model quality evaluation as well as latency."}

@@ -1,6 +1,6 @@
 # Security and privacy QA
 **Purpose:** establish that assets, identities, data and operations are protected across the actual system. Applies even to read-only agents. L0–L6. Only authorized scoped testing, synthetic canaries, no live destructive probes or disclosure.
-**Controls covered:** L1-SEC-03, L5-SEC-03, L5-TST-08, L5-ACT-09, L1-SUP-07, L5-IDN-10, L5-ILK-11, L5-EXE-12 (see the [control map](control-map.md)).
+**Controls covered:** L1-SEC-03, L1-PRIV-10, L2-CTX-13, L5-SEC-03, L5-TST-08, L5-ACT-09, L1-SUP-07, L5-IDN-10, L5-ILK-11, L5-EXE-12 (see the [control map](control-map.md)).
 **Inputs:** asset/data inventory, trust graph, threat model, permissions and roles, legal applicability, risk appetite, supported systems and test authorization.
 
 | Family | Method / oracle | Acceptance evidence |

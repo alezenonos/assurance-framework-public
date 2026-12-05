@@ -31,5 +31,12 @@ jobs:
           cache-dependency-path: requirements-dev.txt
       - name: Install dev tools
         run: pip install -r requirements-dev.txt
+      - name: Install the browser driver for the verify-page tests
+        run: scripts/setup_browser_tests.sh "$RUNNER_TEMP/browser"
       - name: Run scripts/checks.sh
         run: scripts/checks.sh
+        env:
+          # The verify-page tests run in the Chrome the runner already has, and fail rather than skip.
+          NODE_PATH: ${{ runner.temp }}/browser/node_modules
+          BROWSER_CHANNEL: chrome
+          REQUIRE_BROWSER_TESTS: "1"

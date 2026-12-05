@@ -46,6 +46,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | COM | Session composition (Rule of Two) | L1 |
 | COMP | Compositional assurance and change impact | L6 |
 | CON | Consumer compatibility of contracts | L2 |
+| CTX | Secrets kept out of model context and traces | L2 |
 | COV | Coverage (L2: test reach; L4: evidence coverage of a claim) | L2, L4 |
 | DAT | Data: freshness, consistency, provenance and rights | L4 |
 | DEC | Decision completeness | L0 |
@@ -83,6 +84,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | OBS | Observability | L5 |
 | OUT | Agent output handling | L2 |
 | POL | Policy ownership and semantic consistency | L0 |
+| PRIV | Least privilege and credential scope | L1 |
 | PRO | Protocol and terminal-state integrity | L2 |
 | REC | Recovery | L5 |
 | REG | Regulatory (L0: applicability; L6: evidence and decisions) or regression (L2: regression effectiveness) | L0, L2, L6 |
@@ -91,6 +93,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | RES | Durable safety state | L5 |
 | RET | Retrieval readiness and utility | L4 |
 | RISK | Governance of risk, ownership and exceptions | L6 |
+| ROL | Staged release and automatic rollback | L5 |
 | SCP | Scope and dependency completeness | L0 |
 | SEC | Security (L1: secure design; L5: runtime security and privacy) | L1, L5 |
 | SEM | Agreed semantics | L0 |
@@ -99,6 +102,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | STR | Risk-stratified evaluation | L4 |
 | SUP | Agentic supply chain | L1 |
 | TIER | Action tier map | L0 |
+| TOK | Token and cost envelope | L4 |
 | TRJ | Trajectory rules | L4 |
 | TRU | Trustworthy human approvals | L3 |
 | TST | Safe test execution | L5 |

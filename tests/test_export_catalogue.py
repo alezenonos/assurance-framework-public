@@ -197,6 +197,20 @@ def test_main_writes_then_check_passes_and_detects_staleness(tmp_path, capsys):
     assert export.main(["--root", str(root), "--check"]) == 1
 
 
+def test_the_release_gate_does_not_tolerate_the_pending_mark(tmp_path):
+    # A control edited and exported before its fragment was added: the export says the
+    # released version but differs from that release. Pull requests pass; a release must not.
+    root = make_repo(tmp_path)
+    assert export.main(["--root", str(root)]) == 0
+    assert export.main(["--root", str(root), "--check", "--exact"]) == 0
+    (root / "changelog.d").mkdir()
+    (root / "changelog.d" / "late.added.md").write_text("- Merged while preparing.\n")
+    assert export.main(["--root", str(root), "--check"]) == 0
+    assert export.main(["--root", str(root), "--check", "--exact"]) == 1
+    with pytest.raises(SystemExit):
+        export.main(["--root", str(root), "--exact"])
+
+
 def test_check_tolerates_only_the_pending_mark_changing_under_it(tmp_path, capsys):
     # A fragment merged by another PR (or a release merged first) flips "+unreleased" without
     # this change touching the documents: main must not go red for it.
@@ -342,6 +356,9 @@ def test_document_tag_missing_from_crosswalk_fails(tmp_path):
      "items/1: 'LLM05' is not of type 'object'"),
     (CROSSWALK, "- a\n- b\n", "top level: .* is not of type 'object'"),
     ("title: Demo standard", "title: [unclosed", "not valid YAML"),
+    # PyYAML keeps the last of two equal keys; the export refuses them instead.
+    ("title: Demo standard", "title: Demo standard\ntitle: Other", "repeated key 'title'"),
+    ("{id: C1, group: A,", "{id: C1, id: C9, group: A,", "repeated key 'id'"),
     # An unquoted comma in a flow mapping cuts a title and adds a key: refused, not dropped.
     ("title: First,", "title: First, with a comma,", "'with a comma' was unexpected"),
 ])
@@ -358,7 +375,8 @@ def test_committed_exports_cover_the_pinned_standards_and_keep_format_1():
     ids = {s["id"] for s in json.loads(texts[export.STANDARDS_OUTPUT])["standards"]}
     assert ids >= {"owasp-asvs-5.0", "nist-ssdf-1.1", "owasp-samm-2", "owasp-aisvs-1.01",
                    "eu-cra-annex-i", "owasp-llm-top10-2025", export.AGENT_TAG_MAPPING,
-                   "iso-25010-2023"}
+                   "iso-25010-2023", "aws-well-architected", "azure-well-architected",
+                   "google-cloud-well-architected"}
     # controls.json still matches the format 1 schema as released, so its readers keep working.
     released = json.loads((REPO / "tests/data/catalogue-format-1.schema.json").read_text())
     jsonschema.validate(json.loads(texts[export.OUTPUT]), released)
@@ -368,3 +386,92 @@ def test_watchlist_ids_are_unique():
     sources = yaml.safe_load((REPO / "standards/watchlist.yaml").read_text())["sources"]
     ids = [s["id"] for s in sources]
     assert len(ids) == len(set(ids))
+
+
+PACK = """pack: demo
+version: 1
+controls:
+  - id: DEMO-LOG-01
+    name: Log
+    layer: L5
+    default: C
+    pass_condition: x
+    mappings: {demo-std-1: [C2], other-std: ["9"]}
+overlays:
+  L2-ID-01: {critical: true}
+profiles:
+  gate: {select: [L0-SEM-01, DEMO-LOG-01], critical: [L2-ID-01]}
+"""
+
+
+def test_a_valid_control_pack_passes(tmp_path):
+    build(crosswalk_repo(tmp_path, **{"profiles__demo.pack.yaml": PACK}))
+
+
+@pytest.mark.parametrize("old, new, message", [
+    ("L2-ID-01: {critical", "L9-NO-01: {critical", "overlay for L9-NO-01, which is not a"),
+    ("select: [L0-SEM-01,", "select: [L0-NO-01,", "gate select names unknown.*L0-NO-01"),
+    ("critical: [L2-ID-01]", "critical: [DEMO-NO-01]", "gate critical names unknown.*DEMO-NO"),
+    ("demo-std-1: [C2]", "demo-std-1: [C7]", "maps demo-std-1 item.*C7, which its crosswalk"),
+    ("id: DEMO-LOG-01", "id: ACME-LOG-01", "must start with DEMO-"),
+    ("pack: demo", "pack: other", "pack 'other' must match the file name"),
+    ("overlays:\n", "overlays:\n  L0-SEM-01: {critical: true}\n  L0-SEM-01: {default: C}\n",
+     "repeated key 'L0-SEM-01'"),
+    ("id: DEMO-LOG-01", "id: DEMO-log 01", "id 'DEMO-log 01' must look like DEMO-AREA-01"),
+    ("  - id: DEMO-LOG-01\n", "  - title: No id\n", "id None must look like"),
+    # A malformed shape is an export error naming the file, not a traceback.
+    (PACK, "- a\n", "the pack must be a mapping"),
+    (PACK, "hello\n", "the pack must be a mapping"),
+    ("controls:\n", "controls: abc\nold_controls:\n", "controls must be a list"),
+    ("  - id: DEMO-LOG-01\n", "  - DEMO-X-01\n  - id: DEMO-LOG-01\n", "each control must be"),
+    ("mappings: {demo-std-1: [C2], other-std: [\"9\"]}", "mappings: [C2]",
+     "DEMO-LOG-01 mappings must be a mapping"),
+    ("demo-std-1: [C2]", "demo-std-1: C2", "DEMO-LOG-01 demo-std-1 mapping must be a list"),
+    ("profiles:\n  gate:", "profiles: [a]\nold:\n  gate:", "profiles must be a mapping"),
+    ("gate: {select: [L0-SEM-01, DEMO-LOG-01], critical: [L2-ID-01]}", "gate: [L0-SEM-01]",
+     "profile gate must be a mapping"),
+    ("select: [L0-SEM-01, DEMO-LOG-01]", "select: L0-SEM-01",
+     "profile gate select must be a list"),
+])
+def test_control_pack_rejects_what_the_catalogue_does_not_have(tmp_path, old, new, message):
+    text = PACK.replace(old, new, 1)
+    assert text != PACK
+    with pytest.raises(export.ExportError, match=message):
+        build(crosswalk_repo(tmp_path, **{"profiles__demo.pack.yaml": text}))
+
+
+def test_a_pack_may_overlay_its_own_control_and_a_dashed_name_drops_its_dashes(tmp_path):
+    text = (PACK.replace("pack: demo", "pack: de-mo")
+            .replace("overlays:\n", "overlays:\n  DEMO-LOG-01: {critical: true}\n"))
+    build(crosswalk_repo(tmp_path, **{"profiles__de-mo.pack.yaml": text}))
+
+
+def test_yaml_merge_keys_and_anchors_still_load():
+    text = "a: &a {x: 1, y: 1}\nb: {<<: *a, y: 2}\nc: {<<: [*a], z: 3}\nd: *a\n"
+    assert export.load_yaml(text) == yaml.safe_load(text)
+
+
+@pytest.mark.parametrize("text", [
+    "c: {<<: {x: 1, x: 2}}\n",
+    "c: {<<: [{y: 1}, {x: 1, x: 2}]}\n",
+])
+def test_a_repeated_key_inside_a_merge_source_is_refused(text):
+    with pytest.raises(yaml.YAMLError, match="repeated key 'x'"):
+        export.load_yaml(text)
+
+
+def test_a_lifecycle_file_that_is_not_a_mapping_is_an_export_error(tmp_path):
+    life = "- controls: {L0-SEM-01: {version: 8, status: deprecated}}\n"
+    with pytest.raises(export.ExportError, match="lifecycle.yaml: the file must be a mapping"):
+        build(make_repo(tmp_path, {"catalogue/lifecycle.yaml": life}))
+
+
+def test_an_unhashable_key_is_a_yaml_error():
+    with pytest.raises(yaml.YAMLError, match="unhashable key"):
+        export.load_yaml("? [a, b]\n: 1\n")
+
+
+def test_a_repeated_key_in_the_lifecycle_file_is_an_export_error(tmp_path):
+    life = "controls:\n  L1-EXP-06: {status: active}\n  L1-EXP-06: {status: active}\n"
+    with pytest.raises(export.ExportError, match="lifecycle.yaml: not valid YAML.*repeated key"):
+        build(make_repo(tmp_path, {"catalogue/lifecycle.yaml": life}))

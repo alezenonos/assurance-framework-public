@@ -84,3 +84,32 @@ def test_releasing_the_same_version_again_adds_to_its_section(tmp_path):
     assert text.count("## [0.2.0]") == 1 and "2026-12-09" not in text
     assert ("## [0.2.0] - 2026-12-04\n\n### Added\n- First.\n- Merged while preparing.\n\n"
             "### Fixed\n- An old fix.\n\n### Security\n- Safer.\n\n## [0.1.0]") in text
+
+
+def test_release_takes_only_a_x_y_z_version_and_a_real_date(tmp_path, capsys):
+    root = _repo(tmp_path, **{"a.added.md": "- New.\n"})
+    for version, date in [("v0.2.0", "2026-12-04"), ("0.2.0", "tomorrow"),
+                          ("0.2", "2026-12-04"), ("0.2.0", "2026-13-40"),
+                          ("0.2.0\n", "2026-12-04"), ("\u0660.2.0", "2026-12-04")]:
+        assert changelog.main(["release", version, date], root) == 2, (version, date)
+    assert "release X.Y.Z YYYY-MM-DD" in capsys.readouterr().err
+    assert (root / "CHANGELOG.md").read_text() == LOG
+    assert (root / "changelog.d" / "a.added.md").exists()
+
+
+def test_an_older_release_is_never_rewritten(tmp_path, capsys):
+    root = _repo(tmp_path, **{"a.added.md": "- New.\n"})
+    assert changelog.main(["release", "0.2.0", "2026-02-01"], root) == 0
+    released = (root / "CHANGELOG.md").read_text()
+    (root / "changelog.d" / "b.fixed.md").write_text("- Later.\n")
+    assert changelog.main(["release", "0.1.0", "2026-12-04"], root) == 1
+    assert "0.1.0 is already released and is not the newest section" in capsys.readouterr().err
+    assert (root / "CHANGELOG.md").read_text() == released
+    assert released.count("## [0.1.0]") == 1
+
+
+def test_a_version_older_than_the_newest_release_is_refused(tmp_path, capsys):
+    root = _repo(tmp_path, **{"a.added.md": "- New.\n"})
+    assert changelog.main(["release", "0.0.9", "2026-12-04"], root) == 1
+    assert "0.0.9 is older than the newest release 0.1.0" in capsys.readouterr().err
+    assert (root / "CHANGELOG.md").read_text() == LOG

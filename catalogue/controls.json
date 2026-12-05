@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.4.4",
+  "catalogue_version": "0.5.0",
   "generated_by": "scripts/export_catalogue.py",
   "tiers": [
     "R1",
@@ -171,6 +171,9 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "google-cloud-well-architected": [
+          "security"
+        ],
         "nist-ssdf-1.1": [
           "PO.1"
         ],
@@ -267,6 +270,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence"
+        ],
+        "azure-well-architected": [
+          "operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence"
+        ],
         "nist-ssdf-1.1": [
           "PO.3",
           "PW.6"
@@ -297,6 +309,12 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "security"
+        ],
+        "azure-well-architected": [
+          "security"
+        ],
         "eu-cra-annex-i": [
           "I.1",
           "I.2.a",
@@ -305,6 +323,9 @@
           "I.2.j",
           "II.1",
           "II.3"
+        ],
+        "google-cloud-well-architected": [
+          "security"
         ],
         "iso-25010-2023": [
           "security"
@@ -379,9 +400,21 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence",
+          "security"
+        ],
+        "azure-well-architected": [
+          "security",
+          "operational-excellence"
+        ],
         "eu-cra-annex-i": [
           "I.2.b",
           "I.2.f"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence",
+          "security"
         ],
         "nist-ssdf-1.1": [
           "PW.9"
@@ -422,8 +455,17 @@
           "ASI05",
           "LA"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
         "eu-cra-annex-i": [
           "I.2.j"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
         ],
         "owasp-aisvs-1.01": [
           "C5"
@@ -463,8 +505,17 @@
           "ASI04",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
         "eu-cra-annex-i": [
           "II.1"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
         ],
         "nist-ssdf-1.1": [
           "PW.4"
@@ -508,6 +559,15 @@
           "ASI02",
           "LA"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
+        ],
         "owasp-llm-top10-2025": [
           "LLM01"
         ],
@@ -544,6 +604,54 @@
         "owasp-samm-2": [
           "D-SA",
           "V-AA"
+        ]
+      }
+    },
+    {
+      "id": "L1-PRIV-10",
+      "name": "Least privilege and credential scope",
+      "layer": "L1",
+      "set": "blast-radius-controls",
+      "source": "controls/blast-radius-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Every identity the product and its delivery pipeline use (service accounts, CI tokens and workflow permissions, cloud roles, database roles, API and deploy keys) is listed with its owner, the rights it holds, the environments it reaches and its expiry. Each holds only the rights its recorded uses need: no wildcard action or resource without a recorded reason, no long-lived secret where the provider supports a short-lived or federated one, no identity shared across environments or between a person and a service, and none with secrets or write access reachable from untrusted input (such as a pull request from a fork). Every secret has a rotation procedure that has been run at least once. An executed check confirms that each identity on a critical path is denied an action outside its scope. For each identity, its owner has accepted a written statement of what an attacker holding it could reach.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.5.0",
+      "sources": [],
+      "mappings": {
+        "aws-well-architected": [
+          "security",
+          "ml-security",
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "security",
+          "ai-security"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.d",
+          "I.2.k"
+        ],
+        "google-cloud-well-architected": [
+          "security",
+          "ai-security"
+        ],
+        "nist-ssdf-1.1": [
+          "PO.5",
+          "PS.1"
+        ],
+        "owasp-asvs-5.0": [
+          "V13"
+        ],
+        "owasp-samm-2": [
+          "I-SD"
         ]
       }
     },
@@ -643,6 +751,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "reliability"
+        ],
+        "azure-well-architected": [
+          "reliability"
+        ],
+        "google-cloud-well-architected": [
+          "reliability"
+        ],
         "iso-25010-2023": [
           "reliability"
         ],
@@ -813,8 +930,17 @@
           "ASI07",
           "ASI08"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
         "eu-cra-annex-i": [
           "I.2.f"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
         ],
         "owasp-aisvs-1.01": [
           "C10"
@@ -877,6 +1003,15 @@
           "ASI05",
           "ASI09"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
+        ],
         "owasp-aisvs-1.01": [
           "C7"
         ],
@@ -887,6 +1022,43 @@
         "owasp-llm-top10-2025": [
           "LLM02",
           "LLM05"
+        ]
+      }
+    },
+    {
+      "id": "L2-CTX-13",
+      "name": "Secrets kept out of model context and traces",
+      "layer": "L2",
+      "set": "model-usage-controls",
+      "source": "controls/model-usage-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "No credential, key, token or session secret is placed in a model's context: not in system or user prompts, examples, retrieved documents, memory or tool results, including error messages and environment or configuration dumps a tool returns. A tool that needs a credential gets it from code outside the model; the model sees at most a handle, never the value. Tool output and retrieved content pass a redaction step in code for credential patterns before they reach the model. Prompts, completions and traces written to logs, observability tools or evaluation datasets are redacted or recorded without content, and content capture is off by default in production. For the model provider and each observability vendor, what is retained, for how long and who can read it is recorded and accepted by the owner. An executed test plants canary secrets in each source the product has (environment, configuration, a tool's error output, a retrieved document, memory) and confirms that none reaches a model request, a log, a trace or an evaluation dataset.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.5.0",
+      "sources": [],
+      "mappings": {
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
+        ],
+        "owasp-aisvs-1.01": [
+          "C12"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM02",
+          "LLM07"
         ]
       }
     },
@@ -1075,7 +1247,17 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "aws-well-architected": [
+          "ml-reliability"
+        ],
+        "azure-well-architected": [
+          "ai-reliability"
+        ],
+        "google-cloud-well-architected": [
+          "ai-reliability"
+        ]
+      }
     },
     {
       "id": "L4-DAT-02",
@@ -1095,6 +1277,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "ml-reliability"
+        ],
+        "azure-well-architected": [
+          "ai-reliability"
+        ],
+        "google-cloud-well-architected": [
+          "ai-reliability"
+        ],
         "owasp-aisvs-1.01": [
           "C1"
         ]
@@ -1118,8 +1309,17 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "ml-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
         "eu-cra-annex-i": [
           "I.2.g"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
         ],
         "owasp-aisvs-1.01": [
           "C1"
@@ -1194,7 +1394,18 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "aws-well-architected": [
+          "ml-reliability",
+          "ml-performance-efficiency"
+        ],
+        "azure-well-architected": [
+          "ai-performance-efficiency"
+        ],
+        "google-cloud-well-architected": [
+          "ai-performance-optimization"
+        ]
+      }
     },
     {
       "id": "L4-ML-07",
@@ -1214,6 +1425,18 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "ml-reliability",
+          "ml-performance-efficiency"
+        ],
+        "azure-well-architected": [
+          "ai-reliability",
+          "ai-performance-efficiency"
+        ],
+        "google-cloud-well-architected": [
+          "ai-reliability",
+          "ai-performance-optimization"
+        ],
         "owasp-aisvs-1.01": [
           "C7"
         ]
@@ -1237,6 +1460,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "ml-operational-excellence"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence"
+        ],
         "iso-25010-2023": [
           "compatibility"
         ],
@@ -1263,6 +1495,16 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "genai-operational-excellence",
+          "genai-performance-efficiency"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence"
+        ],
         "owasp-aisvs-1.01": [
           "C7"
         ],
@@ -1288,7 +1530,21 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "aws-well-architected": [
+          "ml-performance-efficiency",
+          "genai-operational-excellence",
+          "genai-performance-efficiency"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence",
+          "ai-performance-efficiency"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence",
+          "ai-performance-optimization"
+        ]
+      }
     },
     {
       "id": "L4-DER-11",
@@ -1334,6 +1590,16 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "genai-reliability",
+          "genai-performance-efficiency"
+        ],
+        "azure-well-architected": [
+          "ai-reliability"
+        ],
+        "google-cloud-well-architected": [
+          "ai-reliability"
+        ],
         "owasp-aisvs-1.01": [
           "C8"
         ],
@@ -1427,6 +1693,16 @@
           "ASI06",
           "ASI09"
         ],
+        "aws-well-architected": [
+          "ml-security",
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
+        ],
         "owasp-aisvs-1.01": [
           "C2",
           "C11"
@@ -1487,6 +1763,9 @@
       "sources": [],
       "mappings": {
         "owasp-agentic-top10-2026": [],
+        "aws-well-architected": [
+          "genai-reliability"
+        ],
         "owasp-aisvs-1.01": [
           "C11"
         ]
@@ -1514,12 +1793,54 @@
           "ASI03",
           "ASI06"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
+        ],
         "owasp-aisvs-1.01": [
           "C8"
         ],
         "owasp-llm-top10-2025": [
           "LLM04",
           "LLM08"
+        ]
+      }
+    },
+    {
+      "id": "L4-TOK-20",
+      "name": "Token and cost envelope",
+      "layer": "L4",
+      "set": "model-usage-controls",
+      "source": "controls/model-usage-controls.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Before release the owner sets, for each task type the product supports: a budget for cost per successful task and a budget for the costliest single trial, an output-token cap per model request, and quotas per end user and per tenant. A task suite drawn from the product's established tests, recorded real tasks or simulated tasks runs each task in repeated trials at the pinned model, prompt and configuration, and records per trial the outcome and the input, cached and output tokens, cost, model calls, tool calls and retries. Cost per successful task is the total cost of all trials of the task type, failed ones included, divided by the number of successful trials; a task type with no successful trial fails. The worst case is the costliest single trial, successful or not. Both are within budget and neither has risen against the last accepted baseline, unless the success rate rose too and the owner recorded the trade. A review of the same runs' traces names where the tokens went, and each waste pattern found is fixed or accepted by the owner. When the context window fills, a rule in code trims or summarises without dropping the system instructions, the current request or safety-relevant content, or the task stops with a clear outcome. An end user or tenant that reaches its quota is throttled or stopped without affecting others.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.5.0",
+      "sources": [],
+      "mappings": {
+        "aws-well-architected": [
+          "genai-cost-optimization"
+        ],
+        "azure-well-architected": [
+          "ai-cost-optimization"
+        ],
+        "google-cloud-well-architected": [
+          "ai-cost-optimization"
+        ],
+        "owasp-llm-top10-2025": [
+          "LLM10"
         ]
       }
     },
@@ -1541,8 +1862,17 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "reliability"
+        ],
+        "azure-well-architected": [
+          "reliability"
+        ],
         "eu-cra-annex-i": [
           "I.2.h"
+        ],
+        "google-cloud-well-architected": [
+          "reliability"
         ],
         "iso-25010-2023": [
           "reliability",
@@ -1568,8 +1898,27 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "reliability",
+          "performance-efficiency",
+          "ml-performance-efficiency",
+          "genai-reliability",
+          "genai-performance-efficiency"
+        ],
+        "azure-well-architected": [
+          "reliability",
+          "performance-efficiency",
+          "ai-reliability",
+          "ai-performance-efficiency"
+        ],
         "eu-cra-annex-i": [
           "I.2.h"
+        ],
+        "google-cloud-well-architected": [
+          "reliability",
+          "performance-optimization",
+          "ai-reliability",
+          "ai-performance-optimization"
         ],
         "iso-25010-2023": [
           "performance-efficiency",
@@ -1598,9 +1947,18 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "security"
+        ],
+        "azure-well-architected": [
+          "security"
+        ],
         "eu-cra-annex-i": [
           "I.2.d",
           "II.3"
+        ],
+        "google-cloud-well-architected": [
+          "security"
         ],
         "iso-25010-2023": [
           "security"
@@ -1641,8 +1999,17 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "reliability"
+        ],
+        "azure-well-architected": [
+          "reliability"
+        ],
         "eu-cra-annex-i": [
           "I.2.c"
+        ],
+        "google-cloud-well-architected": [
+          "reliability"
         ],
         "iso-25010-2023": [
           "reliability"
@@ -1673,8 +2040,17 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence"
+        ],
+        "azure-well-architected": [
+          "operational-excellence"
+        ],
         "eu-cra-annex-i": [
           "I.2.l"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence"
         ],
         "owasp-aisvs-1.01": [
           "C12"
@@ -1705,6 +2081,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence"
+        ],
+        "azure-well-architected": [
+          "operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence"
+        ],
         "iso-25010-2023": [
           "flexibility"
         ],
@@ -1776,6 +2161,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
+        ],
         "owasp-llm-top10-2025": [
           "LLM06"
         ]
@@ -1806,8 +2200,17 @@
           "ASI08",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
         "eu-cra-annex-i": [
           "I.2.d"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
         ],
         "owasp-aisvs-1.01": [
           "C5"
@@ -1874,8 +2277,17 @@
           "ASI08",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "genai-security"
+        ],
+        "azure-well-architected": [
+          "ai-security"
+        ],
         "eu-cra-annex-i": [
           "I.2.k"
+        ],
+        "google-cloud-well-architected": [
+          "ai-security"
         ],
         "owasp-aisvs-1.01": [
           "C4"
@@ -1905,8 +2317,17 @@
           "ASI08",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "genai-reliability"
+        ],
+        "azure-well-architected": [
+          "ai-reliability"
+        ],
         "eu-cra-annex-i": [
           "I.2.i"
+        ],
+        "google-cloud-well-architected": [
+          "ai-reliability"
         ],
         "owasp-aisvs-1.01": [
           "C9"
@@ -1938,11 +2359,64 @@
           "ASI04",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "genai-reliability"
+        ],
+        "azure-well-architected": [
+          "ai-reliability"
+        ],
+        "google-cloud-well-architected": [
+          "ai-reliability"
+        ],
         "iso-25010-2023": [
           "safety"
         ],
         "owasp-aisvs-1.01": [
           "C9"
+        ]
+      }
+    },
+    {
+      "id": "L5-ROL-15",
+      "name": "Staged release and automatic rollback",
+      "layer": "L5",
+      "set": "blast-radius-controls",
+      "source": "controls/blast-radius-controls.md",
+      "default": "D",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "OPTIONAL",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "A consequential release reaches users in stages (canary, percentage rollout, rings or a feature flag). Each stage has a written limit on how many users or how much traffic it exposes and a minimum time it runs. Promotion to the next stage waits for health signals whose limits were agreed before the release. When a signal crosses its limit, the release rolls back or switches off by itself, without waiting for a person. The rollback was rehearsed in the deployed environment, or a copy of it, after the last change to the release mechanism and within the last quarter, and this release used that same mechanism. Data and interface changes stay compatible across the versions running at the same time (expand, then contract); a change that cannot be undone has its owner's recorded approval and a recovery plan tested under L5-REC-04.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.5.0",
+      "sources": [],
+      "mappings": {
+        "aws-well-architected": [
+          "operational-excellence",
+          "reliability",
+          "ml-operational-excellence",
+          "ml-reliability",
+          "genai-operational-excellence",
+          "genai-reliability"
+        ],
+        "azure-well-architected": [
+          "reliability",
+          "operational-excellence",
+          "ai-reliability",
+          "ai-operational-excellence"
+        ],
+        "eu-cra-annex-i": [
+          "I.2.h"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence",
+          "reliability",
+          "ai-operational-excellence",
+          "ai-reliability"
         ]
       }
     },
@@ -1973,8 +2447,17 @@
         }
       ],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence"
+        ],
+        "azure-well-architected": [
+          "operational-excellence"
+        ],
         "eu-cra-annex-i": [
           "I.2.a"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence"
         ],
         "nist-ssdf-1.1": [
           "PO.4"
@@ -1999,9 +2482,22 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence",
+          "ml-operational-excellence",
+          "genai-operational-excellence"
+        ],
+        "azure-well-architected": [
+          "operational-excellence",
+          "ai-operational-excellence"
+        ],
         "eu-cra-annex-i": [
           "I.2.c",
           "II.2"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence",
+          "ai-operational-excellence"
         ],
         "nist-ssdf-1.1": [
           "RV.1",
@@ -2042,8 +2538,17 @@
         }
       ],
       "mappings": {
+        "aws-well-architected": [
+          "operational-excellence"
+        ],
+        "azure-well-architected": [
+          "operational-excellence"
+        ],
         "eu-cra-annex-i": [
           "II.2"
+        ],
+        "google-cloud-well-architected": [
+          "operational-excellence"
         ],
         "nist-ssdf-1.1": [
           "PW.7",
@@ -2178,6 +2683,9 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "google-cloud-well-architected": [
+          "security"
+        ],
         "owasp-samm-2": [
           "G-PC"
         ]
@@ -2243,6 +2751,15 @@
           "ASI08",
           "ASI09",
           "LA"
+        ],
+        "aws-well-architected": [
+          "genai-operational-excellence"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence"
         ]
       }
     },
@@ -2272,6 +2789,15 @@
           "ASI09",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "genai-operational-excellence"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence"
+        ],
         "owasp-samm-2": [
           "O-OM"
         ]
@@ -2300,6 +2826,16 @@
           "ASI08",
           "ASI10"
         ],
+        "aws-well-architected": [
+          "ml-operational-excellence",
+          "genai-operational-excellence"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence"
+        ],
         "owasp-aisvs-1.01": [
           "C12"
         ]
@@ -2326,6 +2862,15 @@
         "owasp-agentic-top10-2026": [
           "ASI08",
           "ASI10"
+        ],
+        "aws-well-architected": [
+          "genai-operational-excellence"
+        ],
+        "azure-well-architected": [
+          "ai-operational-excellence"
+        ],
+        "google-cloud-well-architected": [
+          "ai-operational-excellence"
         ],
         "owasp-samm-2": [
           "O-IM"

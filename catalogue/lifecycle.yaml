@@ -34,3 +34,11 @@ controls:
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families containment bypass; stale derived output"}
   L6-AIN-14:
     introduced_in: 0.4.0
+  L1-PRIV-10:
+    introduced_in: "0.5.0"
+  L5-ROL-15:
+    introduced_in: "0.5.0"
+  L2-CTX-13:
+    introduced_in: "0.5.0"
+  L4-TOK-20:
+    introduced_in: "0.5.0"

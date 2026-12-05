@@ -5,7 +5,7 @@
 **Independent, evidence-based assurance for software built by people, AI coding agents or both.**
 
 [![CI](https://github.com/alezenonos/assurance-framework-public/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alezenonos/assurance-framework-public/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Falezenonos%2Fassurance-framework-public%2Fbadges%2Fcoverage.json)](#development)
+[![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Falezenonos%2Fassurance-framework-public%2Fbadges%2Fcoverage.json)](CONTRIBUTING.md#how-ci-checks-a-change)
 [![Status: v0.4 draft](https://img.shields.io/badge/status-v0.4%20draft-orange)](ROADMAP.md)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](LICENSE-docs)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
@@ -22,12 +22,37 @@
 
 ---
 
-Green tests are not the same as a product you can trust. An AI coding agent can write the feature, its tests and a confident “done” message, all from the same misunderstanding. Passing services can fail together, and an average score can hide the one defect that matters.
+Green tests are not the same as a product you can trust. An AI coding agent can write the feature, its tests and a confident “done” message, all from the same misunderstanding.
 
-The Assurance Framework is a specification-driven, risk-based method for deciding whether software, data products and AI systems are fit to release. It looks at a product through **seven complementary layers**, from what “correct” means to how it holds up in production, challenges its own evidence, and ends in a **release decision** that states its argument, its evidence and the uncertainty that remains.
+The Assurance Framework is an open method for deciding whether software is fit to release. It checks a product from seven angles, from “what does correct mean?” to “does it hold up in production?”, and ends in a **release decision** that shows its evidence and the risk that remains.
 
-> [!NOTE]
-> **Status: v0.4 draft.** The controls are proposed, not a certification or evidence of conformance. The repository is documentation and scaffolding. Its executable code checks the documentation and pull-request descriptions and exports the controls as a versioned, machine-readable [catalogue](catalogue/controls.json) with a [JSON Schema](schemas/catalogue.schema.json). No assessment runner is published here yet; see the [roadmap](ROADMAP.md). Adopting these documents is not the same as achieving assurance.
+**It is for you if you are:**
+
+- **an engineer or QA lead** who wants a checklist of what must be proven before a release, and what counts as proof;
+- **in security** and need to show what an AI agent can never do, not only what it usually does;
+- **a leader or risk owner** who signs off releases and wants one answer: can we ship, and on what conditions?
+
+*v0.4 draft: the controls are proposed, not a certification, and no assessment runner is published yet ([status](#status)).*
+
+## Try it in five minutes
+
+| | |
+|---|---|
+| **See it** | Open the [interactive agent controls guide](https://codeassurance.dev/agent-controls-guide.html): one smart-home example, five safety gates, and how each is tested. |
+| **Check our numbers** | Recompute the published score of the [static-checks benchmark](benchmarks/static-checks/README.md) on your machine:<br>`pip install pyyaml && cd benchmarks/static-checks && python score.py check` |
+| **Read it** | [Assurance at a glance](handbook/at-a-glance.md): the whole method in five pictures, about five minutes to read. |
+
+## Start here
+
+Pick the path that fits you. Each starts with one page, then a few to go deeper.
+
+| You are… | Start with | Then |
+|---|---|---|
+| **An engineer or QA lead** | [Your first assessment](handbook/first-assessment.md): the eight steps on one small example (ten minutes) | The [technical playbook](playbook/README.md) and the [control catalogue](controls/README.md) |
+| **In security** | The [interactive agent controls guide](https://codeassurance.dev/agent-controls-guide.html) ([source](site/agent-controls-guide.html)): what an AI agent must never be able to do, and how to prove it | [Agent controls](controls/agent-controls.md) with their [OWASP mapping](controls/agent-controls-owasp.md), and the [Agent QA Protocol](methodology/agent-qa.md) |
+| **A leader or risk owner** | [Assurance at a glance](handbook/at-a-glance.md) (five minutes) | The [decision policy](methodology/decision-policy.md) and the [baseline by risk tier](methodology/baselines.md) |
+
+Prefer one story told end to end? Follow [the smart-home oven](handbook/smart-home-oven.md) through every layer to a release decision. In banking or healthcare? See the [regulated profiles](profiles/regulated/README.md). Stuck on a term? The [glossary](GLOSSARY.md) has it.
 
 ## Why it matters: the oven that heats the kitchen
 
@@ -55,16 +80,17 @@ Then the framework tests that the gates hold: each one switched off in turn, eve
 
 ## Contents
 
+- [Try it in five minutes](#try-it-in-five-minutes)
+- [Start here](#start-here)
 - [Why it matters: the oven that heats the kitchen](#why-it-matters-the-oven-that-heats-the-kitchen)
 - [Seven layers](#seven-layers)
 - [Principles that do not bend](#principles-that-do-not-bend)
 - [How an assessment runs](#how-an-assessment-runs)
-- [Start here](#start-here)
 - [Reference](#reference)
 - [Scope and positioning](#scope-and-positioning)
 - [What this framework is not](#what-this-framework-is-not)
+- [Status](#status)
 - [Contributing](#contributing)
-- [Development](#development)
 - [Licence and security](#licence-and-security)
 
 ## Seven layers
@@ -111,19 +137,6 @@ Eight steps, scaled to risk ([adoption guide](methodology/adoption.md#the-eight-
 
 The [first-assessment walkthrough](handbook/first-assessment.md) follows all eight on one synthetic example.
 
-## Start here
-
-| If you are… | Read |
-|---|---|
-| New to the framework | [Assurance at a glance](handbook/at-a-glance.md) (five minutes), then the [illustrated handbook](handbook/README.md) |
-| Running a first assessment | [Your first assessment](handbook/first-assessment.md) and the [adoption guide](methodology/adoption.md) |
-| Learning by example | [The smart-home oven, end to end](handbook/smart-home-oven.md): one product through every layer to a release decision, with its [worked records](examples/smart-home-oven/README.md) |
-| A leader or risk owner | [Decision policy](methodology/decision-policy.md), [baseline by risk tier](methodology/baselines.md) and [assurance case](ASSURANCE-CASE.md) |
-| An engineer or QA specialist | [Technical playbook](playbook/README.md) and [control catalogue](controls/README.md) |
-| Building an AI agent | [Agent controls](controls/agent-controls.md), the [Agent QA Protocol](methodology/agent-qa.md) and the [interactive guide](https://codeassurance.dev/agent-controls-guide.html) (source: [site/agent-controls-guide.html](site/agent-controls-guide.html)) |
-| Working in a regulated sector | [Regulated profiles for banking and healthcare](profiles/regulated/README.md) |
-| Looking up a term | [Glossary](GLOSSARY.md) |
-
 ## Reference
 
 | Area | Documents |
@@ -132,7 +145,7 @@ The [first-assessment walkthrough](handbook/first-assessment.md) follows all eig
 | Controls | [Control catalogue](controls/README.md) · [Agent controls](controls/agent-controls.md) · [Control map](playbook/control-map.md) |
 | Method | [Assessment and release methodology](methodology/README.md) · [Decision policy](methodology/decision-policy.md) · [Baselines](methodology/baselines.md) · [Compositional assurance](methodology/compositional-assurance.md) · [Agent QA Protocol](methodology/agent-qa.md) |
 | Practice | [Technical playbook](playbook/README.md) · [Profiles](profiles/README.md) · [Templates](templates/README.md) · [Worked examples](examples/smart-home-oven/README.md) |
-| Tooling | [Schemas](schemas/README.md) · [Harness scaffold](harness/README.md) · [Illustrative system manifest](profiles/system-manifest.example.yaml) |
+| Tooling | [Static-checks benchmark](benchmarks/static-checks/README.md) · [Schemas](schemas/README.md) · [Harness scaffold](harness/README.md) · [Illustrative system manifest](profiles/system-manifest.example.yaml) |
 | Context | [Standards and practices](standards/README.md) · [Related work](RELATED-WORK.md) · [Research agenda](RESEARCH-AGENDA.md) · [Roadmap](ROADMAP.md) |
 | For agents and auditors | [AGENTS.md](AGENTS.md) |
 
@@ -153,30 +166,14 @@ The [first-assessment walkthrough](handbook/first-assessment.md) follows all eig
 - **Not a replacement for a delivery process, security programme or quality system.** It works alongside them.
 - **Not content moderation, yet.** What an AI's output says (harmful, toxic or untrue content) is for a planned content-safety profile, not covered today.
 
+## Status
+
+> [!NOTE]
+> **v0.4 draft.** Published here: the method, 80+ controls with testable pass conditions, a machine-readable [catalogue](catalogue/controls.json) with its [JSON Schema](schemas/catalogue.schema.json), worked examples, templates and a scored benchmark. Not published yet: an assessment runner (see the [roadmap](ROADMAP.md)). The controls are proposed, not a certification, and adopting the documents is not the same as achieving assurance.
+
 ## Contributing
 
-Corrections, counter-examples and new controls are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a control and what a pull request needs, and the [Code of Conduct](CODE_OF_CONDUCT.md). Notable changes are listed in the [changelog](CHANGELOG.md); to cite the framework, use [CITATION.cff](CITATION.cff).
-
-## Development
-
-Changes arrive as small, reviewed pull requests. Every description follows [the PR template](.github/PULL_REQUEST_TEMPLATE.md), which `.github/workflows/pr-template.yml` checks, and `.github/workflows/ci.yml` runs `scripts/checks.sh` on every pull request (not again on the push to `main` a merge makes; a newer push cancels a run in progress):
-
-- **Quality:** `ruff check .`, the test suite (`python3 -m pytest` with `pytest-cov`, failing below **90% line coverage**) and `shellcheck`. On `main`, `.github/workflows/badges.yml` publishes the coverage figure behind the badge above.
-- **Documentation:** `python3 scripts/check_docs.py` checks that control IDs are unique, defined where cited and listed in the [control map](playbook/control-map.md); relative links and anchors resolve; code fences are balanced; YAML files parse; every control has one row in the [baseline by risk tier](methodology/baselines.md) and a Default of C or D, as the [decision policy](methodology/decision-policy.md#2-risk-tiers-proposed-tailoring-not-legal-classification) defines them; every control family has a row in the [glossary](GLOSSARY.md) with its layers; and a retired control ID is cited only if the glossary lists it.
-- **Extras:** each `checks.d/*.sh`, where that folder exists, for checks a fork or a downstream copy adds. `tests/test_ci_parity.py` fails if a workflow runs a check that does not go through `scripts/checks.sh`, so local CI cannot miss one.
-
-Run the same checks on a clean checkout of your commit, merged with `main` as CI will test it, and quote the line it prints in the PR description:
-
-```bash
-pip install -r requirements-dev.txt
-scripts/ci_local.sh --merge-preview
-```
-
-Local CI is the primary gate; the GitHub workflows are kept lean, and `tests/test_ci_budget.py` fails if one starts running on every push or stops cancelling superseded runs. To run local CI on every `git push` before anything reaches GitHub, opt in to the hook once per clone (`git push --no-verify` skips it for one push):
-
-```bash
-git config core.hooksPath .githooks
-```
+Corrections, counter-examples and new controls are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for how to propose a control, what a pull request needs and how CI checks it, and the [Code of Conduct](CODE_OF_CONDUCT.md). Notable changes are listed in the [changelog](CHANGELOG.md); to cite the framework, use [CITATION.cff](CITATION.cff).
 
 ## Licence and security
 

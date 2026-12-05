@@ -1,0 +1,27 @@
+# Mapped at pillar level, for the framework and for its guidance on AI workloads, which is
+# organised by the same five pillars. The pillars are design guidance reviewed with the Azure
+# Well-Architected Review, not testable requirements: a mapped control gives evidence a reviewer
+# can cite for the pillar, never an answer to a checklist item or a score. Names only, no text
+# reproduced. Azure has no sustainability pillar; its sustainable workload guidance is not mapped.
+id: azure-well-architected
+title: Azure Well-Architected Framework
+edition: "Online edition, read 2026-12-04"
+status: final
+url: https://learn.microsoft.com/azure/well-architected/
+licence: "Vendor documentation; names only, no text reproduced"
+grade: practitioner
+granularity: pillar
+groups:
+  - {id: framework, title: Framework pillars}
+  - {id: ai-workloads, title: AI workloads on Azure}
+items:
+  - {id: reliability, group: framework, title: Reliability, controls: [L2-STATE-04, L5-RES-01, L5-REL-02, L5-REC-04, L5-ROL-15]}
+  - {id: security, group: framework, title: Security, controls: [L1-SEC-03, L1-CFG-05, L1-PRIV-10, L5-SEC-03]}
+  - {id: cost-optimization, group: framework, title: Cost Optimization, controls: [], note: "Cloud spend is outside the framework's evidence; the release gate's own cost is L6-EFF-06, which is not workload cost."}
+  - {id: operational-excellence, group: framework, title: Operational Excellence, controls: [L1-BLD-02, L1-CFG-05, L5-OBS-05, L5-ART-06, L5-ROL-15, L6-GATE-01, L6-DRIFT-02, L6-ISS-03]}
+  - {id: performance-efficiency, group: framework, title: Performance Efficiency, controls: [L5-REL-02]}
+  - {id: ai-reliability, group: ai-workloads, title: Reliability, controls: [L4-DAT-01, L4-DAT-02, L4-ML-07, L4-RET-12, L5-REL-02, L5-CAS-13, L5-KIL-14, L5-ROL-15]}
+  - {id: ai-security, group: ai-workloads, title: Security, controls: [L1-EXP-06, L1-SUP-07, L1-COM-08, L1-PRIV-10, L2-CTX-13, L2-MSG-10, L2-OUT-12, L4-DAT-03, L4-ADV-16, L4-MEM-19, L5-ACT-09, L5-IDN-10, L5-EXE-12]}
+  - {id: ai-cost-optimization, group: ai-workloads, title: Cost Optimization, controls: [L4-TOK-20], note: "Token and cost budgets per task type; infrastructure spend stays outside the framework's evidence."}
+  - {id: ai-operational-excellence, group: ai-workloads, title: Operational Excellence, controls: [L4-ML-08, L4-AGT-09, L4-EVAL-10, L5-ROL-15, L6-DRIFT-02, L6-SHD-10, L6-AGR-11, L6-ENV-12, L6-INC-13]}
+  - {id: ai-performance-efficiency, group: ai-workloads, title: Performance Efficiency, controls: [L4-ML-06, L4-ML-07, L4-EVAL-10, L5-REL-02], note: "Covers model quality benchmarks as well as latency."}

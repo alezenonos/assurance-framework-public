@@ -3,13 +3,17 @@
 The page runs in a real browser (Playwright, driven from Node) with the network
 replaced: the badge, its signature and GitHub's account and signing-key lists are
 served by the test. Badges are signed here with ssh-keygen, the same tool and
-format a badge issuer uses. Skips when Node, Playwright or ssh-keygen is missing.
+format a badge issuer uses. Skips when Node, Playwright or ssh-keygen is missing,
+except where REQUIRE_BROWSER_TESTS is set (GitHub CI sets it): there a missing
+tool fails, so a change to verify.html cannot merge untested. BROWSER_CHANNEL
+(for example "chrome") launches an installed browser instead of Playwright's own.
 """
 
 from __future__ import annotations
 
 import base64
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -22,15 +26,20 @@ PAGE = Path(__file__).resolve().parent.parent / "site" / "verify.html"
 CLAIM_URL = "https://raw.githubusercontent.com/octo-cat/app/badges/badge.json"
 API = "https://api.github.com/users/octo-cat"
 KEYS_URL = API + "/ssh_signing_keys"
+RAW = "https://raw.githubusercontent.com"
+NO_DATES = "the badge has no valid issue and expiry dates"
 
 HARNESS = r"""
-const { chromium } = require('playwright');
+let pw;
+try { pw = require('playwright'); } catch (e) { pw = require('playwright-core'); }
+const { chromium } = pw;
 const [page_url, routes_file, fill_file] = process.argv.slice(2);
 const fs = require('fs');
 const routes = JSON.parse(fs.readFileSync(routes_file, 'utf8'));
 const fill = JSON.parse(fs.readFileSync(fill_file, 'utf8'));
 (async () => {
-  const browser = await chromium.launch();
+  const browser = await chromium.launch(
+    process.env.BROWSER_CHANNEL ? { channel: process.env.BROWSER_CHANNEL } : {});
   const page = await browser.newPage();
   const cors = { 'access-control-allow-origin': '*' };
   await page.route(/^https:\/\//, (route) => {
@@ -67,14 +76,18 @@ const fill = JSON.parse(fs.readFileSync(fill_file, 'utf8'));
 def _playwright() -> bool:
     if not shutil.which("node"):
         return False
-    probe = ["node", "-e", "require.resolve('playwright')"]
-    return subprocess.run(probe, capture_output=True).returncode == 0
+    for module in ("playwright", "playwright-core"):
+        probe = ["node", "-e", f"require.resolve('{module}')"]
+        if subprocess.run(probe, capture_output=True).returncode == 0:
+            return True
+    return False
 
 
-pytestmark = pytest.mark.skipif(
-    not (_playwright() and shutil.which("ssh-keygen")),
-    reason="needs node with playwright, and ssh-keygen",
-)
+READY = _playwright() and bool(shutil.which("ssh-keygen"))
+WHY = "needs node with playwright (or playwright-core), and ssh-keygen"
+if not READY and os.environ.get("REQUIRE_BROWSER_TESTS"):
+    raise RuntimeError(f"REQUIRE_BROWSER_TESTS is set, but the verify-page tests cannot run: {WHY}")
+pytestmark = pytest.mark.skipif(not READY, reason=WHY)
 
 
 @pytest.fixture(scope="module")
@@ -210,6 +223,10 @@ def test_an_expired_badge_says_so(tmp_path, keys):
         ({"issued_at": "+2d", "expires_at": "+20d"}, "the badge is dated in the future"),
         ({"expires_at": "2027-01-01T00:00:00"}, "the badge has no valid issue and expiry dates"),
         ({"expires_at": 1893456000}, "the badge has no valid issue and expiry dates"),
+        # A date of the right shape that is not a real moment must not read as "never expires".
+        ({"issued_at": "2025-01-01T00:00:00Z", "expires_at": "2025-06-30T23:59:60Z"}, NO_DATES),
+        ({"issued_at": "2026-13-01T00:00:00Z", "expires_at": "2099-01-01T00:00:00Z"}, NO_DATES),
+        ({"expires_at": "2099-02-30T00:00:00Z"}, NO_DATES),
         ({"recommendation": None}, "the badge does not name a product, a commit"),
         ({"evidence": {}}, "the badge does not name a product, a commit"),
         ({"schema": 2}, "this is not an assurance badge this page understands"),
@@ -242,6 +259,25 @@ def test_a_badge_published_by_another_account_is_flagged(tmp_path, keys):
     assert out["state"] == "result stale" and "published in acme/bank" in out["problems"][0]
 
 
+def test_an_expected_signer_named_by_the_link_does_not_silence_the_flag(tmp_path, keys):
+    """Whoever writes the badge link also writes its `issuer`, so it cannot vouch for itself."""
+    body, sig, pub = _signed(tmp_path, keys)
+    url = "https://raw.githubusercontent.com/acme/bank/main/badge.json"
+    extra = {url: [200, body.decode()], url + ".sig": [200, sig]}
+    out = _check(tmp_path, body, sig, [pub], url=url, extra=extra, hash_="&issuer=octo-cat")
+    assert out["state"] == "result stale" and "published in acme/bank" in out["problems"][0]
+    assert "not typed by you" in out["problems"][0]
+
+
+def test_an_expected_signer_the_reader_typed_settles_who_vouches(tmp_path, keys):
+    body, sig, pub = _signed(tmp_path, keys)
+    url = "https://raw.githubusercontent.com/acme/bank/main/badge.json"
+    extra = {url: [200, body.decode()], url + ".sig": [200, sig]}
+    fill = {"url": url, "issuer": "octo-cat"}
+    out = _check(tmp_path, body, sig, [pub], extra=extra, fill=fill)
+    assert out["state"] == "result ok" and out["problems"] == []
+
+
 def test_the_expected_signer_must_match(tmp_path, keys):
     body, sig, pub = _signed(tmp_path, keys)
     out = _check(tmp_path, body, sig, [pub], hash_="&issuer=acme")
@@ -272,3 +308,20 @@ def test_rate_limits_and_bad_addresses_are_explained(tmp_path, keys):
     assert out["problems"] == ["this page reads badges published on raw.githubusercontent.com"]
     out = _check(tmp_path, body, sig, [pub], extra={CLAIM_URL: [200, "[1]"]})
     assert out["problems"] == ["the badge file is not a badge"]
+    out = _check(tmp_path, body, sig, [pub], extra={KEYS_URL: [200, '{"message": "x"}']})
+    assert out["problems"] == ["GitHub did not send a list of signing keys for @octo-cat"]
+
+
+@pytest.mark.parametrize(
+    "url,problem",
+    [
+        (RAW.replace(".com", ".com:8443") + "/o/r/b/badge.json", "this page reads badges"),
+        (RAW.replace("//", "//u:p" + "@") + "/o/r/b/badge.json", "this page reads badges"),
+        (RAW + "/o_x/r/b/badge.json", "the address does not name"),
+        (RAW + "/o/r%20x/b/badge.json", "the address does not name"),
+    ],
+)
+def test_an_address_github_would_not_serve_is_refused(tmp_path, keys, url, problem):
+    body, sig, pub = _signed(tmp_path, keys)
+    out = _check(tmp_path, body, sig, [pub], url=url)
+    assert out["title"] == "Could not check this badge" and out["problems"][0].startswith(problem)

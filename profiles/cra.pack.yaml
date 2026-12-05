@@ -1,0 +1,126 @@
+# CRA readiness: the main obligations of the EU Cyber Resilience Act, Regulation (EU) 2024/2847, that
+# the framework's controls do not already test directly, as a control pack. Candidate, not adopted.
+# The format is the reference tooling's control-pack format; this repository has no schema for it yet.
+# A project opts in with, in assurance.yaml:
+#   control_packs: [<path to this file>]   # adds the controls and applies the overlays
+#   profile: cra/readiness                 # also selects the profile's controls
+# It is a readiness aid, not a conformity assessment and not legal advice. Whether the CRA applies,
+# the product's class and the manufacturer's role are decided by qualified owners (L0-REG-07, made
+# REQUIRED and critical here). Reporting under Article 14 has applied since 11 September 2026,
+# including to products already on the market. Controls for Annex I requirements map themselves to
+# those items (catalogue/crosswalks/eu-cra-annex-i.yaml), so coverage by standard counts them; the
+# controls for Articles 13, 14, 28 and 31 name the articles instead, which have no crosswalk.
+pack: cra
+version: 1
+controls:
+  - id: CRA-RISK-01
+    name: Cybersecurity risk assessment for the product
+    layer: L1
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when a documented cybersecurity risk assessment for the product (Article 13) states the
+      intended purpose and foreseeable use, the operational environment and the assets to protect,
+      says how each Annex I Part I requirement applies or why it does not, says how the Part II
+      vulnerability-handling requirements are met (Article 13(3)), and was reviewed at least once in the
+      last 12 months and after each significant change to the product.
+    mappings: {eu-cra-annex-i: [I.1]}
+  - id: CRA-SBOM-02
+    name: Software bill of materials for each release
+    layer: L1
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when every release has a software bill of materials in a commonly used machine-readable
+      format covering at least the top-level dependencies, generated from the released artefact and
+      kept with it (Annex I Part II (1)).
+    mappings: {eu-cra-annex-i: [II.1]}
+  - id: CRA-CVD-03
+    name: Coordinated vulnerability disclosure policy and contact
+    layer: L6
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when a coordinated vulnerability disclosure policy is published and followed, a contact
+      address for reporting vulnerabilities is published, and a report sent to it reaches a named owner
+      within the policy's stated time (Annex I Part II (5) and (6)).
+    mappings: {eu-cra-annex-i: [II.5, II.6]}
+  - id: CRA-ADV-04
+    name: Advisories for fixed vulnerabilities
+    layer: L6
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when each security update that fixes a vulnerability is published with an advisory that
+      describes the vulnerability, its impact and severity, the affected versions and how to remediate.
+      Publication may be delayed only where the security risk of publishing is recorded as outweighing
+      its benefit, and only until users have been able to apply the update (Annex I Part II (4) and (8)).
+    mappings: {eu-cra-annex-i: [II.4, II.8]}
+  - id: CRA-UPD-05
+    name: Secure update distribution
+    layer: L5
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when updates are distributed through a mechanism that verifies their integrity and origin
+      before install, and a tampered or downgraded update is rejected in a test; where applicable,
+      automatic security updates are on by default with a clear way to opt out, users are told when an
+      update is available and can postpone it (Annex I Part I (2)(c)); security updates can be shipped
+      separately from feature updates (Part II (2)); and they are free of charge, unless agreed otherwise
+      for a tailor-made product with a business user, with users told how to get them (Part II (7), (8)).
+    mappings: {eu-cra-annex-i: [I.2.c, II.2, II.7, II.8]}
+  - id: CRA-REP-06
+    name: Article 14 reporting readiness
+    layer: L6
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when a named owner and a deputy can submit, through the single reporting platform and so
+      simultaneously to the CSIRT designated as coordinator for the main establishment and to ENISA
+      (Article 14(1) and (3)), an early warning within 24 hours of
+      becoming aware of an actively exploited vulnerability or a severe incident, a notification within
+      72 hours, and a final report no later than 14 days after a corrective or mitigating measure is available (for a
+      vulnerability) or within one month of the notification (for an incident); rehearsals on
+      synthetic cases, one where a mitigation is available before the fix, met these times; and affected users are told what to do.
+    mappings: {eu-cra-articles: ["14"]}
+  - id: CRA-SUP-07
+    name: Declared support period
+    layer: L6
+    default: C
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when the support period reflects how long the product is expected to be in use and is at
+      least five years unless that use is expected to be shorter (Article 13(8)), its end date (at least
+      month and year) is stated clearly where the product is bought (Article 13(19)), and the release
+      process keeps providing security updates until it ends.
+    mappings: {eu-cra-articles: ["13"]}
+  - id: CRA-DEL-08
+    name: Secure removal and transfer of user data and settings
+    layer: L2
+    default: D
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when a user can permanently remove all their data and settings, a test shows none remain
+      afterwards in storage or caches, backups holding them are deleted or made unreadable within a
+      stated period that is documented and tested, and where data can be
+      transferred to another product or system the transfer is protected (Annex I Part I (2)(m)).
+    mappings: {eu-cra-annex-i: [I.2.m]}
+  - id: CRA-DOC-09
+    name: Technical documentation and declaration of conformity
+    layer: L6
+    default: D
+    tiers: {R1: REQUIRED, R2: REQUIRED, R3: REQUIRED, R4: REQUIRED}
+    pass_condition: >-
+      Passes when the technical documentation (Annex VII) and the EU declaration of conformity exist for
+      the release, name the conformity assessment procedure used for the product's class, and match the
+      released version; user information and instructions (Annex II) are published with it.
+    mappings: {eu-cra-articles: ["28", "31"]}
+overlays:
+  L0-REG-07: {tiers: {R1: REQUIRED, R2: REQUIRED}, critical: true}
+  L1-SEC-03: {critical: true}
+  L6-DRIFT-02: {tiers: {R1: REQUIRED, R2: REQUIRED}}
+  L6-RISK-04: {tiers: {R1: REQUIRED, R2: REQUIRED}}
+profiles:
+  readiness:
+    select: [L6-REG-08, L5-SEC-03, L1-CFG-05]
+    critical: [CRA-REP-06, CRA-CVD-03]

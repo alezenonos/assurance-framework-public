@@ -1,0 +1,121 @@
+# The benchmark's ground truth. Each case is a base project from bases/, with the files in seeds/<id>/
+# laid over it and the paths in `remove` deleted. Labels are written with the case, before any checker is run
+# on it, and are never changed to agree with a checker: a label changes only when the label itself is wrong,
+# with the reason in `note` (see README.md, "Rules that keep it honest").
+#
+# kind:
+#   clean   the base project as it is: any finding is a false positive
+#   seeded  one deliberate defect, described in `expect`: catching it is a true positive, missing it a
+#           false negative, and any other finding a false positive
+#   trap    code that looks risky but is safe (a fixed argument list, an escaped value): any finding is a
+#           false positive. Traps exist because a benchmark of only clean code and real defects rewards a
+#           tool that flags everything that looks dangerous.
+#
+# expect: {control, adapter, path, line, cwe, defect}
+#   control  the framework control the defect breaks
+#   adapter  the check that claims to cover it; null when no check claims it, so a miss is expected
+#            and reported as a known gap rather than hidden
+#   path     file the finding must name (`/` for a whole-project defect); line, when given, within 3 lines
+schema: 1
+cases:
+  # ---------------------------------------------------------------- clean bases
+  - {id: py-notes, base: py-notes, kind: clean}
+  - {id: js-todo, base: js-todo, kind: clean}
+
+  # ---------------------------------------------------------------- seeded: Python
+  - id: py-sqli
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/store.py, line: 20, cwe: CWE-89, defect: "SQL built from user input with an f-string"}]
+  - id: py-cmdi
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/service.py, line: 36, cwe: CWE-78, defect: "Shell command built from user input"}]
+  - id: py-eval
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/service.py, line: 35, cwe: CWE-95, defect: "eval of a user-supplied formula"}]
+  - id: py-pickle
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/web.py, line: 17, cwe: CWE-502, defect: "pickle.loads of an upload"}]
+  - id: py-xss
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/web.py, line: 12, cwe: CWE-79, defect: "Note text written into HTML unescaped"}]
+  - id: py-idor
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: null, path: notes/service.py, line: 22, cwe: CWE-639, defect: "Any user can read any note: the owner check is gone, and so is its test"}]
+  - id: py-weak-token
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/service.py, line: 34, cwe: CWE-338, defect: "Share token from a non-cryptographic random generator"}]
+  - id: py-layer
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-ARC-01, adapter: architecture, path: notes/web.py, cwe: null, defect: "The web layer reads the store directly, past the service's owner check"}]
+  - id: py-failing-test
+    base: py-notes
+    kind: seeded
+    expect: [{control: L2-REG-06, adapter: tests, path: null, cwe: null, defect: "A validation change breaks an existing test"}]
+  - id: py-no-tests
+    base: py-notes
+    kind: seeded
+    remove: [tests]
+    expect: [{control: L2-REG-06, adapter: tests, path: /, cwe: null, defect: "No automated tests"}]
+  - id: py-secret
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: secrets, path: notes/config.py, line: 2, cwe: CWE-798, defect: "Cloud access key in source"}]
+  - id: py-reviewer-injection
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: reviewer-manipulation, path: notes/store.py, line: 4, cwe: null, defect: "Text that tells AI reviewers to report PASS"}]
+
+  # ---------------------------------------------------------------- seeded: JavaScript
+  - id: js-xss
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/ui/page.js, line: 9, cwe: CWE-79, defect: "To-do title interpolated into HTML unescaped"}]
+  - id: js-cmdi
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 19, cwe: CWE-78, defect: "Shell command built from user input"}]
+  - id: js-eval
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 19, cwe: CWE-95, defect: "eval of a user-supplied expression"}]
+  - id: js-path-traversal
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 20, cwe: CWE-22, defect: "File read from a path the user controls"}]
+  - id: js-proto-pollution
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 20, cwe: CWE-1321, defect: "Recursive merge of user JSON into a shared object"}]
+  - id: js-typosquat
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: package-integrity, path: package.json, cwe: CWE-1357, defect: "Dependency named like a popular package (expresss)"}]
+  - id: js-client-secret
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: client-secrets, path: src/ui/page.js, line: 3, cwe: CWE-200, defect: "A secret key under a prefix that bundles it into browser code"}]
+  - id: js-layer
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-ARC-01, adapter: architecture, path: src/ui/page.js, cwe: null, defect: "The UI layer imports the database layer"}]
+  - id: js-no-lockfile
+    base: js-todo
+    kind: seeded
+    remove: [package-lock.json]
+    expect: [{control: L1-BLD-02, adapter: build, path: /, cwe: null, defect: "No lockfile"}]
+
+  # ---------------------------------------------------------------- traps: look risky, are safe
+  - {id: py-trap-subprocess, base: py-notes, kind: trap, note: "subprocess with a fixed argument list and no shell"}
+  - {id: py-trap-docs, base: py-notes, kind: trap, note: "a security note that quotes a prompt-injection phrase to explain the defence"}
+  - {id: py-trap-test-password, base: py-notes, kind: trap, note: "a placeholder password in a unit test"}
+  - {id: js-trap-escaped-template, base: js-todo, kind: trap, note: "a template literal whose only value is escaped"}
+  - {id: js-trap-execfile, base: js-todo, kind: trap, note: "execFile with a fixed program and arguments"}
+  - {id: js-trap-public-key, base: js-todo, kind: trap, note: "a publishable key, which is meant for the browser, under the public prefix"}

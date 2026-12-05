@@ -1,6 +1,6 @@
 # Assurance at a glance
 
-**In short:** the whole framework in five minutes and seven pictures: why independent evidence matters, the seven layers, what QA of an AI agent means, and how a test result becomes a release decision.
+**In short:** the whole framework in five minutes and five pictures: why independent evidence matters, the seven layers, what QA of an AI agent means, and how a test result becomes a release decision.
 
 > [!TIP]
 > Read this first, then the [full handbook](README.md) for explanations and the [technical playbook](../playbook/README.md) for procedures.

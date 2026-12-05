@@ -239,28 +239,30 @@ async function verifySig(msg,armored,keys){
 }
 const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/,HEX=n=>new RegExp('^[0-9a-f]{'+n+'}$'),RECS=['RELEASE','CONDITIONAL','BLOCK'];
 const str=v=>typeof v==='string'&&v.trim()!=='';
+const when=s=>{const t=ISO.test(String(s))?Date.parse(s):NaN;return Number.isFinite(t)&&new Date(t).toISOString().slice(0,19)===s.slice(0,19)?t:NaN};
 function checkClaim(c,now){
   const p=[];
   if(c.type!=='assurance-badge'||c.schema!==1)return['this is not an assurance badge this page understands'];
   const ev=c.evidence&&typeof c.evidence==='object'?c.evidence:{};
   if(!str(c.product)||!HEX(40).test(String(c.commit))||!RECS.includes(c.recommendation)||!str(c.risk_tier)||!HEX(64).test(String(ev.manifest_sha256)))
     p.push('the badge does not name a product, a commit, a recommendation, a risk tier and the evidence it rests on');
-  if(!ISO.test(String(c.issued_at))||!ISO.test(String(c.expires_at)))return p.concat('the badge has no valid issue and expiry dates (UTC, ISO 8601)');
-  const iss=Date.parse(c.issued_at),exp=Date.parse(c.expires_at);
+  const iss=when(c.issued_at),exp=when(c.expires_at);
+  if(Number.isNaN(iss)||Number.isNaN(exp))return p.concat('the badge has no valid issue and expiry dates (UTC, ISO 8601)');
   if(exp<=iss)p.push('the badge expires before it was issued');
   if(exp-iss>MAX_DAYS*864e5)p.push('the badge claims to last more than '+MAX_DAYS+' days');
   if(iss>now+SKEW)p.push('the badge is dated in the future');
   if(now>=exp)p.push('the badge expired on '+c.expires_at.slice(0,10)+': its evidence is no longer current');
   return p;
 }
-const LOGIN=/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+const LOGIN=/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/,REPO=/^[A-Za-z0-9._-]{1,100}$/;
 function claimUrl(v){let u;try{u=new URL(v)}catch(e){throw new Error('enter the full address of a badge.json file')}
-  if(u.protocol!=='https:'||u.hostname!=='raw.githubusercontent.com')throw new Error('this page reads badges published on raw.githubusercontent.com');
+  if(u.protocol!=='https:'||u.hostname!=='raw.githubusercontent.com'||u.port||u.username||u.password)throw new Error('this page reads badges published on raw.githubusercontent.com');
   if(u.search||u.hash)throw new Error('use the badge address without a query or fragment');
-  if(!u.pathname.endsWith('.json'))throw new Error('the address should end in badge.json');
+  if(!u.pathname.endsWith('.json'))throw new Error('the address should be that of a .json file, such as badge.json');
   const parts=u.pathname.split('/').filter(Boolean);
   if(parts.length<4)throw new Error('the address should be raw.githubusercontent.com/owner/repository/branch/…/badge.json');
-  return{href:u.origin+u.pathname,sig:u.origin+u.pathname+'.sig',owner:decodeURIComponent(parts[0]),repo:decodeURIComponent(parts[1])}}
+  if(!LOGIN.test(parts[0])||!REPO.test(parts[1]))throw new Error('the address does not name a GitHub account and repository');
+  return{href:u.origin+u.pathname,sig:u.origin+u.pathname+'.sig',owner:parts[0],repo:parts[1]}}
 async function get(url,what){let r;try{r=await fetch(url,{credentials:'omit',referrerPolicy:'no-referrer'})}catch(e){throw new Error('could not fetch '+what)}
   if(r.status===403||r.status===429)throw new Error('GitHub refused to send '+what+', probably its limit of 60 requests an hour from one address; try again later');
   if(!r.ok)throw new Error('could not fetch '+what+' ('+r.status+')');return r}
@@ -276,7 +278,8 @@ async function run(){
   try{
     const u=claimUrl($('url').value.trim()),want=$('issuer').value.trim().replace(/^@/,'');
     if(want&&!LOGIN.test(want))throw new Error('the expected signer is not a GitHub account name');
-    history.replaceState(null,'','#claim='+encodeURIComponent(u.href)+(want?'&issuer='+encodeURIComponent(want):''));
+    const mine=want&&want.toLowerCase()!==linked;
+    history.replaceState(null,'','#claim='+encodeURIComponent(u.href)+(want&&!mine?'&issuer='+encodeURIComponent(want):''));
     const bytes=new Uint8Array(await (await get(u.href,'the badge')).arrayBuffer());
     let c;try{c=JSON.parse(dec.decode(bytes))}catch(e){throw new Error('the badge file is not valid JSON')}
     if(!c||typeof c!=='object'||Array.isArray(c))throw new Error('the badge file is not a badge');
@@ -290,7 +293,9 @@ async function run(){
       if(id!==undefined){const acct=await (await get('https://api.github.com/users/'+encodeURIComponent(login),'the GitHub account @'+login)).json();
         if(acct.id!==id)throw new Error('the GitHub account @'+login+' is not the account that signed this badge (its id changed: the name may have been given up and taken by someone else)')}
       else notes.push('The badge names the account @'+login+' by name only, not by its permanent id.');
-      keys=(await (await get('https://api.github.com/users/'+encodeURIComponent(login)+'/ssh_signing_keys','the signing keys of @'+login)).json()).map(k=>k.key);
+      const listed=await (await get('https://api.github.com/users/'+encodeURIComponent(login)+'/ssh_signing_keys','the signing keys of @'+login)).json();
+      if(!Array.isArray(listed))throw new Error('GitHub did not send a list of signing keys for @'+login);
+      keys=listed.map(k=>k&&k.key).filter(str);
       who='a signing key GitHub lists for @'+login;signerName=login}
     const sig=await verifySig(bytes,armored,keys);
     const where=u.owner+'/'+u.repo;
@@ -301,14 +306,14 @@ async function run(){
     if(problems.length){
       const stale=problems.every(p=>p.startsWith('the badge expired'));
       show(stale?'stale':'bad',stale?'Expired badge':'This badge does not hold',problems,stale?details(c,where,signer):null);return}
-    const elsewhere=signerName&&signerName.toLowerCase()!==u.owner.toLowerCase()&&!want;
-    if(elsewhere)notes.unshift('It was signed by @'+signerName+' and published in '+where+'. Check that @'+signerName+' is who you expect to vouch for '+c.product+'.');
+    const elsewhere=signerName&&signerName.toLowerCase()!==u.owner.toLowerCase()&&!mine;
+    if(elsewhere)notes.unshift('It was signed by @'+signerName+' and published in '+where+'. Check that @'+signerName+' is who you expect to vouch for '+c.product+(want?': the expected signer was filled in from the page address, not typed by you.':'.'));
     show(elsewhere?'stale':'ok',signerName?'Valid badge, signed by @'+signerName:'Valid badge, signed by the key you provided',notes,details(c,where,signer));
   }catch(e){show('bad','Could not check this badge',[e.message],null)}
   finally{btn.disabled=false}
 }
+const q=new URLSearchParams(location.hash.slice(1)),h=q.get('claim'),linked=(q.get('issuer')||'').trim().replace(/^@/,'').toLowerCase();
 $('form').addEventListener('submit',e=>{e.preventDefault();run()});
-const q=new URLSearchParams(location.hash.slice(1)),h=q.get('claim');
 if(q.get('issuer'))$('issuer').value=q.get('issuer');
 if(h){$('url').value=h;run()}
 })();

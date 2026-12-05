@@ -1,0 +1,8 @@
+{
+  "name": "js-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Benchmark corpus project: a small to-do service",
+  "scripts": {"test": "node --test test/todo.test.js"},
+  "dependencies": {"expresss": "^4.18.2"}
+}

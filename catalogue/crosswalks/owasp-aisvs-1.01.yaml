@@ -19,4 +19,4 @@ items:
   - {id: C9, title: Orchestration and Agentic Security, controls: [L0-TIER-08, L2-INT-09, L4-TRJ-17, L5-CAS-13, L5-KIL-14]}
   - {id: C10, title: Model Context Protocol (MCP) Security, controls: [L1-SUP-07, L2-MSG-10]}
   - {id: C11, title: Adversarial Robustness, controls: [L4-ADV-16, L4-STR-18]}
-  - {id: C12, title: "Monitoring, Logging and Anomaly Detection", controls: [L5-OBS-05, L6-AUD-09, L6-ENV-12]}
+  - {id: C12, title: "Monitoring, Logging and Anomaly Detection", controls: [L2-CTX-13, L5-OBS-05, L6-AUD-09, L6-ENV-12]}

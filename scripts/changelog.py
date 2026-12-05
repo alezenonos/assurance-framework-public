@@ -15,6 +15,7 @@ changed, deprecated, removed, fixed or security. New files never conflict.
 
 from __future__ import annotations
 
+import datetime as dt
 import re
 import sys
 from pathlib import Path
@@ -124,6 +125,41 @@ def release(root: Path, version: str, date: str, tool: str) -> None:
         frag.unlink()
 
 
+VERSION = re.compile(r"[0-9]+\.[0-9]+\.[0-9]+")
+HEADING = re.compile(r"^## \[([0-9]+\.[0-9]+\.[0-9]+)\]", re.MULTILINE)
+
+
+def _key(version: str) -> tuple[int, ...]:
+    return tuple(int(part) for part in version.split("."))
+
+
+def release_problem(root: Path, version: str, date: str) -> str | None:
+    """Why ``release VERSION DATE`` must not run, or None.
+
+    The version must be X.Y.Z (the catalogue export reads only such headings) and not older
+    than the newest release, and the date a real YYYY-MM-DD. A version that is already
+    released may be released again only while it is the newest section, to fold in a
+    fragment merged during its preparation; adding to an older section would rewrite a
+    published release.
+    """
+    try:
+        valid_date = (re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", date)
+                      and dt.date.fromisoformat(date))
+    except ValueError:
+        valid_date = False
+    if not VERSION.fullmatch(version) or not valid_date:
+        return f"usage: release X.Y.Z YYYY-MM-DD, not {version!r} {date!r}"
+    _, _, rest = _split((root / "CHANGELOG.md").read_text(encoding="utf-8"))
+    if f"\n## [{version}]" in f"\n{rest}" and not rest.startswith(f"## [{version}]"):
+        return f"{version} is already released and is not the newest section; release a new version"
+    newest = HEADING.search(rest)
+    if newest and _key(version) < _key(newest.group(1)):
+        return f"{version} is older than the newest release {newest.group(1)}"
+    if not preview(root).strip():
+        return "nothing to release"
+    return None
+
+
 def main(argv: list[str], root: Path = ROOT) -> int:
     """Run one command; 0 on success, 1 when it fails, 2 for a usage error."""
     command, args = (argv[0], argv[1:]) if argv else ("", [])
@@ -139,9 +175,11 @@ def main(argv: list[str], root: Path = ROOT) -> int:
     if command == "check" or errors:
         print(f"changelog: {len(fragments(root))} fragment(s), {'FAIL' if errors else 'PASS'}")
         return 1 if errors else 0
-    if not preview(root).strip():
-        print("changelog: nothing to release", file=sys.stderr)
-        return 1
+    version, date = args
+    problem = release_problem(root, version, date)
+    if problem:
+        print(f"changelog: {problem}", file=sys.stderr)
+        return 2 if problem.startswith("usage") else 1
     release(root, *args, tool=Path(__file__).resolve().relative_to(ROOT).as_posix())
     return 0
 

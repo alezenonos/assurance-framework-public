@@ -1,0 +1,15 @@
+{
+ "corpus_sha256": "6dbd07c6254c14ae7d75d85a468473d91b2257d9f4ae3d9d5ca32d6da06df170",
+ "environment": {
+  "checker_version": "0.3.0",
+  "checker_commit": "71c3db90f3b0e0d218821e38da5440575521f04a",
+  "semgrep_rules": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "semgrep": "1.188.0",
+  "gitleaks": "8.21.2",
+  "lizard": "1.26.1",
+  "node": "v22.23.5",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "parallel_cases": 6
+ }
+}

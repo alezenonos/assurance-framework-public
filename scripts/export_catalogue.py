@@ -59,10 +59,55 @@ LIFECYCLE_FIELDS = {"version", "status", "introduced_in", "changed_in", "superse
 RELEASE_RE = re.compile(r"^## \[(\d+\.\d+\.\d+)\]")
 AGENT_TAG_MAPPING = "owasp-agentic-top10-2026"
 CROSSWALKS = "catalogue/crosswalks"
+PROFILES = "profiles"
 
 
 class ExportError(ValueError):
     """The documents cannot be exported as a valid catalogue."""
+
+
+class _UniqueKeyLoader(yaml.SafeLoader):
+    """A safe loader that refuses a mapping with the same key twice (PyYAML keeps the last)."""
+
+
+MERGE_TAG = "tag:yaml.org,2002:merge"
+
+
+def _refuse_repeats(loader: _UniqueKeyLoader, node: yaml.MappingNode, deep: bool) -> None:
+    """Fail when a mapping, or a mapping it merges in (<<), names the same key twice."""
+    seen = set()
+    for key_node, value_node in node.value:
+        if key_node.tag == MERGE_TAG:
+            # construct_mapping flattens a merge source without calling this constructor, so
+            # check it here; an explicit key may still override a merged one.
+            many = isinstance(value_node, yaml.SequenceNode)
+            sources = value_node.value if many else [value_node]
+            for source in sources:
+                if isinstance(source, yaml.MappingNode):
+                    _refuse_repeats(loader, source, deep)
+            continue
+        key = loader.construct_object(key_node, deep=deep)
+        try:
+            repeated = key in seen
+        except TypeError:
+            return  # an unhashable key: construct_mapping reports it as a YAML error
+        if repeated:
+            raise yaml.constructor.ConstructorError(None, None, f"repeated key {key!r}",
+                                                    key_node.start_mark)
+        seen.add(key)
+
+
+def _mapping(loader: _UniqueKeyLoader, node: yaml.MappingNode, deep: bool = False) -> dict:
+    _refuse_repeats(loader, node, deep)
+    return loader.construct_mapping(node, deep=deep)
+
+
+_UniqueKeyLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, _mapping)
+
+
+def load_yaml(text: str):
+    """Parse YAML safely, refusing repeated keys."""
+    return yaml.load(text, Loader=_UniqueKeyLoader)  # noqa: S506 - a SafeLoader subclass
 
 
 def catalogue_version(root: Path) -> str:
@@ -140,7 +185,13 @@ def lifecycle(root: Path, known: set[str]) -> dict[str, dict]:
     path = root / LIFECYCLE
     if not path.is_file():
         return {}
-    records = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("controls") or {}
+    try:
+        doc = load_yaml(path.read_text(encoding="utf-8")) or {}
+    except yaml.YAMLError as problem:
+        raise ExportError(f"{LIFECYCLE}: not valid YAML: {problem}") from problem
+    if not isinstance(doc, dict):
+        raise ExportError(f"{LIFECYCLE}: the file must be a mapping with a controls key")
+    records = doc.get("controls") or {}
     for control_id, record in records.items():
         if control_id not in known:
             raise ExportError(f"{LIFECYCLE}: {control_id} is not a defined control")
@@ -198,7 +249,7 @@ def crosswalks(root: Path, known: set[str]) -> list[dict]:
     for path in sorted((root / CROSSWALKS).glob("*.yaml")):
         where = check_docs.rel(root, path)
         try:
-            doc = yaml.safe_load(path.read_text(encoding="utf-8"))
+            doc = load_yaml(path.read_text(encoding="utf-8"))
         except yaml.YAMLError as problem:
             raise ExportError(f"{where}: not valid YAML: {problem}") from problem
         error = next(iter(sorted(validator.iter_errors(doc), key=lambda e: list(e.path))), None)
@@ -221,6 +272,69 @@ def crosswalks(root: Path, known: set[str]) -> list[dict]:
         _unique([i["id"] for i in doc["items"]], "item", where)
         standards.append(doc)
     return standards
+
+
+PACK_ID = re.compile(r"^[A-Z0-9]+-[A-Z0-9-]+$")
+
+
+def _shape(value, kind: type, what: str, where: str):
+    """Return value (None as an empty kind) or fail when it is not of the expected kind."""
+    if value is None:
+        return kind()
+    if not isinstance(value, kind):
+        raise ExportError(f"{where}: {what} must be a {'mapping' if kind is dict else 'list'}")
+    return value
+
+
+def packs(root: Path, known: set[str], standards: list[dict]) -> None:
+    """Check the references in every control pack in profiles/ against the catalogue and crosswalks.
+
+    The packs are not exported, but tooling ships them: an overlay or profile naming a control
+    that does not exist, or a mapping to an item a crosswalk does not list, must fail here.
+    The full pack schema (fields, overlay keys, loosening) is the tooling's to enforce.
+    """
+    listed = {s["id"]: {i["id"] for i in s["items"]} for s in standards}
+    for path in sorted((root / PROFILES).glob("*.pack.yaml")):
+        where = check_docs.rel(root, path)
+        try:
+            doc = load_yaml(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as problem:
+            raise ExportError(f"{where}: not valid YAML: {problem}") from problem
+        doc = _shape(doc, dict, "the pack", where)
+        name = doc.get("pack")
+        if name != path.name.removesuffix(".pack.yaml"):
+            raise ExportError(f"{where}: pack '{name}' must match the file name")
+        prefix = str(name).upper().replace("-", "") + "-"
+        controls = [_shape(c, dict, "each control", where)
+                    for c in _shape(doc.get("controls"), list, "controls", where)]
+        own = [c.get("id") for c in controls]
+        for cid in own:
+            if not isinstance(cid, str) or not PACK_ID.match(cid):
+                raise ExportError(f"{where}: pack control id {cid!r} "
+                                  f"must look like {prefix}AREA-01")
+            if not cid.startswith(prefix) or cid in known:
+                raise ExportError(f"{where}: pack control {cid} must start with {prefix} "
+                                  "and not be a catalogue control")
+        _unique(own, "pack control", where)
+        for c in controls:
+            for std, ids in _shape(c.get("mappings"), dict, f"{c['id']} mappings", where).items():
+                ids = _shape(ids, list, f"{c['id']} {std} mapping", where)
+                unknown = sorted({str(i) for i in ids} - listed[std]) if std in listed else []
+                if unknown:
+                    raise ExportError(f"{where}: {c['id']} maps {std} item(s) "
+                                      f"{', '.join(unknown)}, which its crosswalk does not list")
+        usable = known | set(own)
+        for cid in _shape(doc.get("overlays"), dict, "overlays", where):
+            if cid not in usable:
+                raise ExportError(f"{where}: overlay for {cid}, which is not a known control")
+        for profile, body in _shape(doc.get("profiles"), dict, "profiles", where).items():
+            body = _shape(body, dict, f"profile {profile}", where)
+            for key in ("select", "critical"):
+                names = _shape(body.get(key), list, f"profile {profile} {key}", where)
+                unknown = sorted({str(n) for n in names} - usable)
+                if unknown:
+                    raise ExportError(f"{where}: profile {profile} {key} names unknown control(s) "
+                                      + ", ".join(unknown))
 
 
 def join_mappings(controls: list[dict], standards: list[dict]) -> None:
@@ -293,6 +407,7 @@ def build(root: Path) -> tuple[dict, dict]:
         controls.append(control)
     standards = crosswalks(root, set(defined))
     join_mappings(controls, standards)
+    packs(root, set(defined), standards)
     retired = [{"id": old, "replaced_by": new or None}
                for old, new in sorted(check_docs.retired_ids(root).items())]
     return {"format_version": FORMAT_VERSION, "catalogue_version": version,
@@ -332,6 +447,10 @@ def same_apart_from_pending(committed: str, current: str) -> bool:
     return PENDING_RE.sub(r'\1"', committed) == PENDING_RE.sub(r'\1"', current)
 
 
+def _matches(committed: str, current: str, exact: bool) -> bool:
+    return committed == current if exact else same_apart_from_pending(committed, current)
+
+
 def main(argv: list[str] | None = None) -> int:
     """Write the exports, or with ``--check`` compare them with the committed files."""
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -339,7 +458,12 @@ def main(argv: list[str] | None = None) -> int:
                         help="repository root (default: this script's repository)")
     parser.add_argument("--check", action="store_true",
                         help="fail when a committed export differs from a fresh one")
+    parser.add_argument("--exact", action="store_true",
+                        help="with --check, do not tolerate a changed '+unreleased' mark (the "
+                             "release gate: a published version must be the exact export)")
     args = parser.parse_args(argv)
+    if args.exact and not args.check:
+        parser.error("--exact only applies with --check")
     try:
         texts = render(args.root)
     except ExportError as error:
@@ -350,8 +474,8 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         stale = [rel for rel, text in texts.items()
                  if not (args.root / rel).is_file()
-                 or not same_apart_from_pending(
-                     (args.root / rel).read_text(encoding="utf-8"), text)]
+                 or not _matches((args.root / rel).read_text(encoding="utf-8"), text,
+                                 exact=args.exact)]
         if stale:
             print(f"FAIL catalogue: {', '.join(stale)} stale. "
                   "Run: python3 scripts/export_catalogue.py")

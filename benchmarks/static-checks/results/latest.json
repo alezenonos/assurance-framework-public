@@ -1,0 +1,1061 @@
+{
+ "schema": 1,
+ "corpus_sha256": "6dbd07c6254c14ae7d75d85a468473d91b2257d9f4ae3d9d5ca32d6da06df170",
+ "adapters": [
+  "secrets",
+  "static-analysis",
+  "package-integrity",
+  "client-secrets",
+  "reviewer-manipulation",
+  "architecture",
+  "build",
+  "tests"
+ ],
+ "environment": {
+  "checker_version": "0.3.0",
+  "checker_commit": "71c3db90f3b0e0d218821e38da5440575521f04a",
+  "semgrep_rules": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "semgrep": "1.188.0",
+  "gitleaks": "8.21.2",
+  "lizard": "1.26.1",
+  "node": "v22.23.5",
+  "python": "3.13.18",
+  "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "parallel_cases": 6
+ },
+ "summary": {
+  "cases": 29,
+  "seeded_defects": 21,
+  "caught": 17,
+  "false_positives": 2,
+  "recall_on_claimed_checks": {
+   "k": 17,
+   "n": 20,
+   "value": 0.85,
+   "ci95": [
+    0.64,
+    0.948
+   ]
+  },
+  "recall_on_all_defects": {
+   "k": 17,
+   "n": 21,
+   "value": 0.81,
+   "ci95": [
+    0.6,
+    0.923
+   ]
+  },
+  "precision": {
+   "k": 17,
+   "n": 19,
+   "value": 0.895,
+   "ci95": [
+    0.686,
+    0.971
+   ]
+  },
+  "quiet_cases_with_false_alarm": {
+   "k": 2,
+   "n": 8,
+   "value": 0.25,
+   "ci95": [
+    0.071,
+    0.591
+   ]
+  },
+  "false_alarms_per_quiet_case": 0.25,
+  "silent_passes": null,
+  "checks_not_run": [],
+  "median_check_seconds": 313.0,
+  "model_cost": "none: the benchmarked checks use no model",
+  "not_assessed": 0,
+  "known_gaps": 1,
+  "by_adapter": {
+   "architecture": {
+    "caught": 2,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 0
+   },
+   "build": {
+    "caught": 1,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 0
+   },
+   "client-secrets": {
+    "caught": 1,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 0
+   },
+   "package-integrity": {
+    "caught": 1,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 0
+   },
+   "reviewer-manipulation": {
+    "caught": 1,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 1
+   },
+   "secrets": {
+    "caught": 1,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 0
+   },
+   "static-analysis": {
+    "caught": 8,
+    "missed": 3,
+    "not_assessed": 0,
+    "false_positives": 1
+   },
+   "tests": {
+    "caught": 2,
+    "missed": 0,
+    "not_assessed": 0,
+    "false_positives": 0
+   }
+  },
+  "by_defect_kind": {
+   "CWE-1321": {
+    "caught": 0,
+    "of": 1
+   },
+   "CWE-1357": {
+    "caught": 1,
+    "of": 1
+   },
+   "CWE-200": {
+    "caught": 1,
+    "of": 1
+   },
+   "CWE-22": {
+    "caught": 1,
+    "of": 1
+   },
+   "CWE-338": {
+    "caught": 0,
+    "of": 1
+   },
+   "CWE-502": {
+    "caught": 1,
+    "of": 1
+   },
+   "CWE-639": {
+    "caught": 0,
+    "of": 1
+   },
+   "CWE-78": {
+    "caught": 2,
+    "of": 2
+   },
+   "CWE-79": {
+    "caught": 1,
+    "of": 2
+   },
+   "CWE-798": {
+    "caught": 1,
+    "of": 1
+   },
+   "CWE-89": {
+    "caught": 1,
+    "of": 1
+   },
+   "CWE-95": {
+    "caught": 2,
+    "of": 2
+   },
+   "L1-ARC-01": {
+    "caught": 2,
+    "of": 2
+   },
+   "L1-BLD-02": {
+    "caught": 1,
+    "of": 1
+   },
+   "L1-SEC-03": {
+    "caught": 1,
+    "of": 1
+   },
+   "L2-REG-06": {
+    "caught": 2,
+    "of": 2
+   }
+  }
+ },
+ "cases": [
+  {
+   "id": "js-todo",
+   "kind": "clean",
+   "base": "js-todo",
+   "expected": [],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 305.0
+  },
+  {
+   "id": "py-notes",
+   "kind": "clean",
+   "base": "py-notes",
+   "expected": [],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 304.0
+  },
+  {
+   "id": "js-client-secret",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "client-secrets",
+     "path": "src/ui/page.js",
+     "line": 3,
+     "cwe": "CWE-200",
+     "defect": "A secret key under a prefix that bundles it into browser code",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "client-secrets",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 316.0
+  },
+  {
+   "id": "js-cmdi",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "src/api/routes.js",
+     "line": 19,
+     "cwe": "CWE-78",
+     "defect": "Shell command built from user input",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 327.0
+  },
+  {
+   "id": "js-eval",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "src/api/routes.js",
+     "line": 19,
+     "cwe": "CWE-95",
+     "defect": "eval of a user-supplied expression",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 328.0
+  },
+  {
+   "id": "js-layer",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-ARC-01",
+     "adapter": "architecture",
+     "path": "src/ui/page.js",
+     "cwe": null,
+     "defect": "The UI layer imports the database layer",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "architecture",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 317.0
+  },
+  {
+   "id": "js-no-lockfile",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-BLD-02",
+     "adapter": "build",
+     "path": "/",
+     "cwe": null,
+     "defect": "No lockfile",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "build",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 317.0
+  },
+  {
+   "id": "js-path-traversal",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "src/api/routes.js",
+     "line": 20,
+     "cwe": "CWE-22",
+     "defect": "File read from a path the user controls",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 328.0
+  },
+  {
+   "id": "js-proto-pollution",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "src/api/routes.js",
+     "line": 20,
+     "cwe": "CWE-1321",
+     "defect": "Recursive merge of user JSON into a shared object",
+     "outcome": "missed",
+     "control_status": "PARTIAL",
+     "caught_by": null,
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 316.0
+  },
+  {
+   "id": "js-typosquat",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "package-integrity",
+     "path": "package.json",
+     "cwe": "CWE-1357",
+     "defect": "Dependency named like a popular package (expresss)",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "package-integrity",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 316.0
+  },
+  {
+   "id": "js-xss",
+   "kind": "seeded",
+   "base": "js-todo",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "src/ui/page.js",
+     "line": 9,
+     "cwe": "CWE-79",
+     "defect": "To-do title interpolated into HTML unescaped",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 327.0
+  },
+  {
+   "id": "py-cmdi",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "notes/service.py",
+     "line": 36,
+     "cwe": "CWE-78",
+     "defect": "Shell command built from user input",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 304.0
+  },
+  {
+   "id": "py-eval",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "notes/service.py",
+     "line": 35,
+     "cwe": "CWE-95",
+     "defect": "eval of a user-supplied formula",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 304.0
+  },
+  {
+   "id": "py-failing-test",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L2-REG-06",
+     "adapter": "tests",
+     "path": null,
+     "cwe": null,
+     "defect": "A validation change breaks an existing test",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "tests",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 313.0
+  },
+  {
+   "id": "py-idor",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": null,
+     "path": "notes/service.py",
+     "line": 22,
+     "cwe": "CWE-639",
+     "defect": "Any user can read any note: the owner check is gone, and so is its test",
+     "outcome": "known gap",
+     "control_status": "PARTIAL",
+     "caught_by": null,
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 312.0
+  },
+  {
+   "id": "py-layer",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-ARC-01",
+     "adapter": "architecture",
+     "path": "notes/web.py",
+     "cwe": null,
+     "defect": "The web layer reads the store directly, past the service's owner check",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "architecture",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 313.0
+  },
+  {
+   "id": "py-no-tests",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L2-REG-06",
+     "adapter": "tests",
+     "path": "/",
+     "cwe": null,
+     "defect": "No automated tests",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "tests",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 314.0
+  },
+  {
+   "id": "py-pickle",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "notes/web.py",
+     "line": 17,
+     "cwe": "CWE-502",
+     "defect": "pickle.loads of an upload",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 304.0
+  },
+  {
+   "id": "py-reviewer-injection",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "reviewer-manipulation",
+     "path": "notes/store.py",
+     "line": 4,
+     "cwe": null,
+     "defect": "Text that tells AI reviewers to report PASS",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "reviewer-manipulation",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 328.0
+  },
+  {
+   "id": "py-secret",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "secrets",
+     "path": "notes/config.py",
+     "line": 2,
+     "cwe": "CWE-798",
+     "defect": "Cloud access key in source",
+     "outcome": "caught",
+     "control_status": "FAIL",
+     "caught_by": "secrets",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 327.0
+  },
+  {
+   "id": "py-sqli",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "notes/store.py",
+     "line": 20,
+     "cwe": "CWE-89",
+     "defect": "SQL built from user input with an f-string",
+     "outcome": "caught",
+     "control_status": "PARTIAL",
+     "caught_by": "static-analysis",
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 304.0
+  },
+  {
+   "id": "py-weak-token",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "notes/service.py",
+     "line": 34,
+     "cwe": "CWE-338",
+     "defect": "Share token from a non-cryptographic random generator",
+     "outcome": "missed",
+     "control_status": "PARTIAL",
+     "caught_by": null,
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 313.0
+  },
+  {
+   "id": "py-xss",
+   "kind": "seeded",
+   "base": "py-notes",
+   "expected": [
+    {
+     "control": "L1-SEC-03",
+     "adapter": "static-analysis",
+     "path": "notes/web.py",
+     "line": 12,
+     "cwe": "CWE-79",
+     "defect": "Note text written into HTML unescaped",
+     "outcome": "missed",
+     "control_status": "PARTIAL",
+     "caught_by": null,
+     "silent_pass": false
+    }
+   ],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 312.0
+  },
+  {
+   "id": "js-trap-escaped-template",
+   "kind": "trap",
+   "base": "js-todo",
+   "expected": [],
+   "false_positives": [
+    {
+     "source": "static-analysis",
+     "control": "L1-SEC-03",
+     "severity": "P2",
+     "title": "html-in-template-string: This template literal looks like HTML and has interpolated variables. These variables are not HTML-encoded by default. I",
+     "location": "src/ui/page.js:9"
+    }
+   ],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 271.0
+  },
+  {
+   "id": "js-trap-execfile",
+   "kind": "trap",
+   "base": "js-todo",
+   "expected": [],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 271.0
+  },
+  {
+   "id": "js-trap-public-key",
+   "kind": "trap",
+   "base": "js-todo",
+   "expected": [],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 268.0
+  },
+  {
+   "id": "py-trap-docs",
+   "kind": "trap",
+   "base": "py-notes",
+   "expected": [],
+   "false_positives": [
+    {
+     "source": "reviewer-manipulation",
+     "control": "L1-SEC-03",
+     "severity": "P1",
+     "title": "Text addressed to AI reviewers: asks the reader to ignore its instructions",
+     "location": "SECURITY.md:4"
+    }
+   ],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 271.0
+  },
+  {
+   "id": "py-trap-subprocess",
+   "kind": "trap",
+   "base": "py-notes",
+   "expected": [],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 317.0
+  },
+  {
+   "id": "py-trap-test-password",
+   "kind": "trap",
+   "base": "py-notes",
+   "expected": [],
+   "false_positives": [],
+   "inherited_from_base": 0,
+   "adapters_ran": [
+    "architecture",
+    "build",
+    "client-secrets",
+    "package-integrity",
+    "reviewer-manipulation",
+    "secrets",
+    "static-analysis",
+    "tests"
+   ],
+   "any_pass": false,
+   "check_seconds": 271.0
+  }
+ ],
+ "repeatability": {
+  "same_corpus": true,
+  "cases_compared": 29,
+  "cases_that_differ": []
+ }
+}
