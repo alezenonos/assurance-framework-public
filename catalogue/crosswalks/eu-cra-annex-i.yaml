@@ -17,14 +17,14 @@ items:
   - {id: I.2.a, group: I, title: No known exploitable vulnerabilities when made available, controls: [L1-SEC-03, L6-GATE-01]}
   - {id: I.2.b, group: I, title: "Secure by default configuration, with reset to the original state", controls: [L1-CFG-05]}
   - {id: I.2.c, group: I, title: Vulnerabilities addressable through security updates, controls: [L5-REC-04, L6-DRIFT-02]}
-  - {id: I.2.d, group: I, title: Protection from unauthorised access, controls: [L5-SEC-03, L5-IDN-10]}
+  - {id: I.2.d, group: I, title: Protection from unauthorised access, controls: [L1-PRIV-10, L5-SEC-03, L5-IDN-10]}
   - {id: I.2.e, group: I, title: "Confidentiality of stored, transmitted or processed data", controls: [L1-SEC-03]}
   - {id: I.2.f, group: I, title: "Integrity of data, commands, programs and configuration", controls: [L1-CFG-05, L2-MSG-10]}
   - {id: I.2.g, group: I, title: Data minimisation, controls: [L1-SEC-03, L4-DAT-03]}
-  - {id: I.2.h, group: I, title: "Availability of essential functions, including resilience against denial of service", controls: [L5-RES-01, L5-REL-02]}
+  - {id: I.2.h, group: I, title: "Availability of essential functions, including resilience against denial of service", controls: [L5-RES-01, L5-REL-02, L5-ROL-15]}
   - {id: I.2.i, group: I, title: Minimise negative impact on the availability of other devices or networks, controls: [L5-CAS-13]}
   - {id: I.2.j, group: I, title: "Limit attack surfaces, including external interfaces", controls: [L1-SEC-03, L1-EXP-06]}
-  - {id: I.2.k, group: I, title: Reduce the impact of an incident using exploitation mitigation, controls: [L2-DID-11, L5-ILK-11, L5-EXE-12]}
+  - {id: I.2.k, group: I, title: Reduce the impact of an incident using exploitation mitigation, controls: [L1-PRIV-10, L2-DID-11, L5-ILK-11, L5-EXE-12]}
   - {id: I.2.l, group: I, title: "Record and monitor relevant internal activity, with a user opt-out", controls: [L5-OBS-05, L6-AUD-09]}
   - {id: I.2.m, group: I, title: "Users can securely remove all data and settings, and transfer them", controls: [], note: "No control checks data removal or transfer."}
   - {id: II.1, group: II, title: "Identify and document vulnerabilities and components, including a software bill of materials", controls: [L1-SEC-03, L1-SUP-07]}

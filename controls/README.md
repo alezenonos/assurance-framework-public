@@ -59,6 +59,10 @@ For each control you select, record: whether it applies (and why not, if not), i
 
 [Scope and composition controls](composition-controls.md) add controls for inventory completeness, cross-unit assurance and change impact.
 
+[Blast radius controls](blast-radius-controls.md) limit how far a fault spreads: least privilege and credential scope, and staged release with automatic rollback.
+
+[Model usage controls](model-usage-controls.md) apply to any product that sends requests to an AI model: secrets kept out of the model's context and traces, and a token and cost envelope measured as cost per successful task on a task suite.
+
 [Regulated and human-decision controls](regulated-controls.md) add controls for applicability, meaningful human oversight and regulated evidence/approval.
 
 [Agent controls](agent-controls.md) add controls for systems in which an AI model chooses tools or actions: action tiers, runtime gates, go-live evidence, containment, supply chain, memory, messages, approvals, monitoring and incident response. Each applies only where its capability exists. The [OWASP coverage appendix](agent-controls-owasp.md) maps them, item by item, to named versions of OWASP's agentic sources.

@@ -1,0 +1,18 @@
+schema_version: 1
+product:
+  id: js-todo
+  intended_use: "Benchmark corpus project: a small to-do service. Never deployed or used by real people."
+  owner: benchmark
+  risk_tier: R1
+  risk_rationale: Benchmark corpus only
+languages: [javascript]
+build: {command: "node --check src/ui/page.js && node --check src/api/routes.js && node --check src/db/todos.js"}
+test: {command: "node --test test/todo.test.js"}
+run: {command: null, url: null}
+architecture:
+  layers:
+    - {name: ui, paths: [src/ui]}
+    - {name: api, paths: [src/api]}
+    - {name: db, paths: [src/db]}
+  allowed: ["ui->api", "api->db"]
+llm: {provider: none, model: null}

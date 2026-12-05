@@ -29,3 +29,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L1-SUP-07](../controls/agent-controls.md#l1-sup-07-agentic-supply-chain) Agentic supply chain
 - [L1-COM-08](../controls/agent-controls.md#l1-com-08-session-composition-rule-of-two) Session composition (Rule of Two)
 - [L1-FIT-09](../controls/README.md) Architecture fitness
+- [L1-PRIV-10](../controls/blast-radius-controls.md#least-privilege-and-credential-scope-l1-priv-10) Least privilege and credential scope

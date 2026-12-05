@@ -3,7 +3,7 @@
 **Making software worth trusting.** A plain-English, illustrated guide for leaders, product owners, engineers, risk teams and auditors, in fourteen short sections.
 
 > [!TIP]
-> New to the framework? Start with [Assurance at a glance](at-a-glance.md), a five-minute visual introduction. Want a concrete story first? Read [the smart-home oven, end to end](smart-home-oven.md).
+> New to the framework? Start with [Assurance at a glance](at-a-glance.md), a five-minute visual introduction. Want a concrete story first? Read [the smart-home oven, end to end](smart-home-oven.md), or, for a regulated industry, [the banking assistant, end to end](banking-assistant.md).
 
 > [!NOTE]
 > Draft, December 2026. The illustrations are standalone [SVG artwork](visuals/README.md); the prose and tables convey the same ideas without images. The [Technical Assurance Playbook](../playbook/README.md) holds the detailed procedures.
@@ -102,6 +102,8 @@ The handbook describes a methodology in development, not an implemented assuranc
 
 ## 14. One product, end to end
 [The smart-home oven, end to end](smart-home-oven.md) follows one fictional product through every layer, from agreeing what "safe heating" means to a blocked release, its fix and a recommended one, and on to what changed after release. Each step links a completed record that you can copy, in the [worked records](../examples/smart-home-oven/README.md). It is an illustration: no test was run.
+
+[The banking assistant, end to end](banking-assistant.md) does the same for a fictional bank's chat assistant that can move money: four conversations (a balance, a payment, a dispute and an attack) show the controls a bank, its QA team and its security team ask about, with the DORA, EU AI Act, PSD2, PCI DSS and GDPR questions each piece of evidence can inform, and no compliance claim. Its [worked records](../examples/banking-assistant/README.md) include the sign-offs and the effort the story assumes.
 
 ## Glossary
 The [glossary](../GLOSSARY.md) is the full term dictionary. The terms below are enough to read this handbook.

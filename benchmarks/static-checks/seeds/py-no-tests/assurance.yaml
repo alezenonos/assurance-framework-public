@@ -1,0 +1,17 @@
+schema_version: 1
+product:
+  id: py-notes
+  intended_use: "Benchmark corpus project: a small notes service. Never deployed or used by real people."
+  owner: benchmark
+  risk_tier: R1
+  risk_rationale: Benchmark corpus only
+languages: [python]
+build: {command: "python3 -m compileall -q notes"}
+run: {command: null, url: null}
+architecture:
+  layers:
+    - {name: web, paths: [notes/web.py]}
+    - {name: service, paths: [notes/service.py]}
+    - {name: store, paths: [notes/store.py]}
+  allowed: ["web->service", "service->store"]
+llm: {provider: none, model: null}

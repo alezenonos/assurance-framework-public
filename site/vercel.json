@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'none'; script-src 'sha256-SFy320sW4d+gNAZlBncYWQONWZYof7NbAr+EVYBByG4=' 'sha256-KOVcjWzhRugIJQio13VK+nMu1LqRy1MSTL8g4zK+/zg=' 'sha256-r//ix2Z2DvjYiAQZHSh4Nr4/wxX/qTik9UYEG3POVXo=' 'sha256-RtWhWOEj3t7ds/caJDmI1ZvULwTvmoODH5LxY0KIcAU=' 'sha256-wcHndHnELWF1zdCLGAX0mYk/fwIfP2EFknfSkY/Zxhg='; connect-src https://raw.githubusercontent.com https://api.github.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
+          "value": "default-src 'none'; script-src 'sha256-i3XppgHOXhED1hjvVtADttZGhiN1ME+g2kjbE4ogH+Y=' 'sha256-SFy320sW4d+gNAZlBncYWQONWZYof7NbAr+EVYBByG4=' 'sha256-KOVcjWzhRugIJQio13VK+nMu1LqRy1MSTL8g4zK+/zg=' 'sha256-r//ix2Z2DvjYiAQZHSh4Nr4/wxX/qTik9UYEG3POVXo=' 'sha256-HgH/arKIMLJiQPezlKAAkX2KdIRuzYfk711v+wVVsso=' 'sha256-A5ymon1mmM98UfALXguzENYnW9xhl82mbjWa1Sfg67Y='; connect-src https://raw.githubusercontent.com https://api.github.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests"
         },
         {
           "key": "X-Content-Type-Options",

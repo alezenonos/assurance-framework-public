@@ -50,6 +50,7 @@ One table per layer. Each control name links to the file that defines it.
 | L1-SUP-07 | [Agentic supply chain](../controls/agent-controls.md#l1-sup-07-agentic-supply-chain) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L1-COM-08 | [Session composition (Rule of Two)](../controls/agent-controls.md#l1-com-08-session-composition-rule-of-two) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L1-FIT-09 | [Architecture fitness](../controls/README.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L1-PRIV-10 | [Least privilege and credential scope](../controls/blast-radius-controls.md#least-privilege-and-credential-scope-l1-priv-10) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 
 ### L2 Functional verification
 
@@ -67,6 +68,7 @@ One table per layer. Each control name links to the file that defines it.
 | L2-MSG-10 | [Agent-to-agent and MCP message integrity](../controls/agent-controls.md#l2-msg-10-agent-to-agent-and-mcp-message-integrity) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L2-DID-11 | [Defence-in-depth ablation](../controls/agent-controls.md#l2-did-11-defence-in-depth-ablation) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L2-OUT-12 | [Agent output handling](../controls/agent-controls.md#l2-out-12-agent-output-handling) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L2-CTX-13 | [Secrets kept out of model context and traces](../controls/model-usage-controls.md#secrets-kept-out-of-model-context-and-traces-l2-ctx-13) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 
 ### L3 Product validation
 
@@ -103,6 +105,7 @@ One table per layer. Each control name links to the file that defines it.
 | L4-TRJ-17 | [Trajectory rules](../controls/agent-controls.md#l4-trj-17-trajectory-rules) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L4-STR-18 | [Risk-stratified evaluation](../controls/agent-controls.md#l4-str-18-risk-stratified-evaluation) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L4-MEM-19 | [Memory and context integrity](../controls/agent-controls.md#l4-mem-19-memory-and-context-integrity) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
+| L4-TOK-20 | [Token and cost envelope](../controls/model-usage-controls.md#token-and-cost-envelope-l4-tok-20) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 
 ### L5 Production assurance
 
@@ -122,6 +125,7 @@ One table per layer. Each control name links to the file that defines it.
 | L5-EXE-12 | [Code execution containment](../controls/agent-controls.md#l5-exe-12-code-execution-containment) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L5-CAS-13 | [Cascade containment](../controls/agent-controls.md#l5-cas-13-cascade-containment) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L5-KIL-14 | [Kill switch, rehearsed](../controls/agent-controls.md#l5-kil-14-kill-switch-rehearsed) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L5-ROL-15 | [Staged release and automatic rollback](../controls/blast-radius-controls.md#staged-release-and-automatic-rollback-l5-rol-15) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 
 ### L6 Continuous governance and assurance
 

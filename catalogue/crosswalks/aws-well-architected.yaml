@@ -1,0 +1,37 @@
+# Mapped at pillar level, for the framework and for its Machine Learning and Generative AI lenses,
+# which are organised by the same six pillars. The Well-Architected pillars are design guidance
+# reviewed with the AWS Well-Architected Tool, not testable requirements: a mapped control gives
+# evidence a reviewer can cite for the pillar, never an answer to its questions or a risk rating.
+# Names only, no text reproduced. The Responsible AI Lens is organised by dimensions, not pillars,
+# and is not mapped here.
+id: aws-well-architected
+title: AWS Well-Architected Framework
+edition: "Online edition, read 2026-12-04; lenses as updated 2025-11-19"
+status: final
+url: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+licence: "Vendor documentation; names only, no text reproduced"
+grade: practitioner
+granularity: pillar
+groups:
+  - {id: framework, title: Framework pillars}
+  - {id: ml-lens, title: Machine Learning Lens}
+  - {id: genai-lens, title: Generative AI Lens}
+items:
+  - {id: operational-excellence, group: framework, title: Operational excellence, controls: [L1-BLD-02, L1-CFG-05, L5-OBS-05, L5-ART-06, L5-ROL-15, L6-GATE-01, L6-DRIFT-02, L6-ISS-03]}
+  - {id: security, group: framework, title: Security, controls: [L1-SEC-03, L1-CFG-05, L1-PRIV-10, L5-SEC-03]}
+  - {id: reliability, group: framework, title: Reliability, controls: [L2-STATE-04, L5-RES-01, L5-REL-02, L5-REC-04, L5-ROL-15]}
+  - {id: performance-efficiency, group: framework, title: Performance efficiency, controls: [L5-REL-02]}
+  - {id: cost-optimization, group: framework, title: Cost optimization, controls: [], note: "Cloud spend is outside the framework's evidence; the release gate's own cost is L6-EFF-06, which is not workload cost."}
+  - {id: sustainability, group: framework, title: Sustainability, controls: [], note: "Energy and carbon use are outside the framework's evidence."}
+  - {id: ml-operational-excellence, group: ml-lens, title: Operational excellence, controls: [L4-ML-08, L5-ROL-15, L6-DRIFT-02, L6-ENV-12]}
+  - {id: ml-security, group: ml-lens, title: Security, controls: [L4-DAT-03, L4-ADV-16, L1-PRIV-10]}
+  - {id: ml-reliability, group: ml-lens, title: Reliability, controls: [L4-DAT-01, L4-DAT-02, L4-ML-06, L4-ML-07, L5-ROL-15]}
+  - {id: ml-performance-efficiency, group: ml-lens, title: Performance efficiency, controls: [L4-ML-06, L4-ML-07, L4-EVAL-10, L5-REL-02], note: "Covers model quality evaluation as well as serving latency."}
+  - {id: ml-cost-optimization, group: ml-lens, title: Cost optimization, controls: [], note: "Training and inference spend are outside the framework's evidence."}
+  - {id: ml-sustainability, group: ml-lens, title: Sustainability, controls: [], note: "Energy and carbon use are outside the framework's evidence."}
+  - {id: genai-operational-excellence, group: genai-lens, title: Operational excellence, controls: [L4-AGT-09, L4-EVAL-10, L5-ROL-15, L6-DRIFT-02, L6-SHD-10, L6-AGR-11, L6-ENV-12, L6-INC-13]}
+  - {id: genai-security, group: genai-lens, title: Security, controls: [L1-EXP-06, L1-SUP-07, L1-COM-08, L1-PRIV-10, L2-CTX-13, L2-MSG-10, L2-OUT-12, L4-ADV-16, L4-MEM-19, L5-ACT-09, L5-IDN-10, L5-EXE-12]}
+  - {id: genai-reliability, group: genai-lens, title: Reliability, controls: [L4-RET-12, L4-STR-18, L5-REL-02, L5-CAS-13, L5-KIL-14, L5-ROL-15]}
+  - {id: genai-performance-efficiency, group: genai-lens, title: Performance efficiency, controls: [L4-AGT-09, L4-EVAL-10, L4-RET-12, L5-REL-02], note: "Covers model and agent quality evaluation as well as latency."}
+  - {id: genai-cost-optimization, group: genai-lens, title: Cost optimization, controls: [L4-TOK-20], note: "Token and cost budgets per task type; infrastructure spend stays outside the framework's evidence."}
+  - {id: genai-sustainability, group: genai-lens, title: Sustainability, controls: [], note: "Energy and carbon use are outside the framework's evidence."}

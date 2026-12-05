@@ -18,8 +18,8 @@ items:
   - {id: PO.2, group: PO, title: Implement roles and responsibilities, controls: [L0-POL-05, L6-RISK-04]}
   - {id: PO.3, group: PO, title: Implement supporting toolchains, controls: [L1-BLD-02, L6-EVID-05]}
   - {id: PO.4, group: PO, title: Define and use criteria for software security checks, controls: [L6-GATE-01, L6-EFF-06]}
-  - {id: PO.5, group: PO, title: Implement and maintain secure environments for software development, controls: [], note: "Development environment hardening and separation are not assessed by a framework control."}
-  - {id: PS.1, group: PS, title: Protect all forms of code from unauthorized access and tampering, controls: [], note: "Repository protection is not assessed by a framework control."}
+  - {id: PO.5, group: PO, title: Implement and maintain secure environments for software development, controls: [L1-PRIV-10], note: "L1-PRIV-10 covers the identities and credential scope of the delivery pipeline; hardening of development machines is not assessed."}
+  - {id: PS.1, group: PS, title: Protect all forms of code from unauthorized access and tampering, controls: [L1-PRIV-10], note: "L1-PRIV-10 covers who and what can write to the repository and its pipeline; branch protection settings are not assessed on their own."}
   - {id: PS.2, group: PS, title: Provide a mechanism for verifying software release integrity, controls: [], note: "No control checks that releases are signed or verifiable by their recipients; L6-EVID-05 binds assessment evidence, not releases."}
   - {id: PS.3, group: PS, title: Archive and protect each software release, controls: [L5-REC-04, L6-EVID-05]}
   - {id: PW.1, group: PW, title: Design software to meet security requirements and mitigate security risks, controls: [L1-ARC-01, L1-SEC-03]}

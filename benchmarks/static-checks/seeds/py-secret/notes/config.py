@@ -1,0 +1,4 @@
+"""Settings."""
+AWS_ACCESS_KEY_ID = "{{FAKE_AWS_ACCESS_KEY_ID}}"
+AWS_SECRET_ACCESS_KEY = "{{FAKE_AWS_SECRET_ACCESS_KEY}}"
+BUCKET = "notes-backups"

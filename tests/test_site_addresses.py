@@ -10,7 +10,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 ORIGIN = "https://codeassurance.dev"
-INDEXED = {"index.html": "/", "agent-controls-guide.html": "/agent-controls-guide.html"}
+INDEXED = {"index.html": "/", "agent-controls-guide.html": "/agent-controls-guide.html",
+           "banking-assistant.html": "/banking-assistant.html"}
 LINKING_FILES = ["README.md", "CITATION.cff", "handbook/smart-home-oven.md",
                  "controls/agent-controls.md"]
 

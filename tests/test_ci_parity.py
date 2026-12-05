@@ -17,7 +17,10 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 CHECKS = ROOT / "scripts" / "checks.sh"
 
 # Steps that set up tools rather than check anything.
-SETUP = {"pip install -r requirements-dev.txt"}
+SETUP = {
+    "pip install -r requirements-dev.txt",
+    'scripts/setup_browser_tests.sh "$RUNNER_TEMP/browser"',
+}
 # Steps local CI cannot run, with the reason. The PR template check reads the PR description,
 # which exists only on GitHub.
 EXEMPT = {

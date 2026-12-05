@@ -151,7 +151,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .tile span{font-size:12.5px;color:rgba(255,255,255,.62)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
 .chips li{border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:5px 10px;font-size:12.5px}
-.tiers{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tiers{display:none;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.demo.on .tiers{display:flex}
 .tiers button{font:600 13px/1 Inter,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:0 16px;min-height:44px;cursor:pointer}
 .tiers button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#04201c}
 .lay{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:0;list-style:none}
@@ -165,12 +166,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .dfix{margin-top:14px;font:600 14px/1 Inter,sans-serif;color:#04201c;background:var(--accent);border:0;border-radius:999px;padding:0 20px;min-height:44px;cursor:pointer;display:none}
 .illus2{margin:4px 0 0;font-size:12.5px;color:rgba(255,255,255,.5)}
 .demo.on{grid-template-columns:230px minmax(0,1fr);align-items:start}
-.demo.on .dnav{display:grid;gap:6px}
+.demo.on .dnav{display:grid;gap:6px;grid-column:1;grid-row:1/3}
 .demo.on .dnav button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;font:600 15px/1.2 Inter,sans-serif;color:rgba(255,255,255,.7);background:transparent;border:1px solid transparent;border-radius:12px;padding:0 14px;min-height:46px;cursor:pointer}
 .demo.on .dnav button span{font:700 12px/1 Inter,sans-serif;letter-spacing:.08em;color:#6fe3d1}
 .demo.on .dnav button:hover{color:#fff;background:rgba(255,255,255,.05)}
 .demo.on .dnav button[aria-current]{color:#fff;background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
-.demo.on .dstage{grid-template-columns:minmax(0,1fr);gap:0}
+.demo.on .dstage{grid-template-columns:minmax(0,1fr);gap:0;grid-column:2;grid-row:2}
+.demo.on .illus2{grid-column:1/-1}
 .demo.on .dp{grid-area:1/1;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s .35s}
 .demo.on .dp.cur{visibility:visible;opacity:1;transition:opacity .35s ease}
 .demo.on .dp.cur .art>*{animation:din .5s ease both}
@@ -181,12 +183,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .demo.on .dp.cur .row:nth-child(2){animation-delay:.2s}.demo.on .dp.cur .row:nth-child(3){animation-delay:.4s}.demo.on .dp.cur .row:nth-child(4){animation-delay:.6s}.demo.on .dp.cur .row:nth-child(5){animation-delay:.8s}.demo.on .dp.cur .row:nth-child(6){animation-delay:1s}.demo.on .dp.cur .row:nth-child(7){animation-delay:1.2s}
 @keyframes din{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .demo.on .dfix{display:inline-flex;align-items:center}
-.demo.on .dctl{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.demo.on .dctl{grid-column:2;grid-row:1;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .dctl button{font:600 14px/1 Inter,sans-serif;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:0 16px;min-height:44px;min-width:44px;cursor:pointer}
 .dctl button:hover{border-color:#fff}
 .dctl .dcount{margin-left:auto;font-size:13px;color:rgba(255,255,255,.62)}
 .demo button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-@media (max-width:900px){.dstage{grid-template-columns:1fr}.demo.on{grid-template-columns:minmax(0,1fr)}.demo.on .dnav{grid-template-columns:repeat(4,minmax(0,1fr))}.demo.on .dnav button{flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:12.5px;padding:6px 2px;min-height:52px}.dp{padding:22px 18px}}
+@media (max-width:900px){.dstage{grid-template-columns:1fr}.demo.on{grid-template-columns:minmax(0,1fr)}.demo.on .dnav,.demo.on .dctl,.demo.on .dstage{grid-column:auto;grid-row:auto}.demo.on .dnav{grid-template-columns:repeat(4,minmax(0,1fr))}.demo.on .dnav button{flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-size:12.5px;padding:6px 2px;min-height:52px}.dp{padding:22px 18px}}
 @media (max-width:420px){.lay{grid-template-columns:repeat(4,minmax(0,1fr))}.art dl{grid-template-columns:1fr;gap:2px 0}.art dd{margin-bottom:8px}}
 
 /* deliverables */
@@ -401,6 +403,7 @@ footer .small{grid-column:1/-1;max-width:90ch}
         <li><button type="button"><span>07</span>Decide</button></li>
         <li><button type="button"><span>08</span>Learn</button></li>
       </ol>
+      <div class="dctl"><button type="button" class="dprev" aria-label="Previous step">←</button><button type="button" class="dplay">Play</button><button type="button" class="dnext" aria-label="Next step">→</button><span class="dcount" aria-live="polite">Step 1 of 8</span></div>
       <div class="dstage">
         <article class="dp">
           <p class="k">01</p><h3>Authorize</h3><p>Agree scope, access, limits and who owns the decision, before anything is tested.</p>
@@ -417,9 +420,9 @@ footer .small{grid-column:1/-1;max-width:90ch}
         </article>
         <article class="dp">
           <p class="k">03</p><h3>Plan</h3><p>You set the risk tier. The tier decides which controls are required, so effort follows consequence, not size.</p>
-          <div class="art"><h4>Critical controls required, by layer</h4>
+          <div class="art"><h4>Checks planned, by layer</h4>
             <div class="tiers" role="group" aria-label="Risk tier"><button type="button" aria-pressed="false" data-t="0">Moderate</button><button type="button" aria-pressed="true" data-t="1">High</button><button type="button" aria-pressed="false" data-t="2">Critical</button></div>
-            <ul class="lay"><li><b data-c="6,12,15">12</b>L0</li><li><b data-c="9,18,22">18</b>L1</li><li><b data-c="8,14,19">14</b>L2</li><li><b data-c="4,8,11">8</b>L3</li><li><b data-c="3,7,12">7</b>L4</li><li><b data-c="5,9,13">9</b>L5</li><li><b data-c="4,6,9">6</b>L6</li></ul>
+            <ul class="lay" aria-live="polite" aria-atomic="true"><li><b data-c="6,12,15">12</b>L0</li><li><b data-c="9,18,22">18</b>L1</li><li><b data-c="8,14,19">14</b>L2</li><li><b data-c="4,8,11">8</b>L3</li><li><b data-c="3,7,12">7</b>L4</li><li><b data-c="5,9,13">9</b>L5</li><li><b data-c="4,6,9">6</b>L6</li></ul>
             <p class="note">Payments move money, so this product is assessed at High.</p>
           </div>
         </article>
@@ -459,7 +462,6 @@ footer .small{grid-column:1/-1;max-width:90ch}
           </div>
         </article>
       </div>
-      <div class="dctl"><button type="button" class="dprev" aria-label="Previous step">←</button><button type="button" class="dplay" aria-pressed="false">Play</button><button type="button" class="dnext" aria-label="Next step">→</button><span class="dcount" aria-live="polite">Step 1 of 8</span></div>
       <p class="illus2">Illustrative example, not a real assessment. For an AI agent, see the <a href="agent-controls-guide.html">agent controls guide</a>.</p>
     </div>
   </div>
@@ -646,10 +648,10 @@ decision: <span class="r">BLOCKED</span>  (1 release blocker)</pre>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(e=>io.observe(e))})();
 </script>
-<script>(()=>{const d=document.getElementById('demo');if(!d)return;const P=[...d.querySelectorAll('.dp')],B=[...d.querySelectorAll('.dnav button')],pl=d.querySelector('.dplay'),ct=d.querySelector('.dcount'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t=null;
+<script>(()=>{const d=document.getElementById('demo');if(!d)return;const P=[...d.querySelectorAll('.dp')],B=[...d.querySelectorAll('.dnav button')],pl=d.querySelector('.dplay'),st=d.querySelector('.dstage'),ct=d.querySelector('.dcount'),still=matchMedia('(prefers-reduced-motion: reduce)').matches;let i=0,t=null;
 const show=n=>{i=(n+P.length)%P.length;P.forEach((p,k)=>p.classList.toggle('cur',k===i));B.forEach((b,k)=>k===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));ct.textContent='Step '+(i+1)+' of '+P.length};
-const stop=()=>{clearInterval(t);t=null;pl.textContent='Play';pl.setAttribute('aria-pressed','false');ct.setAttribute('aria-live','polite')};
-const play=()=>{if(t)return;if(i===P.length-1)show(0);pl.textContent='Pause';pl.setAttribute('aria-pressed','true');ct.setAttribute('aria-live','off');t=setInterval(()=>{if(i===P.length-1)stop();else show(i+1)},4500)};
+const stop=()=>{clearInterval(t);t=null;pl.textContent='Play';ct.setAttribute('aria-live','polite')};
+const play=()=>{if(t)return;if(i===P.length-1)show(0);pl.textContent='Pause';ct.setAttribute('aria-live','off');t=setInterval(()=>{if(i===P.length-1)stop();else if(!st.matches(':hover'))show(i+1)},7000)};
 B.forEach((b,k)=>b.addEventListener('click',()=>{stop();show(k)}));
 d.querySelector('.dprev').addEventListener('click',()=>{stop();show(i-1)});
 d.querySelector('.dnext').addEventListener('click',()=>{stop();show(i+1)});

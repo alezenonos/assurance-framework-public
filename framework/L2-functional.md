@@ -30,3 +30,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L2-MSG-10](../controls/agent-controls.md#l2-msg-10-agent-to-agent-and-mcp-message-integrity) Agent-to-agent and MCP message integrity
 - [L2-DID-11](../controls/agent-controls.md#l2-did-11-defence-in-depth-ablation) Defence-in-depth ablation
 - [L2-OUT-12](../controls/agent-controls.md#l2-out-12-agent-output-handling) Agent output handling
+- [L2-CTX-13](../controls/model-usage-controls.md#secrets-kept-out-of-model-context-and-traces-l2-ctx-13) Secrets kept out of model context and traces

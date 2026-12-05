@@ -6,6 +6,77 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 Pending changes are files in [`changelog.d/`](changelog.d/), one per pull request; `python3 scripts/changelog.py preview` shows them as a section.
 
+## [0.5.0] - 2026-12-04
+
+Four new controls: least privilege and credential scope, staged release with automatic rollback, secrets kept out of model context, and a token and cost envelope. The README is rewritten for first-time visitors. The first public release after v0.4.4, so it also carries everything listed under 0.4.5.
+
+### Added
+- **Blast radius controls** (`controls/blast-radius-controls.md`): L1-PRIV-10 Least privilege and credential scope
+  (REQUIRED from R2) makes least privilege checkable on its own for the product and its delivery pipeline: every
+  identity listed with its rights and expiry, no unexplained wildcards, federated rather than long-lived secrets, an
+  executed denial check, and an owner who accepts what a compromise could reach. L5-ROL-15 Staged release and
+  automatic rollback (REQUIRED at R3 and R4, Default D) asks that a consequential release reaches users in stages with exposure
+  limits and agreed health signals, and rolls back by itself, rehearsed for the release's version.
+- **Model usage controls** (`controls/model-usage-controls.md`), for any product that sends requests to an AI model.
+  L2-CTX-13 Secrets kept out of model context and traces (REQUIRED from R2, Default C) asks that no secret reaches a
+  prompt, retrieved document, memory or tool result, that tools get credentials from code outside the model, and that
+  prompts and traces sent to logs and observability tools are redacted, shown by a canary test. It fills the OWASP
+  LLM07 gap for secrets placed in system prompts. L4-TOK-20 Token and cost envelope (REQUIRED from R2, Default D)
+  measures cost per successful task (all trials' cost over the successful ones) and the costliest single trial, on a task suite in repeated trials, against an
+  owner-set budget and the last accepted baseline, with the traces reviewed for waste, context overflow that keeps
+  the system instructions, and quotas per end user and tenant.
+- **Control pack references and crosswalks are checked on export:** `scripts/export_catalogue.py` now fails when a pack in `profiles/` is malformed, names an overlay or profile control that is not in the catalogue, maps a crosswalked standard to an item the crosswalk does not list, uses a control id that is not upper case with the pack's prefix, or has a pack name that does not match its file. It also fails when any crosswalk, pack or lifecycle file repeats a YAML key, where before the last value was silently kept. YAML merge keys still work. The full pack schema stays the tooling's to enforce.
+- **A worked banking example** (`handbook/banking-assistant.md`, `examples/banking-assistant/`): a fictional bank's chat
+  assistant followed through four conversations (a balance, a payment, a dispute and an attack) to a BLOCK, its fixes and
+  a RECOMMEND with signed sign-offs. Nine filled-in records, including a controls plan covering all 87 catalogue controls,
+  red-team tasks, the effort the story assumes, and regulatory applicability questions for DORA, the EU AI Act, PSD2,
+  verification of payee, PCI DSS and GDPR that make no compliance claim. A new visual shows the five gates for a payment, and a
+  new site page (`site/banking-assistant.html`) lets a reader step through the conversations and switch the gates off one at a time.
+- **Blind comparative pilot, preregistered:** `benchmarks/blind-pilot/PREREGISTRATION.md` fixes, before any holdout
+  case is written, the arms (installed scanners against the static checks; review arms only with a
+  budget approved), the sealed holdout and its leakage checks, blinded adjudication, the measures (including
+  critical misses, severity-weighted misses and triage effort) and the analysis. Nothing is run yet.
+- **Cloud well-architected crosswalks** (`catalogue/crosswalks/`): the controls are mapped at pillar level to the
+  AWS Well-Architected Framework (with its Machine Learning and Generative AI lenses), the Azure Well-Architected
+  Framework (with its guidance for AI workloads) and the Google Cloud Well-Architected Framework (with its AI and ML
+  perspective), so cloud customers can cite the framework's evidence in the reviews they already run. These
+  frameworks are design guidance, so a mapping is evidence for a pillar, not an answer to the provider's review
+  questions. Cost and sustainability are listed as known gaps. L5-ROL-15 Staged release and automatic rollback
+  supports the operational excellence and reliability pillars.
+
+### Changed
+- The README's first screen now says who the framework is for, offers a five-minute "Try it" box (including the static-checks benchmark), says it is a draft, and routes engineers and QA, security, and leaders to one page each; the status note moved to its own section near the end and lists what is published.
+- The README is now for visitors: its Development section moved to CONTRIBUTING.md ("How CI checks a change"), and it links the static-checks benchmark from the README.
+- **Cloud well-architected crosswalks**: the AI cost pillars (AWS Generative AI Lens, Azure AI workloads, Google Cloud
+  AI and ML perspective) now map to L4-TOK-20 Token and cost envelope, and their AI security pillars to L2-CTX-13
+  Secrets kept out of model context and traces. The Machine Learning Lens cost pillar stays a gap.
+- **Verify-page tests run on GitHub CI:** `tests/test_site_verify.py` used to skip there (no Playwright), so a
+  change to `site/verify.html` could merge untested. CI now installs `playwright-core` (no browser
+  download), runs the tests in the runner's own Chrome, and sets `REQUIRE_BROWSER_TESTS`, which turns a
+  missing tool into a failure instead of a skip.
+
+## [0.4.5] - 2026-12-04
+
+Fixes from an independent review of v0.4.4, in the badge verification page and the site walkthrough. An optional pack adds nine controls for Cyber Resilience Act readiness; no core control or pass condition changed.
+
+### Added
+- **CRA readiness control pack:** `profiles/cra.pack.yaml` adds nine controls for the main EU Cyber Resilience Act obligations the framework's controls do not test directly: risk assessment, SBOM, coordinated disclosure, security advisories, secure updates, Article 14 reporting (24-hour early warning, 72-hour notification, final report), a support period of at least five years unless use is shorter, data removal and technical documentation. Controls for Annex I requirements map themselves to those items, so coverage by standard counts them. The pack also tightens L0-REG-07, L1-SEC-03, L6-DRIFT-02 and L6-RISK-04 and has a `cra/readiness` profile. It is a readiness aid, not a conformity assessment or legal advice.
+- **Static-checks benchmark** (`benchmarks/static-checks/`): 29 small cases (clean projects, the same
+  projects with one seeded defect each, and traps that look risky but are safe), their labels, a
+  scorer and the latest results. It counts false alarms as well as catches, with 95% intervals, and
+  the tests fail unless the published results are the score of the published findings on this
+  corpus.
+
+### Changed
+- Release builds fold late changelog entries into the release they ship, so a change merged during release preparation no longer holds the release back.
+
+### Fixed
+- Badge verification page: a signed badge whose issue or expiry date has the right shape but is not a real moment (a 13th month, a 60th second, 30 February) is refused. In v0.4.4 such a badge passed every date check and read as valid with no expiry.
+- Badge verification page: an expected signer that came from the badge link no longer silences the note that the badge was signed by one account and published by another. Only a signer the reader typed, and that differs from the link's, does. Badge addresses with a port, with credentials, or with an account or repository name GitHub would not accept are refused, and an unexpected reply from GitHub is explained.
+- Site walkthrough: the play and step controls come before the panels they control, playback waits while the pointer is on a panel and each step stays for 7 seconds, the play button no longer announces itself as both "Pause" and "pressed", the tier picker is hidden when scripts are off, and a tier change is announced with its layer names. The planning panel's figures are headed as checks, not controls. New browser tests cover the walkthrough with and without scripts.
+- `scripts/changelog.py release` accepts only an `X.Y.Z` version and a real `YYYY-MM-DD` date, and refuses to add to a release that is not the newest section, so a published release is never rewritten.
+- `scripts/export_catalogue.py --check --exact` compares the committed catalogue byte for byte; releases use it, so a changed catalogue still labelled with a released version cannot be published as that version. Pull requests keep tolerating a changed `+unreleased` mark.
+
 ## [0.4.4] - 2026-12-04
 
 No control or pass condition changed in this version. Controls gained mappings to further standards.

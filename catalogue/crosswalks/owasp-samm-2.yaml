@@ -22,7 +22,7 @@ items:
   - {id: D-SR, group: D, title: Security Requirements, controls: [L0-REQ-02, L0-POL-05, L1-SUP-07]}
   - {id: D-SA, group: D, title: Security Architecture, controls: [L1-ARC-01, L1-EXP-06, L1-COM-08, L1-FIT-09]}
   - {id: I-SB, group: I, title: Secure Build, controls: [L1-BLD-02, L1-SUP-07, L6-EVID-05]}
-  - {id: I-SD, group: I, title: Secure Deployment, controls: [L5-ART-06, L6-EVID-05]}
+  - {id: I-SD, group: I, title: Secure Deployment, controls: [L1-PRIV-10, L5-ART-06, L6-EVID-05]}
   - {id: I-DM, group: I, title: Defect Management, controls: [L6-ISS-03]}
   - {id: V-AA, group: V, title: Architecture Assessment, controls: [L1-ARC-01, L1-FIT-09]}
   - {id: V-RT, group: V, title: Requirements-driven Testing, controls: [L2-NEG-05, L2-REG-06, L2-DID-11, L4-ADV-16]}

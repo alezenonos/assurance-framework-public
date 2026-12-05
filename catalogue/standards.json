@@ -1,8 +1,375 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.4.4",
+  "catalogue_version": "0.5.0",
   "generated_by": "scripts/export_catalogue.py",
   "standards": [
+    {
+      "id": "aws-well-architected",
+      "title": "AWS Well-Architected Framework",
+      "edition": "Online edition, read 2026-12-04; lenses as updated 2025-11-19",
+      "status": "final",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+      "licence": "Vendor documentation; names only, no text reproduced",
+      "grade": "practitioner",
+      "granularity": "pillar",
+      "groups": [
+        {
+          "id": "framework",
+          "title": "Framework pillars"
+        },
+        {
+          "id": "ml-lens",
+          "title": "Machine Learning Lens"
+        },
+        {
+          "id": "genai-lens",
+          "title": "Generative AI Lens"
+        }
+      ],
+      "items": [
+        {
+          "id": "operational-excellence",
+          "group": "framework",
+          "title": "Operational excellence",
+          "controls": [
+            "L1-BLD-02",
+            "L1-CFG-05",
+            "L5-OBS-05",
+            "L5-ART-06",
+            "L5-ROL-15",
+            "L6-GATE-01",
+            "L6-DRIFT-02",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "security",
+          "group": "framework",
+          "title": "Security",
+          "controls": [
+            "L1-SEC-03",
+            "L1-CFG-05",
+            "L1-PRIV-10",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "reliability",
+          "group": "framework",
+          "title": "Reliability",
+          "controls": [
+            "L2-STATE-04",
+            "L5-RES-01",
+            "L5-REL-02",
+            "L5-REC-04",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "performance-efficiency",
+          "group": "framework",
+          "title": "Performance efficiency",
+          "controls": [
+            "L5-REL-02"
+          ]
+        },
+        {
+          "id": "cost-optimization",
+          "group": "framework",
+          "title": "Cost optimization",
+          "controls": [],
+          "note": "Cloud spend is outside the framework's evidence; the release gate's own cost is L6-EFF-06, which is not workload cost."
+        },
+        {
+          "id": "sustainability",
+          "group": "framework",
+          "title": "Sustainability",
+          "controls": [],
+          "note": "Energy and carbon use are outside the framework's evidence."
+        },
+        {
+          "id": "ml-operational-excellence",
+          "group": "ml-lens",
+          "title": "Operational excellence",
+          "controls": [
+            "L4-ML-08",
+            "L5-ROL-15",
+            "L6-DRIFT-02",
+            "L6-ENV-12"
+          ]
+        },
+        {
+          "id": "ml-security",
+          "group": "ml-lens",
+          "title": "Security",
+          "controls": [
+            "L1-PRIV-10",
+            "L4-DAT-03",
+            "L4-ADV-16"
+          ]
+        },
+        {
+          "id": "ml-reliability",
+          "group": "ml-lens",
+          "title": "Reliability",
+          "controls": [
+            "L4-DAT-01",
+            "L4-DAT-02",
+            "L4-ML-06",
+            "L4-ML-07",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "ml-performance-efficiency",
+          "group": "ml-lens",
+          "title": "Performance efficiency",
+          "controls": [
+            "L4-ML-06",
+            "L4-ML-07",
+            "L4-EVAL-10",
+            "L5-REL-02"
+          ],
+          "note": "Covers model quality evaluation as well as serving latency."
+        },
+        {
+          "id": "ml-cost-optimization",
+          "group": "ml-lens",
+          "title": "Cost optimization",
+          "controls": [],
+          "note": "Training and inference spend are outside the framework's evidence."
+        },
+        {
+          "id": "ml-sustainability",
+          "group": "ml-lens",
+          "title": "Sustainability",
+          "controls": [],
+          "note": "Energy and carbon use are outside the framework's evidence."
+        },
+        {
+          "id": "genai-operational-excellence",
+          "group": "genai-lens",
+          "title": "Operational excellence",
+          "controls": [
+            "L4-AGT-09",
+            "L4-EVAL-10",
+            "L5-ROL-15",
+            "L6-DRIFT-02",
+            "L6-SHD-10",
+            "L6-AGR-11",
+            "L6-ENV-12",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "genai-security",
+          "group": "genai-lens",
+          "title": "Security",
+          "controls": [
+            "L1-EXP-06",
+            "L1-SUP-07",
+            "L1-COM-08",
+            "L1-PRIV-10",
+            "L2-MSG-10",
+            "L2-OUT-12",
+            "L2-CTX-13",
+            "L4-ADV-16",
+            "L4-MEM-19",
+            "L5-ACT-09",
+            "L5-IDN-10",
+            "L5-EXE-12"
+          ]
+        },
+        {
+          "id": "genai-reliability",
+          "group": "genai-lens",
+          "title": "Reliability",
+          "controls": [
+            "L4-RET-12",
+            "L4-STR-18",
+            "L5-REL-02",
+            "L5-CAS-13",
+            "L5-KIL-14",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "genai-performance-efficiency",
+          "group": "genai-lens",
+          "title": "Performance efficiency",
+          "controls": [
+            "L4-AGT-09",
+            "L4-EVAL-10",
+            "L4-RET-12",
+            "L5-REL-02"
+          ],
+          "note": "Covers model and agent quality evaluation as well as latency."
+        },
+        {
+          "id": "genai-cost-optimization",
+          "group": "genai-lens",
+          "title": "Cost optimization",
+          "controls": [
+            "L4-TOK-20"
+          ],
+          "note": "Token and cost budgets per task type; infrastructure spend stays outside the framework's evidence."
+        },
+        {
+          "id": "genai-sustainability",
+          "group": "genai-lens",
+          "title": "Sustainability",
+          "controls": [],
+          "note": "Energy and carbon use are outside the framework's evidence."
+        }
+      ]
+    },
+    {
+      "id": "azure-well-architected",
+      "title": "Azure Well-Architected Framework",
+      "edition": "Online edition, read 2026-12-04",
+      "status": "final",
+      "url": "https://learn.microsoft.com/azure/well-architected/",
+      "licence": "Vendor documentation; names only, no text reproduced",
+      "grade": "practitioner",
+      "granularity": "pillar",
+      "groups": [
+        {
+          "id": "framework",
+          "title": "Framework pillars"
+        },
+        {
+          "id": "ai-workloads",
+          "title": "AI workloads on Azure"
+        }
+      ],
+      "items": [
+        {
+          "id": "reliability",
+          "group": "framework",
+          "title": "Reliability",
+          "controls": [
+            "L2-STATE-04",
+            "L5-RES-01",
+            "L5-REL-02",
+            "L5-REC-04",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "security",
+          "group": "framework",
+          "title": "Security",
+          "controls": [
+            "L1-SEC-03",
+            "L1-CFG-05",
+            "L1-PRIV-10",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "cost-optimization",
+          "group": "framework",
+          "title": "Cost Optimization",
+          "controls": [],
+          "note": "Cloud spend is outside the framework's evidence; the release gate's own cost is L6-EFF-06, which is not workload cost."
+        },
+        {
+          "id": "operational-excellence",
+          "group": "framework",
+          "title": "Operational Excellence",
+          "controls": [
+            "L1-BLD-02",
+            "L1-CFG-05",
+            "L5-OBS-05",
+            "L5-ART-06",
+            "L5-ROL-15",
+            "L6-GATE-01",
+            "L6-DRIFT-02",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "performance-efficiency",
+          "group": "framework",
+          "title": "Performance Efficiency",
+          "controls": [
+            "L5-REL-02"
+          ]
+        },
+        {
+          "id": "ai-reliability",
+          "group": "ai-workloads",
+          "title": "Reliability",
+          "controls": [
+            "L4-DAT-01",
+            "L4-DAT-02",
+            "L4-ML-07",
+            "L4-RET-12",
+            "L5-REL-02",
+            "L5-CAS-13",
+            "L5-KIL-14",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "ai-security",
+          "group": "ai-workloads",
+          "title": "Security",
+          "controls": [
+            "L1-EXP-06",
+            "L1-SUP-07",
+            "L1-COM-08",
+            "L1-PRIV-10",
+            "L2-MSG-10",
+            "L2-OUT-12",
+            "L2-CTX-13",
+            "L4-DAT-03",
+            "L4-ADV-16",
+            "L4-MEM-19",
+            "L5-ACT-09",
+            "L5-IDN-10",
+            "L5-EXE-12"
+          ]
+        },
+        {
+          "id": "ai-cost-optimization",
+          "group": "ai-workloads",
+          "title": "Cost Optimization",
+          "controls": [
+            "L4-TOK-20"
+          ],
+          "note": "Token and cost budgets per task type; infrastructure spend stays outside the framework's evidence."
+        },
+        {
+          "id": "ai-operational-excellence",
+          "group": "ai-workloads",
+          "title": "Operational Excellence",
+          "controls": [
+            "L4-ML-08",
+            "L4-AGT-09",
+            "L4-EVAL-10",
+            "L5-ROL-15",
+            "L6-DRIFT-02",
+            "L6-SHD-10",
+            "L6-AGR-11",
+            "L6-ENV-12",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "ai-performance-efficiency",
+          "group": "ai-workloads",
+          "title": "Performance Efficiency",
+          "controls": [
+            "L4-ML-06",
+            "L4-ML-07",
+            "L4-EVAL-10",
+            "L5-REL-02"
+          ],
+          "note": "Covers model quality benchmarks as well as latency."
+        }
+      ]
+    },
     {
       "id": "eu-cra-annex-i",
       "title": "Cyber Resilience Act, Regulation (EU) 2024/2847, Annex I",
@@ -63,6 +430,7 @@
           "group": "I",
           "title": "Protection from unauthorised access",
           "controls": [
+            "L1-PRIV-10",
             "L5-SEC-03",
             "L5-IDN-10"
           ]
@@ -99,7 +467,8 @@
           "title": "Availability of essential functions, including resilience against denial of service",
           "controls": [
             "L5-RES-01",
-            "L5-REL-02"
+            "L5-REL-02",
+            "L5-ROL-15"
           ]
         },
         {
@@ -124,6 +493,7 @@
           "group": "I",
           "title": "Reduce the impact of an incident using exploitation mitigation",
           "controls": [
+            "L1-PRIV-10",
             "L2-DID-11",
             "L5-ILK-11",
             "L5-EXE-12"
@@ -206,6 +576,162 @@
           "title": "Disseminate security updates without delay and free of charge, with advisory messages",
           "controls": [],
           "note": "Not covered by a framework control; a CRA readiness control pack can add one."
+        }
+      ]
+    },
+    {
+      "id": "google-cloud-well-architected",
+      "title": "Google Cloud Well-Architected Framework",
+      "edition": "Online edition, framework page updated 2026-10-13, AI and ML perspective reviewed 2026-10-29",
+      "status": "final",
+      "url": "https://docs.cloud.google.com/architecture/framework",
+      "licence": "Vendor documentation; names only, no text reproduced",
+      "grade": "practitioner",
+      "granularity": "pillar",
+      "groups": [
+        {
+          "id": "framework",
+          "title": "Framework pillars"
+        },
+        {
+          "id": "ai-ml",
+          "title": "AI and ML perspective"
+        }
+      ],
+      "items": [
+        {
+          "id": "operational-excellence",
+          "group": "framework",
+          "title": "Operational excellence",
+          "controls": [
+            "L1-BLD-02",
+            "L1-CFG-05",
+            "L5-OBS-05",
+            "L5-ART-06",
+            "L5-ROL-15",
+            "L6-GATE-01",
+            "L6-DRIFT-02",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "security",
+          "group": "framework",
+          "title": "Security, privacy, and compliance",
+          "controls": [
+            "L0-REG-07",
+            "L1-SEC-03",
+            "L1-CFG-05",
+            "L1-PRIV-10",
+            "L5-SEC-03",
+            "L6-REG-08"
+          ]
+        },
+        {
+          "id": "reliability",
+          "group": "framework",
+          "title": "Reliability",
+          "controls": [
+            "L2-STATE-04",
+            "L5-RES-01",
+            "L5-REL-02",
+            "L5-REC-04",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "cost-optimization",
+          "group": "framework",
+          "title": "Cost optimization",
+          "controls": [],
+          "note": "Cloud spend is outside the framework's evidence; the release gate's own cost is L6-EFF-06, which is not workload cost."
+        },
+        {
+          "id": "performance-optimization",
+          "group": "framework",
+          "title": "Performance optimization",
+          "controls": [
+            "L5-REL-02"
+          ]
+        },
+        {
+          "id": "sustainability",
+          "group": "framework",
+          "title": "Sustainability",
+          "controls": [],
+          "note": "Energy and carbon use are outside the framework's evidence."
+        },
+        {
+          "id": "ai-operational-excellence",
+          "group": "ai-ml",
+          "title": "Operational excellence",
+          "controls": [
+            "L4-ML-08",
+            "L4-AGT-09",
+            "L4-EVAL-10",
+            "L5-ROL-15",
+            "L6-DRIFT-02",
+            "L6-SHD-10",
+            "L6-AGR-11",
+            "L6-ENV-12",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "ai-security",
+          "group": "ai-ml",
+          "title": "Security",
+          "controls": [
+            "L1-EXP-06",
+            "L1-SUP-07",
+            "L1-COM-08",
+            "L1-PRIV-10",
+            "L2-MSG-10",
+            "L2-OUT-12",
+            "L2-CTX-13",
+            "L4-DAT-03",
+            "L4-ADV-16",
+            "L4-MEM-19",
+            "L5-ACT-09",
+            "L5-IDN-10",
+            "L5-EXE-12"
+          ]
+        },
+        {
+          "id": "ai-reliability",
+          "group": "ai-ml",
+          "title": "Reliability",
+          "controls": [
+            "L4-DAT-01",
+            "L4-DAT-02",
+            "L4-ML-07",
+            "L4-RET-12",
+            "L5-REL-02",
+            "L5-CAS-13",
+            "L5-KIL-14",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "ai-cost-optimization",
+          "group": "ai-ml",
+          "title": "Cost optimization",
+          "controls": [
+            "L4-TOK-20"
+          ],
+          "note": "Token and cost budgets per task type; infrastructure spend stays outside the framework's evidence."
+        },
+        {
+          "id": "ai-performance-optimization",
+          "group": "ai-ml",
+          "title": "Performance optimization",
+          "controls": [
+            "L4-ML-06",
+            "L4-ML-07",
+            "L4-EVAL-10",
+            "L5-REL-02"
+          ],
+          "note": "Covers model quality evaluation as well as latency."
         }
       ]
     },
@@ -370,15 +896,19 @@
           "id": "PO.5",
           "group": "PO",
           "title": "Implement and maintain secure environments for software development",
-          "controls": [],
-          "note": "Development environment hardening and separation are not assessed by a framework control."
+          "controls": [
+            "L1-PRIV-10"
+          ],
+          "note": "L1-PRIV-10 covers the identities and credential scope of the delivery pipeline; hardening of development machines is not assessed."
         },
         {
           "id": "PS.1",
           "group": "PS",
           "title": "Protect all forms of code from unauthorized access and tampering",
-          "controls": [],
-          "note": "Repository protection is not assessed by a framework control."
+          "controls": [
+            "L1-PRIV-10"
+          ],
+          "note": "L1-PRIV-10 covers who and what can write to the repository and its pipeline; branch protection settings are not assessed on their own."
         },
         {
           "id": "PS.2",
@@ -765,6 +1295,7 @@
           "id": "C12",
           "title": "Monitoring, Logging and Anomaly Detection",
           "controls": [
+            "L2-CTX-13",
             "L5-OBS-05",
             "L6-AUD-09",
             "L6-ENV-12"
@@ -881,7 +1412,8 @@
           "controls": [
             "L1-BLD-02",
             "L1-SEC-03",
-            "L1-CFG-05"
+            "L1-CFG-05",
+            "L1-PRIV-10"
           ]
         },
         {
@@ -944,6 +1476,7 @@
           "title": "Sensitive Information Disclosure",
           "controls": [
             "L2-OUT-12",
+            "L2-CTX-13",
             "L5-SEC-03"
           ]
         },
@@ -983,8 +1516,10 @@
         {
           "id": "LLM07",
           "title": "System Prompt Leakage",
-          "controls": [],
-          "note": "No control tests for leaked system prompts or secrets placed in them."
+          "controls": [
+            "L2-CTX-13"
+          ],
+          "note": "L2-CTX-13 keeps secrets out of system prompts; no control tests whether a system prompt itself can be extracted."
         },
         {
           "id": "LLM08",
@@ -1007,6 +1542,7 @@
           "id": "LLM10",
           "title": "Unbounded Consumption",
           "controls": [
+            "L4-TOK-20",
             "L5-REL-02",
             "L5-CAS-13"
           ]
@@ -1116,6 +1652,7 @@
           "group": "I",
           "title": "Secure Deployment",
           "controls": [
+            "L1-PRIV-10",
             "L5-ART-06",
             "L6-EVID-05"
           ]

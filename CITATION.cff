@@ -7,7 +7,7 @@ authors:
 repository-code: "https://github.com/alezenonos/assurance-framework-public"
 url: "https://codeassurance.dev"
 license: CC-BY-4.0
-version: "0.4.4"
+version: "0.5.0"
 date-released: "2026-12-04"
 keywords:
   - software assurance
