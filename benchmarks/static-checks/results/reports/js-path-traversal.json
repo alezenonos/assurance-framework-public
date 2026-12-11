@@ -1,6 +1,6 @@
 {
  "checker_version": "0.3.0",
- "run_id": "20261204T120633Z",
+ "run_id": "20261205T222839Z",
  "recommendation": "BLOCK",
  "statuses": {
   "L0-REQ-02": "NOT_ASSESSED",
@@ -56,6 +56,13 @@
    }
   },
   {
+   "adapter": "change-weakening",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
    "adapter": "architecture",
    "ran": true,
    "statuses": {
@@ -87,12 +94,12 @@
    "severity": "P2",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.javascript.lang.security.audit.detect-non-literal-fs-filename src/api/routes.js",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c src/api/routes.js",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "src/api/routes.js:20",
    "artifacts": [
-    "evidence/semgrep.json sha256:b6c0ef7dd1a9e7af"
+    "evidence/semgrep.json sha256:84714faf3e5b950d"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -108,12 +115,12 @@
    "severity": "P2",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.javascript.lang.security.audit.detect-non-literal-fs-filename src/api/routes.js",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c src/api/routes.js",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "src/api/routes.js:20",
    "artifacts": [
-    "evidence/semgrep.json sha256:b6c0ef7dd1a9e7af"
+    "evidence/semgrep.json sha256:84714faf3e5b950d"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -129,12 +136,12 @@
    "severity": "P2",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal src/api/routes.js",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c src/api/routes.js",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "src/api/routes.js:20",
    "artifacts": [
-    "evidence/semgrep.json sha256:b6c0ef7dd1a9e7af"
+    "evidence/semgrep.json sha256:84714faf3e5b950d"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -150,12 +157,12 @@
    "severity": "P2",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.javascript.lang.security.audit.path-traversal.path-join-resolve-traversal src/api/routes.js",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c src/api/routes.js",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "src/api/routes.js:20",
    "artifacts": [
-    "evidence/semgrep.json sha256:b6c0ef7dd1a9e7af"
+    "evidence/semgrep.json sha256:84714faf3e5b950d"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -165,5 +172,5 @@
    "fingerprint": "046851f3ad8c334e8299"
   }
  ],
- "check_seconds": 328.0
+ "check_seconds": 284.0
 }

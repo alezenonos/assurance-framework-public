@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.5.0",
+  "catalogue_version": "0.6.0",
   "generated_by": "scripts/export_catalogue.py",
   "tiers": [
     "R1",
@@ -22,11 +22,38 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Glossary and owner-approved definitions include states, units, time, identity, source precedence",
-      "version": 1,
+      "pass_condition": "Glossary and owner-approved definitions include states, units, time, identity, source precedence; every term a critical requirement uses is defined, and each place the code reads a term differently is fixed or answered by the owner ([tiers](../methodology/test-effectiveness.md))",
+      "version": 2,
       "status": "active",
-      "sources": [],
-      "mappings": {}
+      "changed_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Owner decision on catching subtle bugs and misread requirements",
+          "edition": "2026-12-09",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
+        {
+          "title": "ISO/IEC/IEEE 29148 Systems and software engineering: Life cycle processes: Requirements engineering",
+          "edition": "2018",
+          "grade": "standard",
+          "url": "https://www.iso.org/standard/72089.html",
+          "locator": "5.2.5 characteristics of individual requirements"
+        },
+        {
+          "title": "Uncovering Systematic Failures of LLMs in Verifying Code Against Natural Language Specifications",
+          "edition": "arXiv 2508.12358 (2025)",
+          "grade": "preprint",
+          "url": "https://arxiv.org/abs/2508.12358",
+          "locator": "over-correction of correct code"
+        }
+      ],
+      "mappings": {
+        "iso-iec-42001-2023": [
+          "A.6.2.2"
+        ]
+      }
     },
     {
       "id": "L0-REQ-02",
@@ -41,13 +68,33 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Atomic requirements, acceptance examples, traceability, resolved consequential ambiguities",
-      "version": 1,
+      "pass_condition": "Atomic requirements with stable IDs meet the quality rules; acceptance examples; each critical requirement traces to an acceptance test that ran and passed on the assessed revision (two-way from R3); an acceptance test changed together with the code it tests is reported, and from R2 signed off (by the requirement's owner at R2, by someone other than its author from R3); consequential ambiguities resolved ([tiers](../methodology/test-effectiveness.md))",
+      "version": 2,
       "status": "active",
-      "sources": [],
+      "changed_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Owner decision on catching subtle bugs and misread requirements",
+          "edition": "2026-12-09",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
+        {
+          "title": "ISO/IEC/IEEE 29148 Systems and software engineering: Life cycle processes: Requirements engineering",
+          "edition": "2018",
+          "grade": "standard",
+          "url": "https://www.iso.org/standard/72089.html",
+          "locator": "5.2.5 characteristics of individual requirements"
+        }
+      ],
       "mappings": {
         "iso-25010-2023": [
           "functional-suitability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.1.2",
+          "A.6.2.2"
         ],
         "nist-ssdf-1.1": [
           "PO.1"
@@ -75,6 +122,9 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "iso-iec-42001-2023": [
+          "A.6.2.2"
+        ],
         "owasp-asvs-5.0": [
           "V2"
         ]
@@ -98,8 +148,21 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "GRC"
+        ],
+        "eu-ai-act-2024-1689": [
+          "5",
+          "13"
+        ],
         "eu-cra-annex-i": [
           "I.1"
+        ],
+        "iso-iec-42001-2023": [
+          "A.5.2",
+          "A.6.1.2",
+          "A.9.3",
+          "A.9.4"
         ],
         "owasp-samm-2": [
           "D-TA"
@@ -124,6 +187,12 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "GRC"
+        ],
+        "csa-ccm-4.1": [
+          "GRC"
+        ],
         "nist-ssdf-1.1": [
           "PO.1",
           "PO.2"
@@ -151,7 +220,22 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "cis-controls-8.1": [
+          "2",
+          "15"
+        ],
+        "csa-aicm-1.1": [
+          "STA"
+        ],
+        "csa-ccm-4.1": [
+          "STA"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.2",
+          "A.10.2"
+        ]
+      }
     },
     {
       "id": "L0-REG-07",
@@ -171,6 +255,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "GRC"
+        ],
+        "csa-ccm-4.1": [
+          "GRC"
+        ],
+        "eu-ai-act-2024-1689": [
+          "5"
+        ],
         "google-cloud-well-architected": [
           "security"
         ],
@@ -210,6 +303,12 @@
           "ASI09",
           "LA"
         ],
+        "csa-aicm-1.1": [
+          "GRC"
+        ],
+        "iso-iec-42001-2023": [
+          "A.5.2"
+        ],
         "owasp-aisvs-1.01": [
           "C9"
         ],
@@ -239,6 +338,14 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "cis-controls-8.1": [
+          "16"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.1.3",
+          "A.6.2.3",
+          "A.6.2.7"
+        ],
         "nist-ssdf-1.1": [
           "PW.1",
           "PW.2"
@@ -276,8 +383,23 @@
         "azure-well-architected": [
           "operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "2",
+          "16"
+        ],
+        "csa-aicm-1.1": [
+          "CCC",
+          "STA"
+        ],
+        "csa-ccm-4.1": [
+          "CCC",
+          "STA"
+        ],
         "google-cloud-well-architected": [
           "operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.4"
         ],
         "nist-ssdf-1.1": [
           "PO.3",
@@ -315,6 +437,27 @@
         "azure-well-architected": [
           "security"
         ],
+        "cis-controls-8.1": [
+          "3",
+          "7",
+          "16"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "DSP",
+          "TVM"
+        ],
+        "csa-ccm-4.1": [
+          "AIS",
+          "DSP",
+          "TVM"
+        ],
+        "csa-maestro-2025": [
+          "layer-6"
+        ],
+        "eu-ai-act-2024-1689": [
+          "15"
+        ],
         "eu-cra-annex-i": [
           "I.1",
           "I.2.a",
@@ -329,6 +472,9 @@
         ],
         "iso-25010-2023": [
           "security"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.1.3"
         ],
         "nist-ssdf-1.1": [
           "PW.1",
@@ -349,6 +495,11 @@
         "owasp-samm-2": [
           "D-TA",
           "V-ST"
+        ],
+        "pci-dss-4.0.1": [
+          "3",
+          "6",
+          "8"
         ]
       }
     },
@@ -370,8 +521,14 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "cis-controls-8.1": [
+          "16"
+        ],
         "iso-25010-2023": [
           "maintainability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.1.3"
         ],
         "nist-ssdf-1.1": [
           "PW.5",
@@ -408,6 +565,20 @@
           "security",
           "operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "4"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "CCC"
+        ],
+        "csa-ccm-4.1": [
+          "AIS",
+          "CCC"
+        ],
+        "csa-maestro-2025": [
+          "layer-4"
+        ],
         "eu-cra-annex-i": [
           "I.2.b",
           "I.2.f"
@@ -427,6 +598,9 @@
         ],
         "owasp-samm-2": [
           "O-EM"
+        ],
+        "pci-dss-4.0.1": [
+          "2"
         ]
       }
     },
@@ -461,11 +635,24 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "6"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "IAM"
+        ],
+        "csa-maestro-2025": [
+          "layer-3"
+        ],
         "eu-cra-annex-i": [
           "I.2.j"
         ],
         "google-cloud-well-architected": [
           "ai-security"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.4"
         ],
         "owasp-aisvs-1.01": [
           "C5"
@@ -511,11 +698,30 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "2",
+          "15"
+        ],
+        "csa-aicm-1.1": [
+          "MDS",
+          "STA"
+        ],
+        "csa-ccm-4.1": [
+          "STA"
+        ],
+        "csa-maestro-2025": [
+          "layer-1"
+        ],
         "eu-cra-annex-i": [
           "II.1"
         ],
         "google-cloud-well-architected": [
           "ai-security"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.2",
+          "A.4.4",
+          "A.10.3"
         ],
         "nist-ssdf-1.1": [
           "PW.4"
@@ -564,6 +770,9 @@
         ],
         "azure-well-architected": [
           "ai-security"
+        ],
+        "csa-maestro-2025": [
+          "layer-3"
         ],
         "google-cloud-well-architected": [
           "ai-security"
@@ -635,6 +844,20 @@
           "security",
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "4",
+          "5",
+          "6"
+        ],
+        "csa-aicm-1.1": [
+          "IAM"
+        ],
+        "csa-ccm-4.1": [
+          "IAM"
+        ],
+        "csa-maestro-2025": [
+          "layer-4"
+        ],
         "eu-cra-annex-i": [
           "I.2.d",
           "I.2.k"
@@ -652,6 +875,9 @@
         ],
         "owasp-samm-2": [
           "I-SD"
+        ],
+        "pci-dss-4.0.1": [
+          "7"
         ]
       }
     },
@@ -699,6 +925,12 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "AIS"
+        ],
+        "csa-ccm-4.1": [
+          "AIS"
+        ],
         "iso-25010-2023": [
           "compatibility"
         ],
@@ -720,10 +952,26 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Independent oracle validates ranges, units, rounding, finiteness and totals before and after serialization",
-      "version": 1,
+      "pass_condition": "Independent oracle validates ranges, units, rounding, finiteness and totals before and after serialization; from R3 the oracle is executable: a metamorphic relation, differential reference or property test that runs in the suite ([tiers](../methodology/test-effectiveness.md))",
+      "version": 2,
       "status": "active",
-      "sources": [],
+      "changed_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Owner decision on catching subtle bugs and misread requirements",
+          "edition": "2026-12-09",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
+        {
+          "title": "Agentic Property-Based Testing: Finding Bugs Across the Python Ecosystem",
+          "edition": "arXiv 2510.09907 (2025)",
+          "grade": "preprint",
+          "url": "https://arxiv.org/abs/2510.09907",
+          "locator": "evaluation across 100 packages"
+        }
+      ],
       "mappings": {
         "iso-25010-2023": [
           "functional-suitability"
@@ -781,11 +1029,43 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Critical boundary, malformed, missing, inconsistent inputs exercised",
-      "version": 1,
+      "pass_condition": "Critical boundary, malformed, missing, inconsistent inputs exercised; generative tests at the tier's depth: schema-driven fuzzing of an exposed API with no server error or schema violation from R2, property-based tests on critical paths from R3, coverage-guided fuzzing of critical parsers at R4 ([tiers](../methodology/test-effectiveness.md))",
+      "version": 2,
       "status": "active",
-      "sources": [],
+      "changed_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Owner decision on catching subtle bugs and misread requirements",
+          "edition": "2026-12-09",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
+        {
+          "title": "NIST SP 800-218 Secure Software Development Framework",
+          "edition": "1.1 (2022-02)",
+          "grade": "standard",
+          "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+          "locator": "PW.8, PW.8.2"
+        },
+        {
+          "title": "Agentic Property-Based Testing: Finding Bugs Across the Python Ecosystem",
+          "edition": "arXiv 2510.09907 (2025)",
+          "grade": "preprint",
+          "url": "https://arxiv.org/abs/2510.09907",
+          "locator": "evaluation across 100 packages"
+        }
+      ],
       "mappings": {
+        "cis-controls-8.1": [
+          "16"
+        ],
+        "csa-aicm-1.1": [
+          "AIS"
+        ],
+        "csa-ccm-4.1": [
+          "AIS"
+        ],
         "nist-ssdf-1.1": [
           "PW.8"
         ],
@@ -798,6 +1078,9 @@
         ],
         "owasp-samm-2": [
           "V-RT"
+        ],
+        "pci-dss-4.0.1": [
+          "6"
         ]
       }
     },
@@ -814,11 +1097,36 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Material fixes have failing-before/passing-after tests; targeted mutation challenge",
-      "version": 1,
+      "pass_condition": "Material fixes have failing-before/passing-after tests; mutation score on critical paths (and changed lines from R3) meets the tier's threshold, 60%, 75% and 85% at R2, R3 and R4, and at R4 each surviving mutant is killed, recorded as equivalent with a reason, or accepted by the owner with a reason ([tiers](../methodology/test-effectiveness.md))",
+      "version": 2,
       "status": "active",
-      "sources": [],
+      "changed_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Owner decision on catching subtle bugs and misread requirements",
+          "edition": "2026-12-09",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
+        {
+          "title": "Mutation-Guided LLM-based Test Generation at Meta",
+          "edition": "FSE 2025",
+          "grade": "peer-reviewed",
+          "url": "https://arxiv.org/abs/2501.12862",
+          "locator": "results: tests a line-coverage criterion would discard"
+        }
+      ],
       "mappings": {
+        "cis-controls-8.1": [
+          "16"
+        ],
+        "csa-aicm-1.1": [
+          "CCC"
+        ],
+        "csa-ccm-4.1": [
+          "CCC"
+        ],
         "nist-ssdf-1.1": [
           "PW.8"
         ],
@@ -864,8 +1172,17 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "cis-controls-8.1": [
+          "16"
+        ],
+        "csa-ccm-4.1": [
+          "AIS"
+        ],
         "iso-25010-2023": [
           "maintainability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
         ],
         "nist-ssdf-1.1": [
           "PW.8"
@@ -897,6 +1214,13 @@
           "ASI08",
           "ASI09",
           "ASI10"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "TVM"
+        ],
+        "csa-maestro-2025": [
+          "layer-3"
         ],
         "owasp-aisvs-1.01": [
           "C9"
@@ -936,6 +1260,9 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "csa-maestro-2025": [
+          "layer-7"
+        ],
         "eu-cra-annex-i": [
           "I.2.f"
         ],
@@ -973,6 +1300,9 @@
           "ASI04",
           "ASI08"
         ],
+        "csa-maestro-2025": [
+          "cross-layer"
+        ],
         "eu-cra-annex-i": [
           "I.2.k"
         ],
@@ -1008,6 +1338,19 @@
         ],
         "azure-well-architected": [
           "ai-security"
+        ],
+        "cis-controls-8.1": [
+          "3"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "DSP"
+        ],
+        "csa-ccm-4.1": [
+          "DSP"
+        ],
+        "csa-maestro-2025": [
+          "layer-3"
         ],
         "google-cloud-well-architected": [
           "ai-security"
@@ -1050,6 +1393,21 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "3",
+          "8"
+        ],
+        "csa-aicm-1.1": [
+          "DSP",
+          "LOG"
+        ],
+        "csa-ccm-4.1": [
+          "DSP",
+          "LOG"
+        ],
+        "csa-maestro-2025": [
+          "layer-6"
+        ],
         "google-cloud-well-architected": [
           "ai-security"
         ],
@@ -1075,13 +1433,32 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Supported user journeys with independent expected outcomes pass",
-      "version": 1,
+      "pass_condition": "Supported user journeys with independent expected outcomes pass; from R2, behaviour on the running product is compared with each critical journey's success criterion and requirement, and a divergence is a failure once a test reproduces it and the requirement's owner confirms the reading ([tiers](../methodology/test-effectiveness.md))",
+      "version": 2,
       "status": "active",
-      "sources": [],
+      "changed_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Owner decision on catching subtle bugs and misread requirements",
+          "edition": "2026-12-09",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
+        {
+          "title": "Uncovering Systematic Failures of LLMs in Verifying Code Against Natural Language Specifications",
+          "edition": "arXiv 2508.12358 (2025)",
+          "grade": "preprint",
+          "url": "https://arxiv.org/abs/2508.12358",
+          "locator": "over-correction of correct code"
+        }
+      ],
       "mappings": {
         "iso-25010-2023": [
           "functional-suitability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
         ]
       }
     },
@@ -1106,8 +1483,14 @@
         "iso-25010-2023": [
           "interaction-capability"
         ],
+        "iso-iec-42001-2023": [
+          "A.8.2"
+        ],
         "owasp-asvs-5.0": [
           "V16"
+        ],
+        "wcag-2.2": [
+          "3.3"
         ]
       }
     },
@@ -1152,8 +1535,18 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "etsi-en-301-549-3.2.1": [
+          "4"
+        ],
         "iso-25010-2023": [
           "interaction-capability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.5.4"
+        ],
+        "wcag-2.2": [
+          "2.1",
+          "2.4"
         ]
       }
     },
@@ -1175,8 +1568,18 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "GRC"
+        ],
+        "eu-ai-act-2024-1689": [
+          "13",
+          "86"
+        ],
         "iso-25010-2023": [
           "interaction-capability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.8.2"
         ],
         "owasp-llm-top10-2025": [
           "LLM09"
@@ -1201,8 +1604,19 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "GRC"
+        ],
+        "eu-ai-act-2024-1689": [
+          "14",
+          "26"
+        ],
         "iso-25010-2023": [
           "interaction-capability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.3.2",
+          "A.9.2"
         ]
       }
     },
@@ -1227,6 +1641,365 @@
         "owasp-agentic-top10-2026": [
           "ASI02",
           "ASI09"
+        ],
+        "csa-aicm-1.1": [
+          "IAM"
+        ],
+        "csa-maestro-2025": [
+          "layer-7"
+        ],
+        "eu-ai-act-2024-1689": [
+          "14"
+        ],
+        "iso-iec-42001-2023": [
+          "A.8.2"
+        ]
+      }
+    },
+    {
+      "id": "L3-ACC-08",
+      "name": "Accessibility conformance",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when, on every supported web and mobile platform, every screen and state of the critical journeys (L3-JRN-01) meets the WCAG 2.2 Level A and AA success criteria: an automated rule engine reports no Level A or AA failure, and recorded manual checks cover the criteria automation cannot decide, at least keyboard operation without traps, visible focus that is not obscured and follows a logical order, names, roles and states announced correctly by a screen reader on each platform, reflow at 320 CSS pixels and 400% zoom, text spacing, contrast of text and controls, target size, an alternative to dragging, captions and text alternatives, error identification and suggestions, consistent help, no redundant entry, and authentication without a cognitive test. On native mobile and desktop software, it also follows the platform's user preferences for text size, colour, contrast and motion, and exposes its controls through the platform's accessibility services, as EN 301 549 clause 11 requires beyond WCAG. Fails when any of these is shown not to hold on a screen or platform in scope. Until every screen in scope has both automated and manual results, the instance is PARTIAL, never PASS, and never FAIL without a demonstrated violation. An exemption the law allows, such as a disproportionate burden, counts only when recorded under L0-REG-07 with its scope",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act)",
+          "edition": "2019, applies from 2025-06-28",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/dir/2019/882/oj",
+          "locator": "Article 4 and Annex I"
+        },
+        {
+          "title": "ETSI EN 301 549 Accessibility requirements for ICT products and services",
+          "edition": "V3.2.1 (2021-03); V4.1.1 (2026-09) pending citation",
+          "grade": "standard",
+          "url": "https://www.etsi.org/standards",
+          "locator": "clauses 9 and 11"
+        },
+        {
+          "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+          "edition": "W3C Recommendation 2024-12-12",
+          "grade": "standard",
+          "url": "https://www.w3.org/TR/WCAG22/",
+          "locator": "Level A and AA success criteria"
+        },
+        {
+          "title": "Nondiscrimination on the Basis of Disability; Accessibility of Web Information and Content of State and Local Government Entities (ADA Title II)",
+          "edition": "28 CFR part 35 subpart H (2024), compliance dates extended by interim final rule 2026-04-20",
+          "grade": "standard",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-20/html/2026-07663.htm",
+          "locator": "28 CFR 35.200, WCAG 2.1 Level AA"
+        }
+      ],
+      "mappings": {
+        "etsi-en-301-549-3.2.1": [
+          "4",
+          "5",
+          "9",
+          "11"
+        ],
+        "eu-ai-act-2024-1689": [
+          "50.5"
+        ],
+        "iso-25010-2023": [
+          "interaction-capability"
+        ],
+        "wcag-2.2": [
+          "1.1",
+          "1.2",
+          "1.3",
+          "1.4",
+          "2.1",
+          "2.2",
+          "2.3",
+          "2.4",
+          "2.5",
+          "3.1",
+          "3.2",
+          "3.3",
+          "4.1"
+        ]
+      }
+    },
+    {
+      "id": "L3-AID-09",
+      "name": "AI disclosure and content marking",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a person interacting with an AI system in the product (chat, voice, messaging, e-mail or any channel a person reads) is not told it is an AI before or at the first exchange, unless it is obvious to a reasonably well-informed person and that reason is recorded under L0-REG-07; the notice is hidden behind a link, a tooltip or a scroll, or does not meet L3-ACC-08; a synthetic image, audio, video or text output the product generates has no machine-readable mark, or the mark is not detected by the detector the product names, on a sample of outputs that includes ones passed through the product's own export, resizing or compression; a deep fake image, audio or video, or generated text published to inform the public on matters of public interest, is shown without a label saying it was generated or manipulated, unless the text was human-reviewed or editorially controlled and a named natural or legal person holds editorial responsibility for its publication, both recorded; or a person is subjected to emotion recognition or biometric categorisation without being told before it runs",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act), as amended",
+          "edition": "2024/1689; Article 50 applies from 2026-08-02",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+          "locator": "Article 50(1) to (5)"
+        },
+        {
+          "title": "Code of Practice on marking and labelling of AI-generated content",
+          "edition": "final, 2026-06-10",
+          "grade": "standard",
+          "url": "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content",
+          "locator": "provider measures on machine-readable marking; deployer measures on labelling"
+        }
+      ],
+      "mappings": {
+        "eu-ai-act-2024-1689": [
+          "50.1",
+          "50.2",
+          "50.3",
+          "50.4",
+          "50.5"
+        ]
+      }
+    },
+    {
+      "id": "L3-CHO-10",
+      "name": "Fair consent and opt-out choices",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: a cookie, tracker, pixel or software development kit that needs consent stores or reads anything on the device, or sends a request to a third party, before the person consents; refusing takes more steps, is placed on a later layer, or is less visible than accepting, or closing the prompt is treated as consent; a box that gives consent or opts in is pre-ticked; withdrawing consent or opting out takes more steps than giving consent or opting back in, or is not reachable from every page; a refusal or an opt-out is not respected on later pages and visits, or the prompt returns to ask again within the period the obligation allows; or, where the product must honour an opt-out preference signal such as Global Privacy Control, a request carrying the signal is treated as not opted out",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Directive 2002/58/EC on privacy and electronic communications (ePrivacy Directive), as amended",
+          "edition": "2009/136/EC amendment",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/dir/2002/58/oj",
+          "locator": "Article 5(3)"
+        },
+        {
+          "title": "Regulation (EU) 2016/679 (GDPR)",
+          "edition": "2016/679",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+          "locator": "Articles 4(11) and 7(3)"
+        },
+        {
+          "title": "EDPB Report of the work undertaken by the Cookie Banner Taskforce",
+          "edition": "2023-01-17",
+          "grade": "standard",
+          "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/other/report-work-undertaken-cookie-banner-taskforce_en",
+          "locator": "reject button on the first layer"
+        },
+        {
+          "title": "California Consumer Privacy Act regulations, 11 CCR",
+          "edition": "as amended, in force 2026",
+          "grade": "standard",
+          "url": "https://cppa.ca.gov/regulations/",
+          "locator": "sections 7004 (symmetry in choice, dark patterns) and 7025 (opt-out preference signals)"
+        },
+        {
+          "title": "Regulation (EU) 2022/2065 (Digital Services Act)",
+          "edition": "2022/2065",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg/2022/2065/oj",
+          "locator": "Article 25"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L3-EXIT-11",
+      "name": "Exit as easy as entry",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: where the law requires a withdrawal function for contracts concluded online, it is not labelled with the required wording or an unambiguous equivalent, is not reachable from the product throughout the withdrawal period, lacks the separate confirmation step, or does not send an acknowledgement with the content, date and time on a durable medium without delay; ending a subscription or contract that could be entered online cannot be done online through the same channel, takes more steps than entering it, requires contacting a person, or is interrupted by more retention offers than the obligation allows; or a free trial or introductory price moves to a paid or higher-priced term without the notice the obligation requires",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Directive (EU) 2023/2673 amending Directive 2011/83/EU as regards financial services contracts concluded at a distance",
+          "edition": "2023/2673, applies from 2026-06-19",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/dir/2023/2673/oj",
+          "locator": "Article 11a of Directive 2011/83/EU (withdrawal function)"
+        },
+        {
+          "title": "Restore Online Shoppers' Confidence Act",
+          "edition": "15 U.S.C. 8401-8405",
+          "grade": "standard",
+          "url": "https://www.ftc.gov/legal-library/browse/statutes/restore-online-shoppers-confidence-act",
+          "locator": "section 8403(3), simple mechanisms to stop recurring charges"
+        },
+        {
+          "title": "California Automatic Renewal Law",
+          "edition": "Business and Professions Code 17600-17606, as amended by AB 2863 (2024)",
+          "grade": "standard",
+          "url": "https://leginfo.legislature.ca.gov/",
+          "locator": "section 17602 (online cancellation, notices)"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L3-PAY-12",
+      "name": "Payment shows what is authorised",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: the screen where the payer authenticates or confirms a payment does not show the exact amount and payee that the authentication is bound to; a payment whose amount or payee changed after authentication is executed without a new authentication; where payee verification applies, the result of the check (match, close match, no match, or check not possible) is not shown to the payer before they authorise, a close match does not show the name held for the account, or the payer cannot stop the payment at that point; or the result is shown only after the payment was submitted",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Commission Delegated Regulation (EU) 2018/389, regulatory technical standards for strong customer authentication",
+          "edition": "2018/389",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg_del/2018/389/oj",
+          "locator": "Article 5 (dynamic linking)"
+        },
+        {
+          "title": "Directive (EU) 2015/2366 on payment services (PSD2)",
+          "edition": "2015/2366",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/dir/2015/2366/oj",
+          "locator": "Article 97"
+        },
+        {
+          "title": "Regulation (EU) 2024/886 on instant credit transfers in euro",
+          "edition": "2024/886, verification of payee applies from 2025-10-09 in the euro area",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/886/oj",
+          "locator": "Article 5c of Regulation (EU) 260/2012 (verification of the payee)"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L3-PRC-13",
+      "name": "Truthful price and order commitment",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: the first price shown for a product omits a mandatory fee or charge added later in the journey, other than one the applicable obligation lets that price exclude (such as government charges and shipping under the FTC fees rule) or one that cannot be calculated in advance, either way disclosed as that obligation requires; a price reduction is announced against a prior price that is not the lowest price applied in the period the obligation sets (at least the 30 days before the reduction in the EU), checked against the product's own price history; the control that places an order with an obligation to pay is not labelled with the required wording or an unambiguous equivalent; an extra paid item or option is pre-selected; or the amount charged differs from the total on the final confirmation",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Directive 2011/83/EU on consumer rights, as amended",
+          "edition": "consolidated",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/dir/2011/83/oj",
+          "locator": "Articles 6(1)(e), 8(2) and 22"
+        },
+        {
+          "title": "Directive 98/6/EC on price indication, as amended by Directive (EU) 2019/2161",
+          "edition": "2019/2161, applies from 2022-05-28",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/dir/1998/6/oj",
+          "locator": "Article 6a (prior price)"
+        },
+        {
+          "title": "Digital Markets, Competition and Consumers Act 2024",
+          "edition": "consumer provisions in force 2025-04-06",
+          "grade": "standard",
+          "url": "https://www.legislation.gov.uk/ukpga/2024/13/contents",
+          "locator": "Part 4, Chapter 1 and Schedule 20 (drip pricing)"
+        },
+        {
+          "title": "FTC Trade Regulation Rule on Unfair or Deceptive Fees, 16 CFR part 464",
+          "edition": "effective 2025-05-12",
+          "grade": "standard",
+          "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-464",
+          "locator": "section 464.2 (total price for live-event tickets and short-term lodging)"
+        }
+      ],
+      "mappings": {}
+    },
+    {
+      "id": "L3-CSP-14",
+      "name": "Script integrity on payment pages",
+      "layer": "L3",
+      "set": "user-facing-controls",
+      "source": "controls/user-facing-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds, for every page on which a person's browser enters or can reach payment account data, including pages that embed a payment provider's form where the entity's validation route applies the requirements to them (recorded under L0-REG-07): a script that runs on the page, first-party or third-party, is missing from an inventory that records why it is needed and who authorised it; a script can load or run without an integrity mechanism that either refuses code that was not authorised (such as Subresource Integrity or a Content Security Policy that allows only listed hashes or nonces) or detects it and alerts (such as monitoring of the scripts the browser receives), and an injected or altered script is neither refused nor alerted on; or a change to the page's scripts, or to its security-relevant HTTP headers as the browser receives them, is not detected and alerted within the interval the obligation sets (at least weekly under PCI DSS, or as the entity's targeted risk analysis decides)",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [
+        {
+          "title": "Payment Card Industry Data Security Standard (PCI DSS)",
+          "edition": "v4.0.1 (2024-06); future-dated requirements mandatory from 2025-03-31",
+          "grade": "standard",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "locator": "requirements 6.4.3 and 11.6.1"
+        }
+      ],
+      "mappings": {
+        "owasp-asvs-5.0": [
+          "V3"
+        ],
+        "pci-dss-4.0.1": [
+          "6",
+          "6.4.3",
+          "11",
+          "11.6.1"
         ]
       }
     },
@@ -1254,8 +2027,17 @@
         "azure-well-architected": [
           "ai-reliability"
         ],
+        "csa-aicm-1.1": [
+          "DSP"
+        ],
+        "csa-maestro-2025": [
+          "layer-2"
+        ],
         "google-cloud-well-architected": [
           "ai-reliability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.7.4"
         ]
       }
     },
@@ -1283,8 +2065,21 @@
         "azure-well-architected": [
           "ai-reliability"
         ],
+        "csa-aicm-1.1": [
+          "DSP"
+        ],
+        "csa-maestro-2025": [
+          "layer-2"
+        ],
+        "eu-ai-act-2024-1689": [
+          "10"
+        ],
         "google-cloud-well-architected": [
           "ai-reliability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.7.4",
+          "A.7.6"
         ],
         "owasp-aisvs-1.01": [
           "C1"
@@ -1315,11 +2110,33 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "3"
+        ],
+        "csa-aicm-1.1": [
+          "DSP",
+          "STA"
+        ],
+        "csa-ccm-4.1": [
+          "DSP"
+        ],
+        "csa-maestro-2025": [
+          "layer-2"
+        ],
+        "eu-ai-act-2024-1689": [
+          "10"
+        ],
         "eu-cra-annex-i": [
           "I.2.g"
         ],
         "google-cloud-well-architected": [
           "ai-security"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.3",
+          "A.7.2",
+          "A.7.3",
+          "A.7.5"
         ],
         "owasp-aisvs-1.01": [
           "C1"
@@ -1352,7 +2169,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-iec-42001-2023": [
+          "A.7.2"
+        ]
+      }
     },
     {
       "id": "L4-DOM-05",
@@ -1402,8 +2223,18 @@
         "azure-well-architected": [
           "ai-performance-efficiency"
         ],
+        "csa-aicm-1.1": [
+          "MDS"
+        ],
+        "eu-ai-act-2024-1689": [
+          "10",
+          "15"
+        ],
         "google-cloud-well-architected": [
           "ai-performance-optimization"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
         ]
       }
     },
@@ -1433,9 +2264,19 @@
           "ai-reliability",
           "ai-performance-efficiency"
         ],
+        "csa-aicm-1.1": [
+          "GRC",
+          "MDS"
+        ],
+        "csa-maestro-2025": [
+          "layer-1"
+        ],
         "google-cloud-well-architected": [
           "ai-reliability",
           "ai-performance-optimization"
+        ],
+        "iso-iec-42001-2023": [
+          "A.5.4"
         ],
         "owasp-aisvs-1.01": [
           "C7"
@@ -1465,6 +2306,10 @@
         ],
         "azure-well-architected": [
           "ai-operational-excellence"
+        ],
+        "csa-aicm-1.1": [
+          "CCC",
+          "MDS"
         ],
         "google-cloud-well-architected": [
           "ai-operational-excellence"
@@ -1502,8 +2347,14 @@
         "azure-well-architected": [
           "ai-operational-excellence"
         ],
+        "csa-maestro-2025": [
+          "layer-3"
+        ],
         "google-cloud-well-architected": [
           "ai-operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
         ],
         "owasp-aisvs-1.01": [
           "C7"
@@ -1540,9 +2391,15 @@
           "ai-operational-excellence",
           "ai-performance-efficiency"
         ],
+        "csa-maestro-2025": [
+          "layer-5"
+        ],
         "google-cloud-well-architected": [
           "ai-operational-excellence",
           "ai-performance-optimization"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
         ]
       }
     },
@@ -1564,6 +2421,18 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "AIS",
+          "MDS"
+        ],
+        "csa-maestro-2025": [
+          "layer-2"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.3",
+          "A.7.5",
+          "A.7.6"
+        ],
         "owasp-aisvs-1.01": [
           "C3"
         ],
@@ -1597,6 +2466,9 @@
         "azure-well-architected": [
           "ai-reliability"
         ],
+        "csa-maestro-2025": [
+          "layer-2"
+        ],
         "google-cloud-well-architected": [
           "ai-reliability"
         ],
@@ -1625,7 +2497,12 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-iec-42001-2023": [
+          "A.7.4",
+          "A.7.6"
+        ]
+      }
     },
     {
       "id": "L4-MSR-14",
@@ -1644,7 +2521,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
+        ]
+      }
     },
     {
       "id": "L4-CMP-15",
@@ -1700,8 +2581,25 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "18"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "MDS",
+          "TVM"
+        ],
+        "csa-maestro-2025": [
+          "layer-1"
+        ],
+        "eu-ai-act-2024-1689": [
+          "15"
+        ],
         "google-cloud-well-architected": [
           "ai-security"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.4"
         ],
         "owasp-aisvs-1.01": [
           "C2",
@@ -1739,6 +2637,9 @@
           "ASI02",
           "ASI09"
         ],
+        "csa-maestro-2025": [
+          "layer-3"
+        ],
         "owasp-aisvs-1.01": [
           "C9"
         ]
@@ -1765,6 +2666,15 @@
         "owasp-agentic-top10-2026": [],
         "aws-well-architected": [
           "genai-reliability"
+        ],
+        "csa-aicm-1.1": [
+          "MDS"
+        ],
+        "csa-maestro-2025": [
+          "layer-1"
+        ],
+        "iso-iec-42001-2023": [
+          "A.5.4"
         ],
         "owasp-aisvs-1.01": [
           "C11"
@@ -1798,6 +2708,12 @@
         ],
         "azure-well-architected": [
           "ai-security"
+        ],
+        "csa-aicm-1.1": [
+          "DSP"
+        ],
+        "csa-maestro-2025": [
+          "layer-2"
         ],
         "google-cloud-well-architected": [
           "ai-security"
@@ -1839,6 +2755,9 @@
         "google-cloud-well-architected": [
           "ai-cost-optimization"
         ],
+        "iso-iec-42001-2023": [
+          "A.4.5"
+        ],
         "owasp-llm-top10-2025": [
           "LLM10"
         ]
@@ -1867,6 +2786,12 @@
         ],
         "azure-well-architected": [
           "reliability"
+        ],
+        "csa-aicm-1.1": [
+          "BCR"
+        ],
+        "csa-ccm-4.1": [
+          "BCR"
         ],
         "eu-cra-annex-i": [
           "I.2.h"
@@ -1911,6 +2836,12 @@
           "ai-reliability",
           "ai-performance-efficiency"
         ],
+        "csa-aicm-1.1": [
+          "BCR"
+        ],
+        "csa-ccm-4.1": [
+          "BCR"
+        ],
         "eu-cra-annex-i": [
           "I.2.h"
         ],
@@ -1923,6 +2854,9 @@
         "iso-25010-2023": [
           "performance-efficiency",
           "reliability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.4.5"
         ],
         "owasp-llm-top10-2025": [
           "LLM10"
@@ -1953,6 +2887,30 @@
         "azure-well-architected": [
           "security"
         ],
+        "cis-controls-8.1": [
+          "3",
+          "6",
+          "7",
+          "16",
+          "18"
+        ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "DSP",
+          "IAM",
+          "I&S",
+          "TVM"
+        ],
+        "csa-ccm-4.1": [
+          "AIS",
+          "DSP",
+          "IAM",
+          "I&S",
+          "TVM"
+        ],
+        "eu-ai-act-2024-1689": [
+          "15"
+        ],
         "eu-cra-annex-i": [
           "I.2.d",
           "II.3"
@@ -1978,6 +2936,12 @@
         ],
         "owasp-samm-2": [
           "V-ST"
+        ],
+        "pci-dss-4.0.1": [
+          "3",
+          "4",
+          "8",
+          "11"
         ]
       }
     },
@@ -2004,6 +2968,15 @@
         ],
         "azure-well-architected": [
           "reliability"
+        ],
+        "cis-controls-8.1": [
+          "11"
+        ],
+        "csa-aicm-1.1": [
+          "BCR"
+        ],
+        "csa-ccm-4.1": [
+          "BCR"
         ],
         "eu-cra-annex-i": [
           "I.2.c"
@@ -2046,11 +3019,30 @@
         "azure-well-architected": [
           "operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "8"
+        ],
+        "csa-aicm-1.1": [
+          "LOG"
+        ],
+        "csa-ccm-4.1": [
+          "LOG"
+        ],
+        "csa-maestro-2025": [
+          "layer-5"
+        ],
+        "eu-ai-act-2024-1689": [
+          "12"
+        ],
         "eu-cra-annex-i": [
           "I.2.l"
         ],
         "google-cloud-well-architected": [
           "operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.6",
+          "A.6.2.8"
         ],
         "owasp-aisvs-1.01": [
           "C12"
@@ -2060,6 +3052,9 @@
         ],
         "owasp-samm-2": [
           "O-IM"
+        ],
+        "pci-dss-4.0.1": [
+          "10"
         ]
       }
     },
@@ -2087,11 +3082,26 @@
         "azure-well-architected": [
           "operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "4"
+        ],
+        "csa-aicm-1.1": [
+          "AIS"
+        ],
+        "csa-ccm-4.1": [
+          "AIS"
+        ],
+        "csa-maestro-2025": [
+          "layer-4"
+        ],
         "google-cloud-well-architected": [
           "operational-excellence"
         ],
         "iso-25010-2023": [
           "flexibility"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.5"
         ],
         "owasp-aisvs-1.01": [
           "C4"
@@ -2119,6 +3129,15 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "LOG"
+        ],
+        "csa-ccm-4.1": [
+          "LOG"
+        ],
+        "csa-maestro-2025": [
+          "layer-5"
+        ],
         "owasp-asvs-5.0": [
           "V16"
         ]
@@ -2141,7 +3160,14 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "csa-aicm-1.1": [
+          "I&S"
+        ],
+        "csa-ccm-4.1": [
+          "I&S"
+        ]
+      }
     },
     {
       "id": "L5-ACT-09",
@@ -2166,6 +3192,13 @@
         ],
         "azure-well-architected": [
           "ai-security"
+        ],
+        "csa-aicm-1.1": [
+          "IAM",
+          "TVM"
+        ],
+        "csa-maestro-2025": [
+          "layer-3"
         ],
         "google-cloud-well-architected": [
           "ai-security"
@@ -2206,6 +3239,19 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "cis-controls-8.1": [
+          "5",
+          "6"
+        ],
+        "csa-aicm-1.1": [
+          "IAM"
+        ],
+        "csa-ccm-4.1": [
+          "IAM"
+        ],
+        "csa-maestro-2025": [
+          "layer-6"
+        ],
         "eu-cra-annex-i": [
           "I.2.d"
         ],
@@ -2243,6 +3289,9 @@
         "owasp-agentic-top10-2026": [
           "ASI04",
           "ASI08"
+        ],
+        "csa-maestro-2025": [
+          "layer-4"
         ],
         "eu-cra-annex-i": [
           "I.2.k"
@@ -2283,6 +3332,16 @@
         "azure-well-architected": [
           "ai-security"
         ],
+        "csa-aicm-1.1": [
+          "AIS",
+          "I&S"
+        ],
+        "csa-ccm-4.1": [
+          "I&S"
+        ],
+        "csa-maestro-2025": [
+          "layer-4"
+        ],
         "eu-cra-annex-i": [
           "I.2.k"
         ],
@@ -2322,6 +3381,10 @@
         ],
         "azure-well-architected": [
           "ai-reliability"
+        ],
+        "csa-maestro-2025": [
+          "layer-7",
+          "cross-layer"
         ],
         "eu-cra-annex-i": [
           "I.2.i"
@@ -2365,11 +3428,29 @@
         "azure-well-architected": [
           "ai-reliability"
         ],
+        "cis-controls-8.1": [
+          "17"
+        ],
+        "csa-aicm-1.1": [
+          "SEF"
+        ],
+        "csa-ccm-4.1": [
+          "SEF"
+        ],
+        "csa-maestro-2025": [
+          "cross-layer"
+        ],
+        "eu-ai-act-2024-1689": [
+          "14"
+        ],
         "google-cloud-well-architected": [
           "ai-reliability"
         ],
         "iso-25010-2023": [
           "safety"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.6"
         ],
         "owasp-aisvs-1.01": [
           "C9"
@@ -2409,6 +3490,17 @@
           "ai-reliability",
           "ai-operational-excellence"
         ],
+        "csa-aicm-1.1": [
+          "BCR",
+          "CCC"
+        ],
+        "csa-ccm-4.1": [
+          "BCR",
+          "CCC"
+        ],
+        "csa-maestro-2025": [
+          "layer-4"
+        ],
         "eu-cra-annex-i": [
           "I.2.h"
         ],
@@ -2417,6 +3509,9 @@
           "reliability",
           "ai-operational-excellence",
           "ai-reliability"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.5"
         ]
       }
     },
@@ -2433,11 +3528,18 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. The gate applying them is itself tested once per change to it: missing, expired, failing and unassessed critical evidence each block, and complete fresh passing evidence recommends. The test covers every BLOCK condition in the decision policy on its own: a critical instance at each non-PASS status, an unresolved critical claim, material counterevidence, critical scope missing from the plan, and an absent required approval. A confirmed FAIL stays FAIL whatever happens later in the run (a cap, a retry, another tool's error), and the candidate is checked unchanged at the end of the run. For a small project the gate can be a written checklist walked through these cases",
-      "version": 2,
+      "pass_condition": "Releases follow the decision policy's release rules: every planned critical instance PASS with fresh evidence, no unapproved failure or unknown. At R1 and R2 that includes the sign-off rule: a critical instance that is only PARTIAL or NOT_ASSESSED is a named condition, not a PASS. The gate applying them is itself tested once per change to it, with every [gate test case](#gate-test-cases) on its own: each BLOCK condition in the decision policy, each sign-off case, and complete fresh passing evidence giving RECOMMEND. A confirmed FAIL stays FAIL whatever happens later in the run (a cap, a retry, another tool's error), and the candidate is checked unchanged at the end of the run. For a small project the gate can be a written checklist walked through these cases",
+      "version": 3,
       "status": "active",
-      "changed_in": "0.4.0",
+      "changed_in": "0.6.0",
       "sources": [
+        {
+          "title": "Owner decision on release blocking at R1 and R2",
+          "edition": "2026-12-05",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.6.0"
+        },
         {
           "title": "Review findings on the framework's own pull requests",
           "edition": "2026-12-04 harvest",
@@ -2453,11 +3555,25 @@
         "azure-well-architected": [
           "operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "16"
+        ],
+        "csa-aicm-1.1": [
+          "A&A",
+          "CCC"
+        ],
+        "csa-ccm-4.1": [
+          "A&A",
+          "CCC"
+        ],
         "eu-cra-annex-i": [
           "I.2.a"
         ],
         "google-cloud-well-architected": [
           "operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.1.3"
         ],
         "nist-ssdf-1.1": [
           "PO.4"
@@ -2491,6 +3607,20 @@
           "operational-excellence",
           "ai-operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "7"
+        ],
+        "csa-aicm-1.1": [
+          "CCC",
+          "MDS"
+        ],
+        "csa-ccm-4.1": [
+          "CCC"
+        ],
+        "eu-ai-act-2024-1689": [
+          "26",
+          "72"
+        ],
         "eu-cra-annex-i": [
           "I.2.c",
           "II.2"
@@ -2498,6 +3628,9 @@
         "google-cloud-well-architected": [
           "operational-excellence",
           "ai-operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.6"
         ],
         "nist-ssdf-1.1": [
           "RV.1",
@@ -2508,6 +3641,9 @@
         ],
         "owasp-samm-2": [
           "O-EM"
+        ],
+        "pci-dss-4.0.1": [
+          "11"
         ]
       }
     },
@@ -2544,6 +3680,18 @@
         "azure-well-architected": [
           "operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "7",
+          "16"
+        ],
+        "csa-aicm-1.1": [
+          "SEF",
+          "TVM"
+        ],
+        "csa-ccm-4.1": [
+          "SEF",
+          "TVM"
+        ],
         "eu-cra-annex-i": [
           "II.2"
         ],
@@ -2578,8 +3726,30 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "A&A",
+          "GRC"
+        ],
+        "csa-ccm-4.1": [
+          "A&A",
+          "GRC"
+        ],
+        "csa-maestro-2025": [
+          "layer-6"
+        ],
+        "eu-ai-act-2024-1689": [
+          "9"
+        ],
+        "iso-iec-42001-2023": [
+          "A.3.2",
+          "A.5.3",
+          "A.10.2"
+        ],
         "nist-ssdf-1.1": [
           "PO.2"
+        ],
+        "pci-dss-4.0.1": [
+          "12"
         ]
       }
     },
@@ -2610,6 +3780,16 @@
         }
       ],
       "mappings": {
+        "csa-aicm-1.1": [
+          "A&A"
+        ],
+        "csa-ccm-4.1": [
+          "A&A"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.3",
+          "A.6.2.7"
+        ],
         "nist-ssdf-1.1": [
           "PO.3",
           "PS.3"
@@ -2663,7 +3843,11 @@
       "version": 1,
       "status": "active",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "csa-maestro-2025": [
+          "cross-layer"
+        ]
+      }
     },
     {
       "id": "L6-REG-08",
@@ -2683,8 +3867,26 @@
       "status": "active",
       "sources": [],
       "mappings": {
+        "csa-aicm-1.1": [
+          "A&A",
+          "GRC"
+        ],
+        "csa-ccm-4.1": [
+          "A&A",
+          "GRC"
+        ],
+        "csa-maestro-2025": [
+          "layer-6"
+        ],
+        "eu-ai-act-2024-1689": [
+          "11"
+        ],
         "google-cloud-well-architected": [
           "security"
+        ],
+        "iso-iec-42001-2023": [
+          "A.5.3",
+          "A.8.5"
         ],
         "owasp-samm-2": [
           "G-PC"
@@ -2718,14 +3920,35 @@
           "ASI09",
           "ASI10"
         ],
+        "cis-controls-8.1": [
+          "8"
+        ],
+        "csa-aicm-1.1": [
+          "LOG"
+        ],
+        "csa-ccm-4.1": [
+          "LOG"
+        ],
+        "csa-maestro-2025": [
+          "layer-5"
+        ],
+        "eu-ai-act-2024-1689": [
+          "12"
+        ],
         "eu-cra-annex-i": [
           "I.2.l"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.8"
         ],
         "owasp-aisvs-1.01": [
           "C12"
         ],
         "owasp-asvs-5.0": [
           "V16"
+        ],
+        "pci-dss-4.0.1": [
+          "10"
         ]
       }
     },
@@ -2760,6 +3983,10 @@
         ],
         "google-cloud-well-architected": [
           "ai-operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.5",
+          "A.9.2"
         ]
       }
     },
@@ -2795,8 +4022,21 @@
         "azure-well-architected": [
           "ai-operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "5"
+        ],
+        "csa-aicm-1.1": [
+          "GRC",
+          "IAM"
+        ],
+        "csa-maestro-2025": [
+          "layer-7"
+        ],
         "google-cloud-well-architected": [
           "ai-operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.3.2"
         ],
         "owasp-samm-2": [
           "O-OM"
@@ -2833,8 +4073,21 @@
         "azure-well-architected": [
           "ai-operational-excellence"
         ],
+        "csa-aicm-1.1": [
+          "LOG"
+        ],
+        "csa-maestro-2025": [
+          "layer-5"
+        ],
+        "eu-ai-act-2024-1689": [
+          "72"
+        ],
         "google-cloud-well-architected": [
           "ai-operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.6.2.6",
+          "A.9.4"
         ],
         "owasp-aisvs-1.01": [
           "C12"
@@ -2869,8 +4122,23 @@
         "azure-well-architected": [
           "ai-operational-excellence"
         ],
+        "cis-controls-8.1": [
+          "17"
+        ],
+        "csa-aicm-1.1": [
+          "SEF"
+        ],
+        "csa-ccm-4.1": [
+          "SEF"
+        ],
+        "eu-ai-act-2024-1689": [
+          "73"
+        ],
         "google-cloud-well-architected": [
           "ai-operational-excellence"
+        ],
+        "iso-iec-42001-2023": [
+          "A.8.4"
         ],
         "owasp-samm-2": [
           "O-IM"
@@ -2895,7 +4163,56 @@
       "status": "active",
       "introduced_in": "0.4.0",
       "sources": [],
-      "mappings": {}
+      "mappings": {
+        "csa-aicm-1.1": [
+          "A&A"
+        ],
+        "csa-ccm-4.1": [
+          "A&A"
+        ]
+      }
+    },
+    {
+      "id": "L6-TPA-15",
+      "name": "Third-party product assurance",
+      "layer": "L6",
+      "set": "third-party-controls",
+      "source": "controls/third-party-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds: what was assessed is not pinned (a commit, an image digest, a package hash, or for a hosted product its address, the version it showed and the date); a supplier's document (certificate, audit report, questionnaire answer, penetration test summary) was counted as evidence that a control passed; a release went ahead while a critical instance was NOT_ASSESSED (third-party assessment applies the decision policy's strict rule at every tier, so no acceptance, sign-off condition or waiver lifts it: only the input that lets it be tested, or a prospectively approved, independently reviewed narrowing of scope or intended use that removes it); a NOT_ASSESSED control does not name the input that would let the assessor test it; the exit path was never exercised, meaning a full export of the buyer's data in a form the buyer could load elsewhere; a change seen since the last assessment (a new version or digest, a new host contacted, a changed header, permission or granted scope) was not triaged; or an active test (malformed input, access to another account's records, load, injection) ran against an instance the supplier hosts without a recorded authorization that covers its hosts, accounts and time window.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.6.0",
+      "sources": [],
+      "mappings": {
+        "cis-controls-8.1": [
+          "15"
+        ],
+        "csa-aicm-1.1": [
+          "STA"
+        ],
+        "csa-ccm-4.1": [
+          "STA"
+        ],
+        "csa-maestro-2025": [
+          "layer-7"
+        ],
+        "iso-iec-42001-2023": [
+          "A.10.3"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.4"
+        ],
+        "owasp-samm-2": [
+          "D-SR"
+        ]
+      }
     }
   ],
   "retired": [

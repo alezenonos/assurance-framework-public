@@ -1,0 +1,33 @@
+# Mapped at control level (the 18 CIS Controls), not at Safeguard level. The CIS Controls are licensed
+# CC BY-NC-ND 4.0: commercial use needs CIS's approval and adapted material may not be distributed, so this
+# file holds only the control numbers and names, which identify where to look; no Safeguard text or titles
+# are reproduced. Read the controls from CIS. The CIS Controls cover a whole enterprise: devices, networks,
+# e-mail, malware defences and staff training are outside what the framework assesses and are listed as
+# gaps. CIS Benchmarks (hardening guides per product) are not mapped.
+id: cis-controls-8.1
+title: CIS Critical Security Controls
+edition: "8.1 (current on cisecurity.org, read 2026-12-07)"
+status: final
+url: https://www.cisecurity.org/controls/cis-controls-list
+licence: "CC BY-NC-ND 4.0 with CIS terms; control names only, no Safeguard text reproduced"
+grade: standard
+granularity: control
+items:
+  - {id: "1", title: Inventory and Control of Enterprise Assets, controls: [], note: "Enterprise devices are outside the framework's evidence; L0-SCP-06 inventories the product's own scope and dependencies, not the enterprise's assets."}
+  - {id: "2", title: Inventory and Control of Software Assets, controls: [L0-SCP-06, L1-BLD-02, L1-SUP-07], note: "Covers the product's own components and what it loads; the enterprise software inventory is outside the framework's evidence."}
+  - {id: "3", title: Data Protection, controls: [L1-SEC-03, L2-OUT-12, L2-CTX-13, L4-DAT-03, L5-SEC-03]}
+  - {id: "4", title: Secure Configuration of Enterprise Assets and Software, controls: [L1-CFG-05, L1-PRIV-10, L5-ART-06], note: "Covers the product's configuration and deployed path; hardening of enterprise devices and servers is outside the framework's evidence."}
+  - {id: "5", title: Account Management, controls: [L1-PRIV-10, L5-IDN-10, L6-AGR-11]}
+  - {id: "6", title: Access Control Management, controls: [L1-EXP-06, L1-PRIV-10, L5-SEC-03, L5-IDN-10]}
+  - {id: "7", title: Continuous Vulnerability Management, controls: [L1-SEC-03, L5-SEC-03, L6-DRIFT-02, L6-ISS-03]}
+  - {id: "8", title: Audit Log Management, controls: [L2-CTX-13, L5-OBS-05, L6-AUD-09]}
+  - {id: "9", title: Email and Web Browser Protections, controls: [], note: "Staff e-mail and browsers are outside the framework's evidence."}
+  - {id: "10", title: Malware Defenses, controls: [], note: "Anti-malware on enterprise devices is not assessed. L1-SUP-07 refuses unpinned or changed components the product loads, which is a small part of this control."}
+  - {id: "11", title: Data Recovery, controls: [L5-REC-04]}
+  - {id: "12", title: Network Infrastructure Management, controls: [], note: "Network infrastructure is outside the framework's evidence."}
+  - {id: "13", title: Network Monitoring and Defense, controls: [], note: "Network monitoring is outside the framework's evidence; L5-OBS-05 and L6-ENV-12 monitor the product, not the network."}
+  - {id: "14", title: Security Awareness and Skills Training, controls: [], note: "Staff training is outside the framework's evidence."}
+  - {id: "15", title: Service Provider Management, controls: [L0-SCP-06, L1-SUP-07, L6-TPA-15]}
+  - {id: "16", title: Application Software Security, controls: [L1-ARC-01, L1-BLD-02, L1-SEC-03, L1-MNT-04, L2-NEG-05, L2-REG-06, L2-COV-08, L5-SEC-03, L6-GATE-01, L6-ISS-03], note: "The control closest to the framework's purpose."}
+  - {id: "17", title: Incident Response Management, controls: [L5-KIL-14, L6-INC-13]}
+  - {id: "18", title: Penetration Testing, controls: [L4-ADV-16, L5-SEC-03], note: "L5-SEC-03 covers authorised, scoped tests of the product; enterprise-wide penetration testing is outside the framework's evidence."}

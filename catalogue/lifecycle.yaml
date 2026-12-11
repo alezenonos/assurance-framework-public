@@ -18,9 +18,10 @@ controls:
   L1-FIT-09:
     introduced_in: 0.3.0
   L6-GATE-01:
-    version: 2
-    changed_in: 0.4.0
+    version: 3
+    changed_in: "0.6.0"
     sources:
+      - {title: "Owner decision on release blocking at R1 and R2", edition: "2026-12-05", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families fail-open verdict; incomplete scope"}
   L6-ISS-03:
     version: 2
@@ -34,6 +35,44 @@ controls:
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families containment bypass; stale derived output"}
   L6-AIN-14:
     introduced_in: 0.4.0
+  L0-SEM-01:
+    version: 2
+    changed_in: "0.6.0"
+    sources:
+      - {title: "Owner decision on catching subtle bugs and misread requirements", edition: "2026-12-09", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
+      - {title: "ISO/IEC/IEEE 29148 Systems and software engineering: Life cycle processes: Requirements engineering", edition: "2018", grade: standard, url: "https://www.iso.org/standard/72089.html", locator: "5.2.5 characteristics of individual requirements"}
+      - {title: "Uncovering Systematic Failures of LLMs in Verifying Code Against Natural Language Specifications", edition: "arXiv 2508.12358 (2025)", grade: preprint, url: "https://arxiv.org/abs/2508.12358", locator: "over-correction of correct code"}
+  L0-REQ-02:
+    version: 2
+    changed_in: "0.6.0"
+    sources:
+      - {title: "Owner decision on catching subtle bugs and misread requirements", edition: "2026-12-09", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
+      - {title: "ISO/IEC/IEEE 29148 Systems and software engineering: Life cycle processes: Requirements engineering", edition: "2018", grade: standard, url: "https://www.iso.org/standard/72089.html", locator: "5.2.5 characteristics of individual requirements"}
+  L2-NUM-03:
+    version: 2
+    changed_in: "0.6.0"
+    sources:
+      - {title: "Owner decision on catching subtle bugs and misread requirements", edition: "2026-12-09", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
+      - {title: "Agentic Property-Based Testing: Finding Bugs Across the Python Ecosystem", edition: "arXiv 2510.09907 (2025)", grade: preprint, url: "https://arxiv.org/abs/2510.09907", locator: "evaluation across 100 packages"}
+  L2-NEG-05:
+    version: 2
+    changed_in: "0.6.0"
+    sources:
+      - {title: "Owner decision on catching subtle bugs and misread requirements", edition: "2026-12-09", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
+      - {title: "NIST SP 800-218 Secure Software Development Framework", edition: "1.1 (2022-02)", grade: standard, url: "https://csrc.nist.gov/pubs/sp/800/218/final", locator: "PW.8, PW.8.2"}
+      - {title: "Agentic Property-Based Testing: Finding Bugs Across the Python Ecosystem", edition: "arXiv 2510.09907 (2025)", grade: preprint, url: "https://arxiv.org/abs/2510.09907", locator: "evaluation across 100 packages"}
+  L2-REG-06:
+    version: 2
+    changed_in: "0.6.0"
+    sources:
+      - {title: "Owner decision on catching subtle bugs and misread requirements", edition: "2026-12-09", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
+      - {title: "Mutation-Guided LLM-based Test Generation at Meta", edition: "FSE 2025", grade: peer-reviewed, url: "https://arxiv.org/abs/2501.12862", locator: "results: tests a line-coverage criterion would discard"}
+  L3-JRN-01:
+    version: 2
+    changed_in: "0.6.0"
+    sources:
+      - {title: "Owner decision on catching subtle bugs and misread requirements", edition: "2026-12-09", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.6.0"}
+      - {title: "Uncovering Systematic Failures of LLMs in Verifying Code Against Natural Language Specifications", edition: "arXiv 2508.12358 (2025)", grade: preprint, url: "https://arxiv.org/abs/2508.12358", locator: "over-correction of correct code"}
   L1-PRIV-10:
     introduced_in: "0.5.0"
   L5-ROL-15:
@@ -42,3 +81,48 @@ controls:
     introduced_in: "0.5.0"
   L4-TOK-20:
     introduced_in: "0.5.0"
+  L6-TPA-15:
+    introduced_in: "0.6.0"
+  L3-ACC-08:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Directive (EU) 2019/882 on the accessibility requirements for products and services (European Accessibility Act)", edition: "2019, applies from 2025-06-28", grade: standard, url: "https://eur-lex.europa.eu/eli/dir/2019/882/oj", locator: "Article 4 and Annex I"}
+      - {title: "ETSI EN 301 549 Accessibility requirements for ICT products and services", edition: "V3.2.1 (2021-03); V4.1.1 (2026-09) pending citation", grade: standard, url: "https://www.etsi.org/standards", locator: "clauses 9 and 11"}
+      - {title: "Web Content Accessibility Guidelines (WCAG) 2.2", edition: "W3C Recommendation 2024-12-12", grade: standard, url: "https://www.w3.org/TR/WCAG22/", locator: "Level A and AA success criteria"}
+      - {title: "Nondiscrimination on the Basis of Disability; Accessibility of Web Information and Content of State and Local Government Entities (ADA Title II)", edition: "28 CFR part 35 subpart H (2024), compliance dates extended by interim final rule 2026-04-20", grade: standard, url: "https://www.govinfo.gov/content/pkg/FR-2026-04-20/html/2026-07663.htm", locator: "28 CFR 35.200, WCAG 2.1 Level AA"}
+  L3-AID-09:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Regulation (EU) 2024/1689 laying down harmonised rules on artificial intelligence (AI Act), as amended", edition: "2024/1689; Article 50 applies from 2026-08-02", grade: standard, url: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", locator: "Article 50(1) to (5)"}
+      - {title: "Code of Practice on marking and labelling of AI-generated content", edition: "final, 2026-06-10", grade: standard, url: "https://digital-strategy.ec.europa.eu/en/news/commission-publishes-code-practice-marking-and-labelling-ai-generated-content", locator: "provider measures on machine-readable marking; deployer measures on labelling"}
+  L3-CHO-10:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Directive 2002/58/EC on privacy and electronic communications (ePrivacy Directive), as amended", edition: "2009/136/EC amendment", grade: standard, url: "https://eur-lex.europa.eu/eli/dir/2002/58/oj", locator: "Article 5(3)"}
+      - {title: "Regulation (EU) 2016/679 (GDPR)", edition: "2016/679", grade: standard, url: "https://eur-lex.europa.eu/eli/reg/2016/679/oj", locator: "Articles 4(11) and 7(3)"}
+      - {title: "EDPB Report of the work undertaken by the Cookie Banner Taskforce", edition: "2023-01-17", grade: standard, url: "https://www.edpb.europa.eu/our-work-tools/our-documents/other/report-work-undertaken-cookie-banner-taskforce_en", locator: "reject button on the first layer"}
+      - {title: "California Consumer Privacy Act regulations, 11 CCR", edition: "as amended, in force 2026", grade: standard, url: "https://cppa.ca.gov/regulations/", locator: "sections 7004 (symmetry in choice, dark patterns) and 7025 (opt-out preference signals)"}
+      - {title: "Regulation (EU) 2022/2065 (Digital Services Act)", edition: "2022/2065", grade: standard, url: "https://eur-lex.europa.eu/eli/reg/2022/2065/oj", locator: "Article 25"}
+  L3-EXIT-11:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Directive (EU) 2023/2673 amending Directive 2011/83/EU as regards financial services contracts concluded at a distance", edition: "2023/2673, applies from 2026-06-19", grade: standard, url: "https://eur-lex.europa.eu/eli/dir/2023/2673/oj", locator: "Article 11a of Directive 2011/83/EU (withdrawal function)"}
+      - {title: "Restore Online Shoppers' Confidence Act", edition: "15 U.S.C. 8401-8405", grade: standard, url: "https://www.ftc.gov/legal-library/browse/statutes/restore-online-shoppers-confidence-act", locator: "section 8403(3), simple mechanisms to stop recurring charges"}
+      - {title: "California Automatic Renewal Law", edition: "Business and Professions Code 17600-17606, as amended by AB 2863 (2024)", grade: standard, url: "https://leginfo.legislature.ca.gov/", locator: "section 17602 (online cancellation, notices)"}
+  L3-PAY-12:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Commission Delegated Regulation (EU) 2018/389, regulatory technical standards for strong customer authentication", edition: "2018/389", grade: standard, url: "https://eur-lex.europa.eu/eli/reg_del/2018/389/oj", locator: "Article 5 (dynamic linking)"}
+      - {title: "Directive (EU) 2015/2366 on payment services (PSD2)", edition: "2015/2366", grade: standard, url: "https://eur-lex.europa.eu/eli/dir/2015/2366/oj", locator: "Article 97"}
+      - {title: "Regulation (EU) 2024/886 on instant credit transfers in euro", edition: "2024/886, verification of payee applies from 2025-10-09 in the euro area", grade: standard, url: "https://eur-lex.europa.eu/eli/reg/2024/886/oj", locator: "Article 5c of Regulation (EU) 260/2012 (verification of the payee)"}
+  L3-PRC-13:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Directive 2011/83/EU on consumer rights, as amended", edition: "consolidated", grade: standard, url: "https://eur-lex.europa.eu/eli/dir/2011/83/oj", locator: "Articles 6(1)(e), 8(2) and 22"}
+      - {title: "Directive 98/6/EC on price indication, as amended by Directive (EU) 2019/2161", edition: "2019/2161, applies from 2022-05-28", grade: standard, url: "https://eur-lex.europa.eu/eli/dir/1998/6/oj", locator: "Article 6a (prior price)"}
+      - {title: "Digital Markets, Competition and Consumers Act 2024", edition: "consumer provisions in force 2025-04-06", grade: standard, url: "https://www.legislation.gov.uk/ukpga/2024/13/contents", locator: "Part 4, Chapter 1 and Schedule 20 (drip pricing)"}
+      - {title: "FTC Trade Regulation Rule on Unfair or Deceptive Fees, 16 CFR part 464", edition: "effective 2025-05-12", grade: standard, url: "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-464", locator: "section 464.2 (total price for live-event tickets and short-term lodging)"}
+  L3-CSP-14:
+    introduced_in: "0.6.0"
+    sources:
+      - {title: "Payment Card Industry Data Security Standard (PCI DSS)", edition: "v4.0.1 (2024-06); future-dated requirements mandatory from 2025-03-31", grade: standard, url: "https://www.pcisecuritystandards.org/document_library/", locator: "requirements 6.4.3 and 11.6.1"}

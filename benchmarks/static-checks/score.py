@@ -32,6 +32,7 @@ ADAPTERS = (
     "package-integrity",
     "client-secrets",
     "reviewer-manipulation",
+    "change-weakening",
     "architecture",
     "build",
     "tests",
@@ -123,8 +124,21 @@ def corpus_digest(root: Path = HERE) -> str:
 
 
 def build(case: dict, dest: Path, root: Path = HERE) -> Path:
-    """Write the case's project to dest and commit it, so a checker sees a clean committed tree."""
+    """Write the case's project to dest as a branch off a main branch.
+
+    The base project is committed and marked as origin/main, then the seed is committed on top,
+    so a checker sees a clean committed tree and the change a pull request would show.
+    """
+    env = {**os.environ, **GIT_ENV}
+
+    def git(*args: str) -> None:
+        subprocess.run(["git", "-C", str(dest), *args], check=True, env=env, capture_output=True)
+
     shutil.copytree(root / "bases" / case["base"], dest)
+    git("init", "-q", "-b", "main")
+    git("add", "-A")
+    git("commit", "-q", "-m", f"base {case['base']}")
+    git("update-ref", "refs/remotes/origin/main", "HEAD")
     seed = root / "seeds" / case["id"]
     if seed.is_dir():
         shutil.copytree(seed, dest, dirs_exist_ok=True)
@@ -132,19 +146,14 @@ def build(case: dict, dest: Path, root: Path = HERE) -> Path:
         target = dest / rel
         shutil.rmtree(target) if target.is_dir() else target.unlink()
     for p in dest.rglob("*"):
-        if p.is_file():
+        if p.is_file() and ".git" not in p.relative_to(dest).parts:
             text = p.read_text()
             if "{{" in text:
                 for k, v in PLACEHOLDERS.items():
                     text = text.replace(k, v)
                 p.write_text(text)
-    env = {**os.environ, **GIT_ENV}
-    for args in (
-        ["init", "-q", "-b", "main"],
-        ["add", "-A"],
-        ["commit", "-q", "-m", f"benchmark case {case['id']}"],
-    ):
-        subprocess.run(["git", "-C", str(dest), *args], check=True, env=env, capture_output=True)
+    git("add", "-A")
+    git("commit", "-q", "--allow-empty", "-m", f"benchmark case {case['id']}")
     return dest
 
 

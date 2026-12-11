@@ -41,17 +41,19 @@ its base with the files in `seeds/<case>/` laid over it and the paths in `remove
 to cover it, the file and line, and a CWE where one applies. Credential-shaped values are written
 as placeholders and filled in only when a case is built, so none is committed.
 
-Some seeded defects are ones no check claims to find (for example a missing ownership check). Their
-label names no check, and they are reported as **known gaps**: kept so the gap is visible, but apart
-from the recall on what the checks claim.
+A seeded defect that no check claims to find has a label that names no check, and is reported as a
+**known gap**: kept so the gap is visible, but apart from the recall on what the checks claim. A
+missing ownership check was the last one; it is now claimed by the check of what a change removes.
+The current corpus has no known gaps.
 
 ## How a run is scored
 
-1. Each case is built in a temporary folder and committed to a fresh git repository with a fixed
-   author and date, so the checker sees the same committed tree every time.
+1. Each case is built in a temporary folder as a fresh git repository with a fixed author and date:
+   the base project is committed and marked as `origin/main`, then the seed is committed on top. So
+   the checker sees the same committed tree every time, and the change a pull request would show.
 2. Only checks that need no model, browser, network service or running app are run: secrets, static
-   analysis, package integrity, client-side secrets, reviewer manipulation, architecture, build and
-   tests.
+   analysis, package integrity, client-side secrets, reviewer manipulation, what a change removes
+   (authorisation checks and security tests), architecture, build and tests.
 3. A finding **catches** a seeded defect when it is for the labelled control, names the labelled
    file, and (when a line is labelled) points within 3 lines of it. Any check may catch it. The
    labelled check only decides whether an uncaught defect counts as missed or as not assessed. One
@@ -106,5 +108,11 @@ findings, repeatability included.
   included, is blocked on the controls nobody assessed, so that verdict says nothing about these
   checks.
 - The numbers say how the checks behave on these cases, not on every codebase.
+- Some of the checker's rules were written after it missed cases here. Each such fix added new
+  seeded and trap cases it was not written against, but a full score on this corpus is still not
+  an independent measure. A blind holdout, written by someone who has not seen the checker, is the
+  planned answer.
+- In the reports, `semgrep-rules@<commit>` is the public Semgrep rule set at that commit, and
+  `checker-rules/` is the checker's own Semgrep rules, which are not published.
 - Next step: real open-source projects at pinned commits, with each finding triaged by a person, to
   measure false positives on code the makers did not write.

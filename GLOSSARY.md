@@ -30,10 +30,12 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 
 | Family | Meaning | Layers |
 |---|---|---|
+| ACC | Accessibility conformance | L3 |
 | ACT | Runtime action guardrails for deterministic automation | L5 |
 | ADV | Adversarial testing: goal pressure and injected instructions | L4 |
 | AGR | Agent registry and lifecycle | L6 |
 | AGT | Agent evaluation: task success and grounding | L4 |
+| AID | AI disclosure and content marking | L3 |
 | AIN | Assessor integrity | L6 |
 | ARC | Architecture | L1 |
 | ART | Actual artifact and deployed path | L5 |
@@ -41,11 +43,13 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | BLD | Reproducible build | L1 |
 | CAS | Cascade containment | L5 |
 | CFG | Configuration and enforcement integrity | L1 |
+| CHO | Fair consent and opt-out choices | L3 |
 | CLAIM | Claim interpretation by users | L3 |
 | CMP | Deterministic computation | L4 |
 | COM | Session composition (Rule of Two) | L1 |
 | COMP | Compositional assurance and change impact | L6 |
 | CON | Consumer compatibility of contracts | L2 |
+| CSP | Script integrity on payment pages | L3 |
 | CTX | Secrets kept out of model context and traces | L2 |
 | COV | Coverage (L2: test reach; L4: evidence coverage of a claim) | L2, L4 |
 | DAT | Data: freshness, consistency, provenance and rights | L4 |
@@ -61,6 +65,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | EVAL | Evaluator and test validity | L4 |
 | EVID | Evidence bound to behaviour, and gate equivalence | L6 |
 | EXE | Code execution containment | L5 |
+| EXIT | Exit as easy as entry: withdrawal and cancellation | L3 |
 | EXP | Least-agency exposure | L1 |
 | FIT | Architecture fitness: structural rules and thresholds checked on every change | L1 |
 | GATE | Evidence-based release gate | L6 |
@@ -84,6 +89,8 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | OBS | Observability | L5 |
 | OUT | Agent output handling | L2 |
 | POL | Policy ownership and semantic consistency | L0 |
+| PAY | Payment authorisation shows amount, payee and payee check | L3 |
+| PRC | Truthful price and order commitment | L3 |
 | PRIV | Least privilege and credential scope | L1 |
 | PRO | Protocol and terminal-state integrity | L2 |
 | REC | Recovery | L5 |
@@ -103,6 +110,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | SUP | Agentic supply chain | L1 |
 | TIER | Action tier map | L0 |
 | TOK | Token and cost envelope | L4 |
+| TPA | Third-party product assurance | L6 |
 | TRJ | Trajectory rules | L4 |
 | TRU | Trustworthy human approvals | L3 |
 | TST | Safe test execution | L5 |
@@ -138,7 +146,8 @@ Defined in the [decision policy](methodology/decision-policy.md) unless another 
 - **Action tier:** how far an AI agent may use one capability, set under [L0-TIER-08](controls/agent-controls.md#action-tiers): **T0** read only; **T1** acts alone, reversible and low impact; **T2** a person confirms first; **T3** never available to the agent. Action tiers are not risk tiers.
 - **Assessment status:** what the evidence supports about one control instance: **PASS**, **FAIL**, **PARTIAL**, **BLOCKED** (could not be completed), **NOT_ASSESSED**, **EXPIRED** or **NOT_APPLICABLE**.
 - **Inconclusive:** plain language for PARTIAL or BLOCKED, depending on the cause; not a status of its own.
-- **Release decision:** **BLOCK** (the release must not go ahead), **RECOMMEND WITH CONDITIONS** (only non-blocking gaps, each with an owner, expiry and monitoring), **RECOMMEND** (every planned critical instance PASS) and **APPROVAL** (the accountable person's own decision). BLOCKED is a status; BLOCK is a decision.
+- **Release decision:** **BLOCK** (the release must not go ahead), **RECOMMEND WITH CONDITIONS** (only non-blocking gaps, each with an owner, expiry and monitoring; at R1 and R2 this includes critical instances that are only PARTIAL or NOT_ASSESSED, as sign-off conditions), **RECOMMEND** (every planned critical instance PASS) and **APPROVAL** (the accountable person's own decision). BLOCKED is a status; BLOCK is a decision.
+- **Strict rule:** the release rules' BLOCK rule applied at R1 and R2 as well as at R3 and R4, so a critical instance that is only PARTIAL or NOT_ASSESSED blocks instead of becoming a sign-off condition. The operator who runs the gate, or a profile such as [black-box](profiles/black-box.md), chooses it ([decision policy](methodology/decision-policy.md#3-release-rules)).
 - **Evidence class:** how evidence was obtained: **STATIC** (read, not run), **ISOLATED** (run alone), **INTEGRATED** (real components run together), **DEPLOYED** (observed in the installed or deployed product), **EXTERNAL** (independent validation from outside the team). Claims about the deployed product need DEPLOYED evidence; claims about integrated behaviour need at least INTEGRATED.
 - **Finding severity:** the order of fixes: **P0 urgent**, **P1 high**, **P2 medium**, **P3 low**. Severity does not decide blocking; the status of the critical instance a finding affects does.
 - **Confidence:** how certain the evidence for a finding is; recorded separately from severity.

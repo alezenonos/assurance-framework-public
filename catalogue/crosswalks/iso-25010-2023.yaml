@@ -12,7 +12,7 @@ items:
   - {id: functional-suitability, title: Functional suitability, controls: [L0-REQ-02, L2-ID-01, L2-NUM-03, L3-JRN-01, L3-XCH-03, L4-CMP-15]}
   - {id: performance-efficiency, title: Performance efficiency, controls: [L5-REL-02]}
   - {id: compatibility, title: Compatibility, controls: [L2-CON-02, L4-ML-08]}
-  - {id: interaction-capability, title: Interaction capability, controls: [L3-ERR-02, L3-UX-04, L3-CLAIM-05, L3-HUM-06]}
+  - {id: interaction-capability, title: Interaction capability, controls: [L3-ERR-02, L3-UX-04, L3-CLAIM-05, L3-HUM-06, L3-ACC-08]}
   - {id: reliability, title: Reliability, controls: [L2-STATE-04, L5-RES-01, L5-REL-02, L5-REC-04]}
   - {id: security, title: Security, controls: [L1-SEC-03, L5-SEC-03]}
   - {id: maintainability, title: Maintainability, controls: [L1-MNT-04, L1-FIT-09, L2-COV-08]}

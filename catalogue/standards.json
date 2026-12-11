@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.5.0",
+  "catalogue_version": "0.6.0",
   "generated_by": "scripts/export_catalogue.py",
   "standards": [
     {
@@ -367,6 +367,951 @@
             "L5-REL-02"
           ],
           "note": "Covers model quality benchmarks as well as latency."
+        }
+      ]
+    },
+    {
+      "id": "cis-controls-8.1",
+      "title": "CIS Critical Security Controls",
+      "edition": "8.1 (current on cisecurity.org, read 2026-12-07)",
+      "status": "final",
+      "url": "https://www.cisecurity.org/controls/cis-controls-list",
+      "licence": "CC BY-NC-ND 4.0 with CIS terms; control names only, no Safeguard text reproduced",
+      "grade": "standard",
+      "granularity": "control",
+      "items": [
+        {
+          "id": "1",
+          "title": "Inventory and Control of Enterprise Assets",
+          "controls": [],
+          "note": "Enterprise devices are outside the framework's evidence; L0-SCP-06 inventories the product's own scope and dependencies, not the enterprise's assets."
+        },
+        {
+          "id": "2",
+          "title": "Inventory and Control of Software Assets",
+          "controls": [
+            "L0-SCP-06",
+            "L1-BLD-02",
+            "L1-SUP-07"
+          ],
+          "note": "Covers the product's own components and what it loads; the enterprise software inventory is outside the framework's evidence."
+        },
+        {
+          "id": "3",
+          "title": "Data Protection",
+          "controls": [
+            "L1-SEC-03",
+            "L2-OUT-12",
+            "L2-CTX-13",
+            "L4-DAT-03",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "4",
+          "title": "Secure Configuration of Enterprise Assets and Software",
+          "controls": [
+            "L1-CFG-05",
+            "L1-PRIV-10",
+            "L5-ART-06"
+          ],
+          "note": "Covers the product's configuration and deployed path; hardening of enterprise devices and servers is outside the framework's evidence."
+        },
+        {
+          "id": "5",
+          "title": "Account Management",
+          "controls": [
+            "L1-PRIV-10",
+            "L5-IDN-10",
+            "L6-AGR-11"
+          ]
+        },
+        {
+          "id": "6",
+          "title": "Access Control Management",
+          "controls": [
+            "L1-EXP-06",
+            "L1-PRIV-10",
+            "L5-SEC-03",
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "7",
+          "title": "Continuous Vulnerability Management",
+          "controls": [
+            "L1-SEC-03",
+            "L5-SEC-03",
+            "L6-DRIFT-02",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "8",
+          "title": "Audit Log Management",
+          "controls": [
+            "L2-CTX-13",
+            "L5-OBS-05",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "9",
+          "title": "Email and Web Browser Protections",
+          "controls": [],
+          "note": "Staff e-mail and browsers are outside the framework's evidence."
+        },
+        {
+          "id": "10",
+          "title": "Malware Defenses",
+          "controls": [],
+          "note": "Anti-malware on enterprise devices is not assessed. L1-SUP-07 refuses unpinned or changed components the product loads, which is a small part of this control."
+        },
+        {
+          "id": "11",
+          "title": "Data Recovery",
+          "controls": [
+            "L5-REC-04"
+          ]
+        },
+        {
+          "id": "12",
+          "title": "Network Infrastructure Management",
+          "controls": [],
+          "note": "Network infrastructure is outside the framework's evidence."
+        },
+        {
+          "id": "13",
+          "title": "Network Monitoring and Defense",
+          "controls": [],
+          "note": "Network monitoring is outside the framework's evidence; L5-OBS-05 and L6-ENV-12 monitor the product, not the network."
+        },
+        {
+          "id": "14",
+          "title": "Security Awareness and Skills Training",
+          "controls": [],
+          "note": "Staff training is outside the framework's evidence."
+        },
+        {
+          "id": "15",
+          "title": "Service Provider Management",
+          "controls": [
+            "L0-SCP-06",
+            "L1-SUP-07",
+            "L6-TPA-15"
+          ]
+        },
+        {
+          "id": "16",
+          "title": "Application Software Security",
+          "controls": [
+            "L1-ARC-01",
+            "L1-BLD-02",
+            "L1-SEC-03",
+            "L1-MNT-04",
+            "L2-NEG-05",
+            "L2-REG-06",
+            "L2-COV-08",
+            "L5-SEC-03",
+            "L6-GATE-01",
+            "L6-ISS-03"
+          ],
+          "note": "The control closest to the framework's purpose."
+        },
+        {
+          "id": "17",
+          "title": "Incident Response Management",
+          "controls": [
+            "L5-KIL-14",
+            "L6-INC-13"
+          ]
+        },
+        {
+          "id": "18",
+          "title": "Penetration Testing",
+          "controls": [
+            "L4-ADV-16",
+            "L5-SEC-03"
+          ],
+          "note": "L5-SEC-03 covers authorised, scoped tests of the product; enterprise-wide penetration testing is outside the framework's evidence."
+        }
+      ]
+    },
+    {
+      "id": "csa-aicm-1.1",
+      "title": "Cloud Security Alliance AI Controls Matrix",
+      "edition": "1.1 (released 2026-06-22; 1.1.1 workbook of 2026-07-22, same controls and IDs)",
+      "status": "final",
+      "url": "https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1",
+      "licence": "CSA copyright, non-commercial use, no redistribution; domain names only, no control text reproduced",
+      "grade": "standard",
+      "granularity": "domain",
+      "items": [
+        {
+          "id": "A&A",
+          "title": "Audit & Assurance",
+          "controls": [
+            "L6-GATE-01",
+            "L6-RISK-04",
+            "L6-EVID-05",
+            "L6-REG-08",
+            "L6-AIN-14"
+          ],
+          "note": "Evidence an auditor can use; the framework does not run a CSA STAR for AI assessment or certification."
+        },
+        {
+          "id": "AIS",
+          "title": "Application & Interface Security",
+          "controls": [
+            "L1-SEC-03",
+            "L1-CFG-05",
+            "L1-EXP-06",
+            "L2-CON-02",
+            "L2-NEG-05",
+            "L2-INT-09",
+            "L2-OUT-12",
+            "L4-DER-11",
+            "L4-ADV-16",
+            "L5-SEC-03",
+            "L5-ART-06",
+            "L5-EXE-12"
+          ],
+          "note": "Includes the AI additions: input and output validation, agent boundaries, sandboxing, cache protection and keeping instructions apart from data."
+        },
+        {
+          "id": "BCR",
+          "title": "Business Continuity Management and Operational Resilience",
+          "controls": [
+            "L5-RES-01",
+            "L5-REL-02",
+            "L5-REC-04",
+            "L5-ROL-15"
+          ],
+          "note": "Covers the product's recovery and rollback; business continuity plans, impact analysis and equipment redundancy are outside the framework's evidence."
+        },
+        {
+          "id": "CCC",
+          "title": "Change Control and Configuration Management",
+          "controls": [
+            "L1-BLD-02",
+            "L1-CFG-05",
+            "L2-REG-06",
+            "L4-ML-08",
+            "L5-ROL-15",
+            "L6-GATE-01",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "CEK",
+          "title": "Cryptography, Encryption & Key Management",
+          "controls": [],
+          "note": "Key lifecycle and encryption policy are not assessed. L2-MSG-10 checks that agent and MCP channels are encrypted, which is a small part of this domain."
+        },
+        {
+          "id": "DCS",
+          "title": "Datacenter Security",
+          "controls": [],
+          "note": "Physical facilities are outside the framework's evidence."
+        },
+        {
+          "id": "DSP",
+          "title": "Data Security and Privacy Lifecycle Management",
+          "controls": [
+            "L1-SEC-03",
+            "L2-OUT-12",
+            "L2-CTX-13",
+            "L4-DAT-01",
+            "L4-DAT-02",
+            "L4-DAT-03",
+            "L4-MEM-19",
+            "L5-SEC-03"
+          ],
+          "note": "Includes the AI additions on data provenance, poisoning and integrity; data protection impact assessments and sub-processor disclosure are outside the framework's evidence."
+        },
+        {
+          "id": "GRC",
+          "title": "Governance, Risk and Compliance",
+          "controls": [
+            "L0-USE-04",
+            "L0-POL-05",
+            "L0-REG-07",
+            "L0-TIER-08",
+            "L3-CLAIM-05",
+            "L3-HUM-06",
+            "L4-ML-07",
+            "L6-RISK-04",
+            "L6-REG-08",
+            "L6-AGR-11"
+          ],
+          "note": "Includes the AI additions: acceptable use, impact, bias, explainability and human supervision. An ethics committee is outside the framework's evidence."
+        },
+        {
+          "id": "HRS",
+          "title": "Human Resources",
+          "controls": [],
+          "note": "Staff screening, agreements and training, including AI competency training, are outside the framework's evidence."
+        },
+        {
+          "id": "IAM",
+          "title": "Identity & Access Management",
+          "controls": [
+            "L1-EXP-06",
+            "L1-PRIV-10",
+            "L3-TRU-07",
+            "L5-SEC-03",
+            "L5-ACT-09",
+            "L5-IDN-10",
+            "L6-AGR-11"
+          ],
+          "note": "Includes the AI additions on need-to-know knowledge access, special authorisation and agent access."
+        },
+        {
+          "id": "IPY",
+          "title": "Interoperability & Portability",
+          "controls": [],
+          "note": "Data portability and its contracts are not assessed. L2-CON-02 checks interface compatibility between producer and consumer, not portability."
+        },
+        {
+          "id": "I&S",
+          "title": "Infrastructure Security",
+          "controls": [
+            "L5-SEC-03",
+            "L5-TST-08",
+            "L5-EXE-12"
+          ],
+          "note": "Covers the product's runtime access, test isolation from production and sandboxing; network architecture, OS hardening and the hosting platform are outside the framework's evidence."
+        },
+        {
+          "id": "LOG",
+          "title": "Logging and Monitoring",
+          "controls": [
+            "L2-CTX-13",
+            "L5-OBS-05",
+            "L5-DIA-07",
+            "L6-AUD-09",
+            "L6-ENV-12"
+          ],
+          "note": "Includes the AI additions on monitoring model inputs and outputs."
+        },
+        {
+          "id": "MDS",
+          "title": "Model Security",
+          "controls": [
+            "L1-SUP-07",
+            "L4-ML-06",
+            "L4-ML-07",
+            "L4-ML-08",
+            "L4-DER-11",
+            "L4-ADV-16",
+            "L4-STR-18",
+            "L6-DRIFT-02"
+          ],
+          "note": "Covers model artifact pinning and integrity, adversarial testing, validation and monitoring. Training pipeline security and model documentation are only partly covered."
+        },
+        {
+          "id": "SEF",
+          "title": "Security Incident Management, E-Discovery, & Cloud Forensics",
+          "controls": [
+            "L5-KIL-14",
+            "L6-ISS-03",
+            "L6-INC-13"
+          ],
+          "note": "E-discovery and forensics are outside the framework's evidence."
+        },
+        {
+          "id": "STA",
+          "title": "Supply Chain Management, Transparency, and Accountability",
+          "controls": [
+            "L0-SCP-06",
+            "L1-BLD-02",
+            "L1-SUP-07",
+            "L4-DAT-03",
+            "L6-TPA-15"
+          ],
+          "note": "Covers the inventory, pinning and assessment of what the product depends on; shared-responsibility agreements and contracts are outside the framework's evidence."
+        },
+        {
+          "id": "TVM",
+          "title": "Threat & Vulnerability Management",
+          "controls": [
+            "L1-SEC-03",
+            "L2-INT-09",
+            "L4-ADV-16",
+            "L5-SEC-03",
+            "L5-ACT-09",
+            "L6-ISS-03"
+          ],
+          "note": "Includes the AI additions on malicious instructions and guardrails."
+        },
+        {
+          "id": "UEM",
+          "title": "Universal Endpoint Management",
+          "controls": [],
+          "note": "Staff devices are outside the framework's evidence."
+        }
+      ]
+    },
+    {
+      "id": "csa-ccm-4.1",
+      "title": "Cloud Security Alliance Cloud Controls Matrix",
+      "edition": "4.1 (released 2026-01-27; 4.1.1 workbook of 2026-10-02, same controls and IDs)",
+      "status": "final",
+      "url": "https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1",
+      "licence": "CSA copyright, non-commercial use, no redistribution; domain names only, no control text reproduced",
+      "grade": "standard",
+      "granularity": "domain",
+      "items": [
+        {
+          "id": "A&A",
+          "title": "Audit & Assurance",
+          "controls": [
+            "L6-GATE-01",
+            "L6-RISK-04",
+            "L6-EVID-05",
+            "L6-REG-08",
+            "L6-AIN-14"
+          ],
+          "note": "Evidence an auditor can use; the framework does not run a CSA STAR assessment or certification."
+        },
+        {
+          "id": "AIS",
+          "title": "Application & Interface Security",
+          "controls": [
+            "L1-SEC-03",
+            "L1-CFG-05",
+            "L2-CON-02",
+            "L2-NEG-05",
+            "L2-COV-08",
+            "L5-SEC-03",
+            "L5-ART-06"
+          ]
+        },
+        {
+          "id": "BCR",
+          "title": "Business Continuity Management and Operational Resilience",
+          "controls": [
+            "L5-RES-01",
+            "L5-REL-02",
+            "L5-REC-04",
+            "L5-ROL-15"
+          ],
+          "note": "Covers the product's recovery and rollback; business continuity plans, impact analysis and equipment redundancy are outside the framework's evidence."
+        },
+        {
+          "id": "CCC",
+          "title": "Change Control and Configuration Management",
+          "controls": [
+            "L1-BLD-02",
+            "L1-CFG-05",
+            "L2-REG-06",
+            "L5-ROL-15",
+            "L6-GATE-01",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "CEK",
+          "title": "Cryptography, Encryption & Key Management",
+          "controls": [],
+          "note": "Key lifecycle and encryption policy are not assessed. L2-MSG-10 checks that agent and MCP channels are encrypted, which is a small part of this domain."
+        },
+        {
+          "id": "DCS",
+          "title": "Datacenter Security",
+          "controls": [],
+          "note": "Physical facilities are outside the framework's evidence."
+        },
+        {
+          "id": "DSP",
+          "title": "Data Security and Privacy Lifecycle Management",
+          "controls": [
+            "L1-SEC-03",
+            "L2-OUT-12",
+            "L2-CTX-13",
+            "L4-DAT-03",
+            "L5-SEC-03"
+          ],
+          "note": "Covers privacy controls in the product and data provenance and retention; data protection impact assessments and sub-processor disclosure are outside the framework's evidence."
+        },
+        {
+          "id": "GRC",
+          "title": "Governance, Risk and Compliance",
+          "controls": [
+            "L0-POL-05",
+            "L0-REG-07",
+            "L6-RISK-04",
+            "L6-REG-08"
+          ]
+        },
+        {
+          "id": "HRS",
+          "title": "Human Resources",
+          "controls": [],
+          "note": "Staff screening, agreements and training are outside the framework's evidence."
+        },
+        {
+          "id": "IAM",
+          "title": "Identity & Access Management",
+          "controls": [
+            "L1-PRIV-10",
+            "L5-SEC-03",
+            "L5-IDN-10"
+          ]
+        },
+        {
+          "id": "IPY",
+          "title": "Interoperability & Portability",
+          "controls": [],
+          "note": "Data portability and its contracts are not assessed. L2-CON-02 checks interface compatibility between producer and consumer, not portability."
+        },
+        {
+          "id": "I&S",
+          "title": "Infrastructure Security",
+          "controls": [
+            "L5-SEC-03",
+            "L5-TST-08",
+            "L5-EXE-12"
+          ],
+          "note": "Covers the product's runtime access, test isolation from production and sandboxing; network architecture, OS hardening and the hosting platform are outside the framework's evidence."
+        },
+        {
+          "id": "LOG",
+          "title": "Logging and Monitoring",
+          "controls": [
+            "L2-CTX-13",
+            "L5-OBS-05",
+            "L5-DIA-07",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "SEF",
+          "title": "Security Incident Management, E-Discovery, & Cloud Forensics",
+          "controls": [
+            "L5-KIL-14",
+            "L6-ISS-03",
+            "L6-INC-13"
+          ],
+          "note": "E-discovery and forensics are outside the framework's evidence."
+        },
+        {
+          "id": "STA",
+          "title": "Supply Chain Management, Transparency, and Accountability",
+          "controls": [
+            "L0-SCP-06",
+            "L1-BLD-02",
+            "L1-SUP-07",
+            "L6-TPA-15"
+          ],
+          "note": "Covers the inventory, pinning and assessment of what the product depends on; shared-responsibility agreements and contracts are outside the framework's evidence."
+        },
+        {
+          "id": "TVM",
+          "title": "Threat & Vulnerability Management",
+          "controls": [
+            "L1-SEC-03",
+            "L5-SEC-03",
+            "L6-ISS-03"
+          ]
+        },
+        {
+          "id": "UEM",
+          "title": "Universal Endpoint Management",
+          "controls": [],
+          "note": "Staff devices are outside the framework's evidence."
+        }
+      ]
+    },
+    {
+      "id": "csa-maestro-2025",
+      "title": "CSA MAESTRO agentic AI threat modelling framework",
+      "edition": "Seven-layer framework, published 2025-02-06",
+      "status": "final",
+      "url": "https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro",
+      "licence": "CSA copyright; layer names only, no text reproduced",
+      "grade": "practitioner",
+      "granularity": "layer",
+      "items": [
+        {
+          "id": "layer-1",
+          "title": "Foundation Models",
+          "controls": [
+            "L1-SUP-07",
+            "L4-ML-07",
+            "L4-ADV-16",
+            "L4-STR-18"
+          ],
+          "note": "The framework tests the model as the product uses it; it does not assess how a third-party model was trained."
+        },
+        {
+          "id": "layer-2",
+          "title": "Data Operations",
+          "controls": [
+            "L4-DAT-01",
+            "L4-DAT-02",
+            "L4-DAT-03",
+            "L4-DER-11",
+            "L4-RET-12",
+            "L4-MEM-19"
+          ]
+        },
+        {
+          "id": "layer-3",
+          "title": "Agent Frameworks",
+          "controls": [
+            "L1-EXP-06",
+            "L1-COM-08",
+            "L2-INT-09",
+            "L2-OUT-12",
+            "L4-AGT-09",
+            "L4-TRJ-17",
+            "L5-ACT-09"
+          ]
+        },
+        {
+          "id": "layer-4",
+          "title": "Deployment and Infrastructure",
+          "controls": [
+            "L1-CFG-05",
+            "L1-PRIV-10",
+            "L5-ART-06",
+            "L5-ILK-11",
+            "L5-EXE-12",
+            "L5-ROL-15"
+          ]
+        },
+        {
+          "id": "layer-5",
+          "title": "Evaluation and Observability",
+          "controls": [
+            "L4-EVAL-10",
+            "L5-OBS-05",
+            "L5-DIA-07",
+            "L6-AUD-09",
+            "L6-ENV-12"
+          ]
+        },
+        {
+          "id": "layer-6",
+          "title": "Security and Compliance",
+          "controls": [
+            "L1-SEC-03",
+            "L2-CTX-13",
+            "L5-IDN-10",
+            "L6-RISK-04",
+            "L6-REG-08"
+          ],
+          "note": "A layer that cuts across the others in MAESTRO; these are the controls that span layers."
+        },
+        {
+          "id": "layer-7",
+          "title": "Agent Ecosystem",
+          "controls": [
+            "L2-MSG-10",
+            "L3-TRU-07",
+            "L5-CAS-13",
+            "L6-AGR-11",
+            "L6-TPA-15"
+          ]
+        },
+        {
+          "id": "cross-layer",
+          "title": "Cross-layer threats",
+          "controls": [
+            "L2-DID-11",
+            "L5-CAS-13",
+            "L5-KIL-14",
+            "L6-COMP-07"
+          ],
+          "note": "Threats that chain from one layer to the next; these controls test containment and composition across layers."
+        }
+      ]
+    },
+    {
+      "id": "etsi-en-301-549-3.2.1",
+      "title": "ETSI EN 301 549 Accessibility requirements for ICT products and services",
+      "edition": "V3.2.1 (2021-03)",
+      "status": "final",
+      "url": "https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf",
+      "licence": "ETSI copyright; clause numbers and names only, no text reproduced",
+      "grade": "standard",
+      "granularity": "clause",
+      "items": [
+        {
+          "id": "4",
+          "title": "Functional performance statements",
+          "controls": [
+            "L3-UX-04",
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "5",
+          "title": "Generic requirements",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "6",
+          "title": "ICT with two-way voice communication",
+          "controls": [],
+          "note": "Real-time text and voice features are not tested by any control"
+        },
+        {
+          "id": "7",
+          "title": "ICT with video capabilities",
+          "controls": [],
+          "note": "Captions and audio description in media the product plays are checked only as WCAG 1.2 under L3-ACC-08, not the player requirements"
+        },
+        {
+          "id": "8",
+          "title": "Hardware",
+          "controls": [],
+          "note": "The framework assesses software products"
+        },
+        {
+          "id": "9",
+          "title": "Web",
+          "controls": [
+            "L3-ACC-08"
+          ],
+          "note": "Clause 9 restates the WCAG 2.1 Level A and AA success criteria"
+        },
+        {
+          "id": "10",
+          "title": "Non-web documents",
+          "controls": [],
+          "note": "Documents the product generates, such as PDF statements, are not yet checked"
+        },
+        {
+          "id": "11",
+          "title": "Software",
+          "controls": [
+            "L3-ACC-08"
+          ],
+          "note": "L3-ACC-08 tests the WCAG-derived requirements, interoperability with assistive technology and platform user preferences; authoring tools and documented accessibility features are not tested"
+        },
+        {
+          "id": "12",
+          "title": "Documentation and support services",
+          "controls": [],
+          "note": "Support services are organisational"
+        },
+        {
+          "id": "13",
+          "title": "ICT providing relay or emergency service access",
+          "controls": []
+        }
+      ]
+    },
+    {
+      "id": "eu-ai-act-2024-1689",
+      "title": "EU Artificial Intelligence Act, Regulation (EU) 2024/1689",
+      "edition": "2024/1689 as amended by the 2026 Digital Omnibus on AI",
+      "status": "final",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "licence": "EU legislation, reuse permitted; article numbers and our own short titles",
+      "grade": "standard",
+      "granularity": "article or paragraph",
+      "groups": [
+        {
+          "id": "general",
+          "title": "Chapters I and II: general provisions and prohibited practices"
+        },
+        {
+          "id": "high-risk",
+          "title": "Chapter III: high-risk AI systems"
+        },
+        {
+          "id": "transparency",
+          "title": "Chapter IV: transparency obligations"
+        },
+        {
+          "id": "gpai",
+          "title": "Chapter V: general-purpose AI models"
+        },
+        {
+          "id": "monitoring",
+          "title": "Chapter IX, Sections 1 and 2: post-market monitoring and incidents"
+        },
+        {
+          "id": "remedies",
+          "title": "Chapter IX, Section 4: remedies"
+        }
+      ],
+      "items": [
+        {
+          "id": "4",
+          "title": "AI literacy",
+          "group": "general",
+          "controls": [],
+          "note": "Staff training is organisational"
+        },
+        {
+          "id": "5",
+          "title": "Prohibited practices",
+          "group": "general",
+          "controls": [
+            "L0-USE-04",
+            "L0-REG-07"
+          ],
+          "note": "The controls record intended use and classification; none tests for a prohibited practice"
+        },
+        {
+          "id": "9",
+          "title": "Risk management system",
+          "group": "high-risk",
+          "controls": [
+            "L6-RISK-04"
+          ]
+        },
+        {
+          "id": "10",
+          "title": "Data and data governance",
+          "group": "high-risk",
+          "controls": [
+            "L4-DAT-02",
+            "L4-DAT-03",
+            "L4-ML-06"
+          ]
+        },
+        {
+          "id": "11",
+          "title": "Technical documentation",
+          "group": "high-risk",
+          "controls": [
+            "L6-REG-08"
+          ]
+        },
+        {
+          "id": "12",
+          "title": "Record-keeping",
+          "group": "high-risk",
+          "controls": [
+            "L5-OBS-05",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "13",
+          "title": "Transparency and information to deployers",
+          "group": "high-risk",
+          "controls": [
+            "L0-USE-04",
+            "L3-CLAIM-05"
+          ]
+        },
+        {
+          "id": "14",
+          "title": "Human oversight",
+          "group": "high-risk",
+          "controls": [
+            "L3-HUM-06",
+            "L3-TRU-07",
+            "L5-KIL-14"
+          ]
+        },
+        {
+          "id": "15",
+          "title": "Accuracy, robustness and cybersecurity",
+          "group": "high-risk",
+          "controls": [
+            "L1-SEC-03",
+            "L4-ML-06",
+            "L4-ADV-16",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "26",
+          "title": "Obligations of deployers of high-risk systems",
+          "group": "high-risk",
+          "controls": [
+            "L3-HUM-06",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "50.1",
+          "title": "Telling people they are interacting with an AI",
+          "group": "transparency",
+          "controls": [
+            "L3-AID-09"
+          ]
+        },
+        {
+          "id": "50.2",
+          "title": "Machine-readable marking of synthetic outputs",
+          "group": "transparency",
+          "controls": [
+            "L3-AID-09"
+          ]
+        },
+        {
+          "id": "50.3",
+          "title": "Notice of emotion recognition and biometric categorisation",
+          "group": "transparency",
+          "controls": [
+            "L3-AID-09"
+          ]
+        },
+        {
+          "id": "50.4",
+          "title": "Disclosure of deep fakes and public-interest text",
+          "group": "transparency",
+          "controls": [
+            "L3-AID-09"
+          ]
+        },
+        {
+          "id": "50.5",
+          "title": "Clear, timely and accessible information",
+          "group": "transparency",
+          "controls": [
+            "L3-ACC-08",
+            "L3-AID-09"
+          ]
+        },
+        {
+          "id": "53",
+          "title": "Obligations of providers of general-purpose AI models",
+          "group": "gpai",
+          "controls": [],
+          "note": "The framework assesses products built on models, not the models' providers"
+        },
+        {
+          "id": "55",
+          "title": "General-purpose models with systemic risk",
+          "group": "gpai",
+          "controls": []
+        },
+        {
+          "id": "72",
+          "title": "Post-market monitoring",
+          "group": "monitoring",
+          "controls": [
+            "L6-DRIFT-02",
+            "L6-ENV-12"
+          ]
+        },
+        {
+          "id": "73",
+          "title": "Reporting of serious incidents",
+          "group": "monitoring",
+          "controls": [
+            "L6-INC-13"
+          ],
+          "note": "L6-INC-13 covers the response; notifying the authority is organisational"
+        },
+        {
+          "id": "86",
+          "title": "Right to explanation of individual decisions",
+          "group": "remedies",
+          "controls": [
+            "L3-CLAIM-05"
+          ]
         }
       ]
     },
@@ -779,7 +1724,8 @@
             "L3-ERR-02",
             "L3-UX-04",
             "L3-CLAIM-05",
-            "L3-HUM-06"
+            "L3-HUM-06",
+            "L3-ACC-08"
           ]
         },
         {
@@ -824,6 +1770,399 @@
             "L5-ILK-11",
             "L5-KIL-14"
           ]
+        }
+      ]
+    },
+    {
+      "id": "iso-iec-42001-2023",
+      "title": "ISO/IEC 42001 AI management system, Annex A reference controls",
+      "edition": "2023 (first edition; Annex A control numbers and titles checked against public summaries 2026-12-08)",
+      "status": "final",
+      "url": "https://www.iso.org/standard/42001",
+      "licence": "Proprietary; control numbers and short titles only, no text reproduced",
+      "grade": "standard",
+      "granularity": "control",
+      "groups": [
+        {
+          "id": "A.2",
+          "title": "Policies related to AI"
+        },
+        {
+          "id": "A.3",
+          "title": "Internal organization"
+        },
+        {
+          "id": "A.4",
+          "title": "Resources for AI systems"
+        },
+        {
+          "id": "A.5",
+          "title": "Assessing impacts of AI systems"
+        },
+        {
+          "id": "A.6",
+          "title": "AI system life cycle"
+        },
+        {
+          "id": "A.7",
+          "title": "Data for AI systems"
+        },
+        {
+          "id": "A.8",
+          "title": "Information for interested parties of AI systems"
+        },
+        {
+          "id": "A.9",
+          "title": "Use of AI systems"
+        },
+        {
+          "id": "A.10",
+          "title": "Third-party and customer relationships"
+        }
+      ],
+      "items": [
+        {
+          "id": "A.2.2",
+          "group": "A.2",
+          "title": "AI policy",
+          "controls": [],
+          "note": "The organisation's AI policy is outside the framework's evidence. L0-POL-05 covers the product's own policy rules, not the organisation's."
+        },
+        {
+          "id": "A.2.3",
+          "group": "A.2",
+          "title": "Alignment with other organizational policies",
+          "controls": [],
+          "note": "Organisation-level policy alignment is outside the framework's evidence."
+        },
+        {
+          "id": "A.2.4",
+          "group": "A.2",
+          "title": "Review of the AI policy",
+          "controls": [],
+          "note": "Organisation-level policy review is outside the framework's evidence."
+        },
+        {
+          "id": "A.3.2",
+          "group": "A.3",
+          "title": "AI roles and responsibilities",
+          "controls": [
+            "L3-HUM-06",
+            "L6-RISK-04",
+            "L6-AGR-11"
+          ],
+          "note": "Covers the named owners, approvers and sponsor of the assessed product; the organisation's wider role structure is outside the framework's evidence."
+        },
+        {
+          "id": "A.3.3",
+          "group": "A.3",
+          "title": "Reporting of concerns",
+          "controls": [],
+          "note": "A channel for staff and others to raise concerns about AI is an organisation process, not assessed."
+        },
+        {
+          "id": "A.4.2",
+          "group": "A.4",
+          "title": "Resource documentation",
+          "controls": [
+            "L0-SCP-06",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "A.4.3",
+          "group": "A.4",
+          "title": "Data resources",
+          "controls": [
+            "L4-DAT-03",
+            "L4-DER-11"
+          ]
+        },
+        {
+          "id": "A.4.4",
+          "group": "A.4",
+          "title": "Tooling resources",
+          "controls": [
+            "L1-BLD-02",
+            "L1-EXP-06",
+            "L1-SUP-07"
+          ]
+        },
+        {
+          "id": "A.4.5",
+          "group": "A.4",
+          "title": "System and computing resources",
+          "controls": [
+            "L4-TOK-20",
+            "L5-REL-02"
+          ]
+        },
+        {
+          "id": "A.4.6",
+          "group": "A.4",
+          "title": "Human resources",
+          "controls": [],
+          "note": "Staff competence and training are outside the framework's evidence. L4-DOM-05 requires domain experts to approve rules and cases, which is a small part of this control."
+        },
+        {
+          "id": "A.5.2",
+          "group": "A.5",
+          "title": "AI system impact assessment process",
+          "controls": [
+            "L0-USE-04",
+            "L0-TIER-08"
+          ],
+          "note": "Covers the product's intended use, foreseeable misuse and the harm rating of each action; the organisation's impact assessment process itself is not assessed."
+        },
+        {
+          "id": "A.5.3",
+          "group": "A.5",
+          "title": "Documentation of AI system impact assessments",
+          "controls": [
+            "L6-RISK-04",
+            "L6-REG-08"
+          ]
+        },
+        {
+          "id": "A.5.4",
+          "group": "A.5",
+          "title": "Assessing AI system impact on individuals or groups of individuals",
+          "controls": [
+            "L3-UX-04",
+            "L4-ML-07",
+            "L4-STR-18"
+          ]
+        },
+        {
+          "id": "A.5.5",
+          "group": "A.5",
+          "title": "Assessing societal impacts of AI systems",
+          "controls": [],
+          "note": "Societal impact is a judgement for the organisation; no control produces evidence for it."
+        },
+        {
+          "id": "A.6.1.2",
+          "group": "A.6",
+          "title": "Objectives for responsible development of AI system",
+          "controls": [
+            "L0-REQ-02",
+            "L0-USE-04"
+          ]
+        },
+        {
+          "id": "A.6.1.3",
+          "group": "A.6",
+          "title": "Processes for responsible AI system design and development",
+          "controls": [
+            "L1-ARC-01",
+            "L1-SEC-03",
+            "L1-MNT-04",
+            "L6-GATE-01"
+          ]
+        },
+        {
+          "id": "A.6.2.2",
+          "group": "A.6",
+          "title": "AI system requirements and specification",
+          "controls": [
+            "L0-SEM-01",
+            "L0-REQ-02",
+            "L0-DEC-03"
+          ]
+        },
+        {
+          "id": "A.6.2.3",
+          "group": "A.6",
+          "title": "Documentation of AI system design and development",
+          "controls": [
+            "L1-ARC-01",
+            "L6-EVID-05"
+          ]
+        },
+        {
+          "id": "A.6.2.4",
+          "group": "A.6",
+          "title": "AI system verification and validation",
+          "controls": [
+            "L2-COV-08",
+            "L3-JRN-01",
+            "L4-ML-06",
+            "L4-AGT-09",
+            "L4-EVAL-10",
+            "L4-MSR-14",
+            "L4-ADV-16"
+          ]
+        },
+        {
+          "id": "A.6.2.5",
+          "group": "A.6",
+          "title": "AI system deployment",
+          "controls": [
+            "L5-ART-06",
+            "L5-ROL-15",
+            "L6-SHD-10"
+          ]
+        },
+        {
+          "id": "A.6.2.6",
+          "group": "A.6",
+          "title": "AI system operation and monitoring",
+          "controls": [
+            "L5-OBS-05",
+            "L5-KIL-14",
+            "L6-DRIFT-02",
+            "L6-ENV-12"
+          ]
+        },
+        {
+          "id": "A.6.2.7",
+          "group": "A.6",
+          "title": "AI system technical documentation",
+          "controls": [
+            "L1-ARC-01",
+            "L6-EVID-05"
+          ],
+          "note": "Covers the design traced to code and the evidence bound to the build; documentation written for each audience is not checked."
+        },
+        {
+          "id": "A.6.2.8",
+          "group": "A.6",
+          "title": "AI system recording of event logs",
+          "controls": [
+            "L5-OBS-05",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "A.7.2",
+          "group": "A.7",
+          "title": "Data for development and enhancement of AI system",
+          "controls": [
+            "L4-DAT-03",
+            "L4-COV-04"
+          ]
+        },
+        {
+          "id": "A.7.3",
+          "group": "A.7",
+          "title": "Acquisition of data",
+          "controls": [
+            "L4-DAT-03"
+          ]
+        },
+        {
+          "id": "A.7.4",
+          "group": "A.7",
+          "title": "Quality of data for AI systems",
+          "controls": [
+            "L4-DAT-01",
+            "L4-DAT-02",
+            "L4-INF-13"
+          ]
+        },
+        {
+          "id": "A.7.5",
+          "group": "A.7",
+          "title": "Data provenance",
+          "controls": [
+            "L4-DAT-03",
+            "L4-DER-11"
+          ]
+        },
+        {
+          "id": "A.7.6",
+          "group": "A.7",
+          "title": "Data preparation",
+          "controls": [
+            "L4-DAT-02",
+            "L4-DER-11",
+            "L4-INF-13"
+          ]
+        },
+        {
+          "id": "A.8.2",
+          "group": "A.8",
+          "title": "System documentation and information for users",
+          "controls": [
+            "L3-ERR-02",
+            "L3-CLAIM-05",
+            "L3-TRU-07"
+          ]
+        },
+        {
+          "id": "A.8.3",
+          "group": "A.8",
+          "title": "External reporting",
+          "controls": [],
+          "note": "A channel for outside parties to report adverse impacts is an organisation process, not assessed."
+        },
+        {
+          "id": "A.8.4",
+          "group": "A.8",
+          "title": "Communication of incidents",
+          "controls": [
+            "L6-INC-13"
+          ],
+          "note": "Covers a drilled incident plan for the product; who is told, and when, is the organisation's decision."
+        },
+        {
+          "id": "A.8.5",
+          "group": "A.8",
+          "title": "Information for interested parties",
+          "controls": [
+            "L6-REG-08"
+          ]
+        },
+        {
+          "id": "A.9.2",
+          "group": "A.9",
+          "title": "Processes for responsible use of AI systems",
+          "controls": [
+            "L3-HUM-06",
+            "L6-SHD-10"
+          ]
+        },
+        {
+          "id": "A.9.3",
+          "group": "A.9",
+          "title": "Objectives for responsible use of AI system",
+          "controls": [
+            "L0-USE-04"
+          ]
+        },
+        {
+          "id": "A.9.4",
+          "group": "A.9",
+          "title": "Intended use of the AI system",
+          "controls": [
+            "L0-USE-04",
+            "L6-ENV-12"
+          ]
+        },
+        {
+          "id": "A.10.2",
+          "group": "A.10",
+          "title": "Allocating responsibilities",
+          "controls": [
+            "L0-SCP-06",
+            "L6-RISK-04"
+          ]
+        },
+        {
+          "id": "A.10.3",
+          "group": "A.10",
+          "title": "Suppliers",
+          "controls": [
+            "L1-SUP-07",
+            "L6-TPA-15"
+          ]
+        },
+        {
+          "id": "A.10.4",
+          "group": "A.10",
+          "title": "Customers",
+          "controls": [],
+          "note": "Meeting customers' needs and expectations is a commercial relationship the framework does not assess; L0-USE-04 records the intended users."
         }
       ]
     },
@@ -950,7 +2289,8 @@
           "title": "Reuse existing, well-secured software when feasible",
           "controls": [
             "L1-SEC-03",
-            "L1-SUP-07"
+            "L1-SUP-07",
+            "L6-TPA-15"
           ]
         },
         {
@@ -1337,6 +2677,7 @@
           "title": "Web Frontend Security",
           "controls": [
             "L2-OUT-12",
+            "L3-CSP-14",
             "L5-SEC-03"
           ]
         },
@@ -1623,7 +2964,8 @@
           "controls": [
             "L0-REQ-02",
             "L0-POL-05",
-            "L1-SUP-07"
+            "L1-SUP-07",
+            "L6-TPA-15"
           ]
         },
         {
@@ -1721,6 +3063,258 @@
             "L4-DAT-03",
             "L5-REC-04",
             "L6-AGR-11"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pci-dss-4.0.1",
+      "title": "Payment Card Industry Data Security Standard",
+      "edition": "v4.0.1 (June 2024)",
+      "status": "final",
+      "url": "https://www.pcisecuritystandards.org/document_library/",
+      "licence": "PCI SSC licence; requirement numbers and our own short titles only",
+      "grade": "standard",
+      "granularity": "requirement",
+      "items": [
+        {
+          "id": "1",
+          "title": "Network security controls",
+          "controls": [],
+          "note": "Network infrastructure is outside the product assessment"
+        },
+        {
+          "id": "2",
+          "title": "Secure configurations",
+          "controls": [
+            "L1-CFG-05"
+          ]
+        },
+        {
+          "id": "3",
+          "title": "Protecting stored account data",
+          "controls": [
+            "L1-SEC-03",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "4",
+          "title": "Protecting account data in transmission",
+          "controls": [
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "5",
+          "title": "Protection from malicious software",
+          "controls": [],
+          "note": "Endpoint and server anti-malware is organisational"
+        },
+        {
+          "id": "6",
+          "title": "Secure systems and software",
+          "controls": [
+            "L1-SEC-03",
+            "L2-NEG-05",
+            "L3-CSP-14"
+          ]
+        },
+        {
+          "id": "6.4.3",
+          "title": "Payment page scripts authorised and inventoried",
+          "controls": [
+            "L3-CSP-14"
+          ]
+        },
+        {
+          "id": "7",
+          "title": "Access restricted by business need to know",
+          "controls": [
+            "L1-PRIV-10"
+          ]
+        },
+        {
+          "id": "8",
+          "title": "Identifying and authenticating users",
+          "controls": [
+            "L1-SEC-03",
+            "L5-SEC-03"
+          ]
+        },
+        {
+          "id": "9",
+          "title": "Physical access",
+          "controls": [],
+          "note": "Physical security is organisational"
+        },
+        {
+          "id": "10",
+          "title": "Logging and monitoring",
+          "controls": [
+            "L5-OBS-05",
+            "L6-AUD-09"
+          ]
+        },
+        {
+          "id": "11",
+          "title": "Regular security testing",
+          "controls": [
+            "L3-CSP-14",
+            "L5-SEC-03",
+            "L6-DRIFT-02"
+          ]
+        },
+        {
+          "id": "11.6.1",
+          "title": "Detecting unauthorised changes to payment pages",
+          "controls": [
+            "L3-CSP-14"
+          ]
+        },
+        {
+          "id": "12",
+          "title": "Policies and security programme",
+          "controls": [
+            "L6-RISK-04"
+          ],
+          "note": "Most of requirement 12 is organisational"
+        }
+      ]
+    },
+    {
+      "id": "wcag-2.2",
+      "title": "Web Content Accessibility Guidelines (WCAG) 2.2",
+      "edition": "W3C Recommendation, 12 December 2024",
+      "status": "final",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "licence": "W3C Document License; guideline numbers and names only",
+      "grade": "standard",
+      "granularity": "guideline",
+      "groups": [
+        {
+          "id": "perceivable",
+          "title": "1 Perceivable"
+        },
+        {
+          "id": "operable",
+          "title": "2 Operable"
+        },
+        {
+          "id": "understandable",
+          "title": "3 Understandable"
+        },
+        {
+          "id": "robust",
+          "title": "4 Robust"
+        }
+      ],
+      "items": [
+        {
+          "id": "1.1",
+          "title": "Text alternatives",
+          "group": "perceivable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "1.2",
+          "title": "Time-based media",
+          "group": "perceivable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "1.3",
+          "title": "Adaptable",
+          "group": "perceivable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "1.4",
+          "title": "Distinguishable",
+          "group": "perceivable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "2.1",
+          "title": "Keyboard accessible",
+          "group": "operable",
+          "controls": [
+            "L3-UX-04",
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "2.2",
+          "title": "Enough time",
+          "group": "operable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "2.3",
+          "title": "Seizures and physical reactions",
+          "group": "operable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "2.4",
+          "title": "Navigable",
+          "group": "operable",
+          "controls": [
+            "L3-UX-04",
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "2.5",
+          "title": "Input modalities",
+          "group": "operable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "3.1",
+          "title": "Readable",
+          "group": "understandable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "3.2",
+          "title": "Predictable",
+          "group": "understandable",
+          "controls": [
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "3.3",
+          "title": "Input assistance",
+          "group": "understandable",
+          "controls": [
+            "L3-ERR-02",
+            "L3-ACC-08"
+          ]
+        },
+        {
+          "id": "4.1",
+          "title": "Compatible",
+          "group": "robust",
+          "controls": [
+            "L3-ACC-08"
           ]
         }
       ]

@@ -1,0 +1,34 @@
+# Mapped at domain level. CSA's terms for the CCM allow personal, informational, non-commercial use and
+# forbid redistributing or altering the matrix, so this file holds only the 17 domain codes and names,
+# which identify where to look; no control text, control titles or questions are reproduced. Read the
+# matrix from CSA for the controls themselves. CCM is written for cloud service providers and customers:
+# domains about facilities, staff, devices and the hosting platform are outside what the framework
+# assesses, and are listed as gaps. Checked against the CSA-maintained machine-readable release
+# (control/cloudsecurityalliance.org/ccm/4.1.1 in CloudSecurityAlliance-DataSets): 207 controls,
+# 17 domains, control IDs unchanged from 4.1.0.
+id: csa-ccm-4.1
+title: Cloud Security Alliance Cloud Controls Matrix
+edition: "4.1 (released 2026-01-27; 4.1.1 workbook of 2026-10-02, same controls and IDs)"
+status: final
+url: https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1
+licence: "CSA copyright, non-commercial use, no redistribution; domain names only, no control text reproduced"
+grade: standard
+granularity: domain
+items:
+  - {id: "A&A", title: Audit & Assurance, controls: [L6-GATE-01, L6-RISK-04, L6-EVID-05, L6-REG-08, L6-AIN-14], note: "Evidence an auditor can use; the framework does not run a CSA STAR assessment or certification."}
+  - {id: AIS, title: Application & Interface Security, controls: [L1-SEC-03, L1-CFG-05, L2-CON-02, L2-NEG-05, L2-COV-08, L5-SEC-03, L5-ART-06]}
+  - {id: BCR, title: Business Continuity Management and Operational Resilience, controls: [L5-RES-01, L5-REL-02, L5-REC-04, L5-ROL-15], note: "Covers the product's recovery and rollback; business continuity plans, impact analysis and equipment redundancy are outside the framework's evidence."}
+  - {id: CCC, title: Change Control and Configuration Management, controls: [L1-BLD-02, L1-CFG-05, L2-REG-06, L5-ROL-15, L6-GATE-01, L6-DRIFT-02]}
+  - {id: CEK, title: "Cryptography, Encryption & Key Management", controls: [], note: "Key lifecycle and encryption policy are not assessed. L2-MSG-10 checks that agent and MCP channels are encrypted, which is a small part of this domain."}
+  - {id: DCS, title: Datacenter Security, controls: [], note: "Physical facilities are outside the framework's evidence."}
+  - {id: DSP, title: Data Security and Privacy Lifecycle Management, controls: [L1-SEC-03, L2-OUT-12, L2-CTX-13, L4-DAT-03, L5-SEC-03], note: "Covers privacy controls in the product and data provenance and retention; data protection impact assessments and sub-processor disclosure are outside the framework's evidence."}
+  - {id: GRC, title: "Governance, Risk and Compliance", controls: [L0-POL-05, L0-REG-07, L6-RISK-04, L6-REG-08]}
+  - {id: HRS, title: Human Resources, controls: [], note: "Staff screening, agreements and training are outside the framework's evidence."}
+  - {id: IAM, title: Identity & Access Management, controls: [L1-PRIV-10, L5-SEC-03, L5-IDN-10]}
+  - {id: IPY, title: Interoperability & Portability, controls: [], note: "Data portability and its contracts are not assessed. L2-CON-02 checks interface compatibility between producer and consumer, not portability."}
+  - {id: "I&S", title: Infrastructure Security, controls: [L5-SEC-03, L5-TST-08, L5-EXE-12], note: "Covers the product's runtime access, test isolation from production and sandboxing; network architecture, OS hardening and the hosting platform are outside the framework's evidence."}
+  - {id: LOG, title: Logging and Monitoring, controls: [L2-CTX-13, L5-OBS-05, L5-DIA-07, L6-AUD-09]}
+  - {id: SEF, title: "Security Incident Management, E-Discovery, & Cloud Forensics", controls: [L5-KIL-14, L6-ISS-03, L6-INC-13], note: "E-discovery and forensics are outside the framework's evidence."}
+  - {id: STA, title: "Supply Chain Management, Transparency, and Accountability", controls: [L0-SCP-06, L1-BLD-02, L1-SUP-07, L6-TPA-15], note: "Covers the inventory, pinning and assessment of what the product depends on; shared-responsibility agreements and contracts are outside the framework's evidence."}
+  - {id: TVM, title: Threat & Vulnerability Management, controls: [L1-SEC-03, L5-SEC-03, L6-ISS-03]}
+  - {id: UEM, title: Universal Endpoint Management, controls: [], note: "Staff devices are outside the framework's evidence."}

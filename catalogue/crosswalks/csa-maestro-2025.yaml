@@ -1,0 +1,23 @@
+# Mapped at layer level. MAESTRO is a threat modelling method, not a list of requirements: a mapped control
+# gives evidence that threats a MAESTRO analysis finds at that layer are tested, never that the analysis
+# was done or that the layer is safe. The threat model itself is L1-SEC-03. Pinned to the seven-layer
+# framework CSA published on 2025-02-06; layer names checked against that post on 2026-12-07. Secondary
+# sources mention a MAESTRO v2 aligned with CSA's ten-layer agent reference architecture, but CSA had not
+# published it as of 2026-12-07, so it is on the standards watchlist. Layer names only, no text reproduced.
+id: csa-maestro-2025
+title: "CSA MAESTRO agentic AI threat modelling framework"
+edition: "Seven-layer framework, published 2025-02-06"
+status: final
+url: https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro
+licence: "CSA copyright; layer names only, no text reproduced"
+grade: practitioner
+granularity: layer
+items:
+  - {id: layer-1, title: Foundation Models, controls: [L1-SUP-07, L4-ML-07, L4-ADV-16, L4-STR-18], note: "The framework tests the model as the product uses it; it does not assess how a third-party model was trained."}
+  - {id: layer-2, title: Data Operations, controls: [L4-DAT-01, L4-DAT-02, L4-DAT-03, L4-DER-11, L4-RET-12, L4-MEM-19]}
+  - {id: layer-3, title: Agent Frameworks, controls: [L1-EXP-06, L1-COM-08, L2-INT-09, L2-OUT-12, L4-AGT-09, L4-TRJ-17, L5-ACT-09]}
+  - {id: layer-4, title: Deployment and Infrastructure, controls: [L1-PRIV-10, L1-CFG-05, L5-ART-06, L5-EXE-12, L5-ILK-11, L5-ROL-15]}
+  - {id: layer-5, title: Evaluation and Observability, controls: [L4-EVAL-10, L5-OBS-05, L5-DIA-07, L6-AUD-09, L6-ENV-12]}
+  - {id: layer-6, title: Security and Compliance, controls: [L1-SEC-03, L2-CTX-13, L5-IDN-10, L6-RISK-04, L6-REG-08], note: "A layer that cuts across the others in MAESTRO; these are the controls that span layers."}
+  - {id: layer-7, title: Agent Ecosystem, controls: [L2-MSG-10, L3-TRU-07, L5-CAS-13, L6-AGR-11, L6-TPA-15]}
+  - {id: cross-layer, title: Cross-layer threats, controls: [L2-DID-11, L5-CAS-13, L5-KIL-14, L6-COMP-07], note: "Threats that chain from one layer to the next; these controls test containment and composition across layers."}

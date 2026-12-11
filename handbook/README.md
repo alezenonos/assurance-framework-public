@@ -78,7 +78,7 @@ Take the oven assistant again. A test that hides an instruction in a recipe page
 
 ## 10. Run an assessment
 ![Continuous risk-based assurance cycle](visuals/assessment-cycle.svg)
-An assessment follows the [adoption guide's eight steps](../methodology/adoption.md#the-eight-steps): authorize, discover, plan, verify, integrate, challenge, decide and learn. Use one reviewer or a team according to scale. Independent specialist auditors can work in parallel, but integration review must check the gaps between their pieces. A release is not approved by an average score. Any planned critical check that has not passed (failed, partial, blocked, not assessed or expired) blocks the release, whether its control is required or optional at the product's risk tier. A risk exception is not a PASS and cannot waive law.
+An assessment follows the [adoption guide's eight steps](../methodology/adoption.md#the-eight-steps): authorize, discover, plan, verify, integrate, challenge, decide and learn. Use one reviewer or a team according to scale. Independent specialist auditors can work in parallel, but integration review must check the gaps between their pieces. A release is not approved by an average score. Any planned critical check that has failed, could not run (blocked) or has expired evidence blocks the release, whether its control is required or optional at the product's risk tier. At R3 and R4 so does one that is only partly shown or not assessed; at R1 and R2 that one becomes a named condition the accountable owner signs off or accepts before approval, and never counts as passed. A risk exception is not a PASS and cannot waive law.
 
 ## 11. The same framework in three industries
 | Question | Smart home | Banking | Healthcare |

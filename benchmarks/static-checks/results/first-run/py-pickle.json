@@ -1,6 +1,6 @@
 {
  "checker_version": "0.3.0",
- "run_id": "20261204T112920Z",
+ "run_id": "20261205T213902Z",
  "recommendation": "BLOCK",
  "statuses": {
   "L0-REQ-02": "NOT_ASSESSED",
@@ -56,6 +56,13 @@
    }
   },
   {
+   "adapter": "change-weakening",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
    "adapter": "architecture",
    "ran": true,
    "statuses": {
@@ -87,12 +94,12 @@
    "severity": "P2",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.python.lang.security.deserialization.avoid-pickle notes/web.py",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c notes/web.py",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "notes/web.py:17",
    "artifacts": [
-    "evidence/semgrep.json sha256:d1f19446cd52fcb3"
+    "evidence/semgrep.json sha256:7924cfebfa6edc1b"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -102,5 +109,5 @@
    "fingerprint": "cfd98d63c470193f99f2"
   }
  ],
- "check_seconds": 308.0
+ "check_seconds": 290.0
 }

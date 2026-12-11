@@ -1,6 +1,6 @@
 {
  "checker_version": "0.3.0",
- "run_id": "20261204T113429Z",
+ "run_id": "20261205T214352Z",
  "recommendation": "BLOCK",
  "statuses": {
   "L0-REQ-02": "NOT_ASSESSED",
@@ -56,6 +56,13 @@
    }
   },
   {
+   "adapter": "change-weakening",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
    "adapter": "architecture",
    "ran": true,
    "statuses": {
@@ -79,6 +86,28 @@
    }
   }
  ],
- "findings": [],
- "check_seconds": 311.0
+ "findings": [
+  {
+   "id": "SAST-001",
+   "title": "weak-random-for-secret-python: A value that looks like a token, code, password or key is made with a non-cryptographic random generator, which an attac",
+   "control": "L1-SEC-03",
+   "severity": "P2",
+   "confidence": "medium",
+   "evidence_class": "STATIC",
+   "reproduction": "semgrep --config checker-rules/ notes/service.py",
+   "expected": "No insecure pattern on a reachable path",
+   "actual": "requires login",
+   "location": "notes/service.py:34",
+   "artifacts": [
+    "evidence/semgrep.json sha256:fd42df6d5670113b"
+   ],
+   "proposed_fix": "See rule guidance; confirm reachability before fixing",
+   "source": "static-analysis",
+   "origin": "checker",
+   "confirmed": false,
+   "triage": "",
+   "fingerprint": "10d1d6035093761aca6f"
+  }
+ ],
+ "check_seconds": 287.0
 }

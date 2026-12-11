@@ -376,7 +376,11 @@ def test_committed_exports_cover_the_pinned_standards_and_keep_format_1():
     assert ids >= {"owasp-asvs-5.0", "nist-ssdf-1.1", "owasp-samm-2", "owasp-aisvs-1.01",
                    "eu-cra-annex-i", "owasp-llm-top10-2025", export.AGENT_TAG_MAPPING,
                    "iso-25010-2023", "aws-well-architected", "azure-well-architected",
-                   "google-cloud-well-architected"}
+                   "google-cloud-well-architected",
+                   "csa-ccm-4.1", "csa-aicm-1.1", "csa-maestro-2025",
+                   "cis-controls-8.1", "iso-iec-42001-2023",
+                   "wcag-2.2", "etsi-en-301-549-3.2.1", "eu-ai-act-2024-1689",
+                   "pci-dss-4.0.1"}
     # controls.json still matches the format 1 schema as released, so its readers keep working.
     released = json.loads((REPO / "tests/data/catalogue-format-1.schema.json").read_text())
     jsonschema.validate(json.loads(texts[export.OUTPUT]), released)

@@ -1,0 +1,25 @@
+# PCI DSS 4.0.1 at principal-requirement level, plus 6.4.3 and 11.6.1. The standard's licence
+# restricts reproduction: numbers and our own short titles only; read the standard for the text.
+id: pci-dss-4.0.1
+title: Payment Card Industry Data Security Standard
+edition: "v4.0.1 (June 2024)"
+status: final
+url: https://www.pcisecuritystandards.org/document_library/
+licence: "PCI SSC licence; requirement numbers and our own short titles only"
+grade: standard
+granularity: requirement
+items:
+  - {id: "1", title: Network security controls, controls: [], note: "Network infrastructure is outside the product assessment"}
+  - {id: "2", title: Secure configurations, controls: [L1-CFG-05]}
+  - {id: "3", title: Protecting stored account data, controls: [L1-SEC-03, L5-SEC-03]}
+  - {id: "4", title: Protecting account data in transmission, controls: [L5-SEC-03]}
+  - {id: "5", title: Protection from malicious software, controls: [], note: "Endpoint and server anti-malware is organisational"}
+  - {id: "6", title: Secure systems and software, controls: [L1-SEC-03, L2-NEG-05, L3-CSP-14]}
+  - {id: "6.4.3", title: Payment page scripts authorised and inventoried, controls: [L3-CSP-14]}
+  - {id: "7", title: Access restricted by business need to know, controls: [L1-PRIV-10]}
+  - {id: "8", title: Identifying and authenticating users, controls: [L1-SEC-03, L5-SEC-03]}
+  - {id: "9", title: Physical access, controls: [], note: "Physical security is organisational"}
+  - {id: "10", title: Logging and monitoring, controls: [L5-OBS-05, L6-AUD-09]}
+  - {id: "11", title: Regular security testing, controls: [L5-SEC-03, L6-DRIFT-02, L3-CSP-14]}
+  - {id: "11.6.1", title: Detecting unauthorised changes to payment pages, controls: [L3-CSP-14]}
+  - {id: "12", title: Policies and security programme, controls: [L6-RISK-04], note: "Most of requirement 12 is organisational"}

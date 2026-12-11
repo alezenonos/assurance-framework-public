@@ -1,6 +1,6 @@
 {
  "checker_version": "0.3.0",
- "run_id": "20261204T115613Z",
+ "run_id": "20261205T221444Z",
  "recommendation": "BLOCK",
  "statuses": {
   "L0-REQ-02": "NOT_ASSESSED",
@@ -56,6 +56,13 @@
    }
   },
   {
+   "adapter": "change-weakening",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
    "adapter": "architecture",
    "ran": true,
    "statuses": {
@@ -87,12 +94,12 @@
    "severity": "P1",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.python.lang.security.audit.dangerous-subprocess-use-audit notes/service.py",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c notes/service.py",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "notes/service.py:36",
    "artifacts": [
-    "evidence/semgrep.json sha256:d29ce67e97bab8ec"
+    "evidence/semgrep.json sha256:b994e960f1bdcd8e"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -108,12 +115,12 @@
    "severity": "P1",
    "confidence": "medium",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.python.lang.security.audit.subprocess-shell-true notes/service.py",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c notes/service.py",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "notes/service.py:36",
    "artifacts": [
-    "evidence/semgrep.json sha256:d29ce67e97bab8ec"
+    "evidence/semgrep.json sha256:b994e960f1bdcd8e"
    ],
    "proposed_fix": "False",
    "source": "static-analysis",
@@ -123,5 +130,5 @@
    "fingerprint": "a1fb2db430edc0aff995"
   }
  ],
- "check_seconds": 304.0
+ "check_seconds": 272.0
 }

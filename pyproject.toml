@@ -4,7 +4,7 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 # The benchmark corpus is small projects with deliberate defects, scored as they are: never reformat it.
-extend-exclude = ["benchmarks/static-checks/bases", "benchmarks/static-checks/seeds"]
+extend-exclude = ["benchmarks/static-checks/bases", "benchmarks/static-checks/seeds", "benchmarks/blind-pilot/holdout"]
 
 [tool.ruff.lint]
 # Encode the project's style standard so the linter, not a reviewer, enforces it:

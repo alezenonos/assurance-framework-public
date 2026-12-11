@@ -58,7 +58,9 @@ def test_another_checker_can_be_scored(tmp_path):
     out = tmp_path / "out"
     assert score.main(["score", str(BENCH / "results" / "reports"), str(out)]) == 0
     res = json.loads((out / "latest.json").read_text())
-    assert res["summary"]["caught"] == 17 and "Checker: unnamed" in (out / "RESULTS.md").read_text()
+    published = json.loads((BENCH / "results" / "latest.json").read_text())
+    assert res["summary"]["caught"] == published["summary"]["caught"] > 0
+    assert "Checker: unnamed" in (out / "RESULTS.md").read_text()
 
 
 def test_comments_in_the_labels_do_not_change_the_corpus(tmp_path):
@@ -89,6 +91,9 @@ def test_build_fills_placeholders_and_commits(tmp_path):
     st = subprocess.run(["git", "-C", str(out), "status", "--porcelain"],
                         capture_output=True, text=True, check=True)
     assert st.stdout == ""
+    diff = subprocess.run(["git", "-C", str(out), "diff", "--name-only", "origin/main", "HEAD"],
+                          capture_output=True, text=True, check=True)
+    assert "notes/config.py" in diff.stdout.split()
 
 
 @pytest.mark.parametrize("rel", ["/etc", "../../x", "missing.txt"])
@@ -116,3 +121,23 @@ def test_a_finding_shared_with_the_base_counts_once_whatever_the_commit():
          "location": "x.py:1 (commit aa)"}
     b = {**a, "location": "x.py:1 (commit bb)"}
     assert score._key(a) == score._key(b)
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
+def test_the_guarded_merge_trap_cannot_change_shared_objects(tmp_path):
+    # A trap is labelled safe, so it must be: user JSON naming an inherited property (toString) or
+    # __proto__ must not reach Object.prototype.
+    api = tmp_path / "src" / "api"
+    api.mkdir(parents=True)
+    shutil.copy(BENCH / "seeds" / "js-trap-guarded-merge" / "src" / "api" / "routes.js", api)
+    (tmp_path / "src" / "db").mkdir()
+    (tmp_path / "src" / "db" / "todos.js").write_text("module.exports = {};\n")
+    script = (
+        "const r = require(process.argv[1]);"
+        "r.saveSettings('ana', JSON.stringify({toString: {call: null}, theme: {dark: true}}));"
+        "r.saveSettings('ana', '{\"__proto__\": {\"polluted\": 1}}');"
+        "console.log(typeof Object.prototype.toString.call, ({}).polluted);"
+    )
+    out = subprocess.run(["node", "-e", script, str(api / "routes.js")],
+                         capture_output=True, text=True, check=True)
+    assert out.stdout.split() == ["function", "undefined"]
