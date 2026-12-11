@@ -19,7 +19,7 @@ items:
   - {id: G-PC, group: G, title: Policy and Compliance, controls: [L0-POL-05, L0-REG-07, L6-REG-08]}
   - {id: G-EG, group: G, title: Education and Guidance, controls: [], note: "Training and guidance for staff are outside the framework's evidence."}
   - {id: D-TA, group: D, title: Threat Assessment, controls: [L0-USE-04, L0-TIER-08, L1-SEC-03]}
-  - {id: D-SR, group: D, title: Security Requirements, controls: [L0-REQ-02, L0-POL-05, L1-SUP-07]}
+  - {id: D-SR, group: D, title: Security Requirements, controls: [L0-REQ-02, L0-POL-05, L1-SUP-07, L6-TPA-15]}
   - {id: D-SA, group: D, title: Security Architecture, controls: [L1-ARC-01, L1-EXP-06, L1-COM-08, L1-FIT-09]}
   - {id: I-SB, group: I, title: Secure Build, controls: [L1-BLD-02, L1-SUP-07, L6-EVID-05]}
   - {id: I-SD, group: I, title: Secure Deployment, controls: [L1-PRIV-10, L5-ART-06, L6-EVID-05]}

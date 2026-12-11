@@ -20,7 +20,7 @@ flowchart LR
     D --> E["5 Integrate<br/>whole journey"]
     E --> F["6 Challenge<br/>the evidence itself"]
     F --> G{"7 Decide"}
-    G -- "critical FAIL or<br/>NOT_ASSESSED" --> H["BLOCK"]
+    G -- "critical FAIL or<br/>NOT_ASSESSED (R3/R4)" --> H["BLOCK"]
     G -- "every critical<br/>instance PASS" --> I["RECOMMEND,<br/>then APPROVAL"]
     H --> J["8 Learn<br/>fix, regress, reassess"]
     I --> J

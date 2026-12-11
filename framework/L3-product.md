@@ -14,7 +14,7 @@
 - Use independently defined journey oracles; test comprehension with representative humans, not only AI screenshots. Capture before/after screenshots, traces, console/network logs and actual outcomes.
 
 ## Gate
-All critical journeys pass on supported configurations; no critical accessibility or misleading-information blockers; representative user comprehension evidence for high-impact decisions. Define task success, error rates, time-on-task and accessibility scope. WCAG 2.2 AA is a recommended target, not a claim of conformance based on automated scanning. Example task completion target >=90%, with sample size and uncertainty reported; adapt to risk.
+All critical journeys pass on supported configurations; no critical accessibility or misleading-information blockers; representative user comprehension evidence for high-impact decisions. Define task success, error rates, time-on-task and accessibility scope. Where an accessibility law applies, WCAG 2.2 AA conformance is checked screen by screen under L3-ACC-08, never by automated scanning alone; elsewhere it is a recommended target. Example task completion target >=90%, with sample size and uncertainty reported; adapt to risk.
 
 ## Controls
 The controls of this layer, in the order of the [baseline](../methodology/baselines.md), which says when each must be planned:
@@ -25,3 +25,10 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L3-CLAIM-05](../controls/README.md) Claim interpretation
 - [L3-HUM-06](../controls/regulated-controls.md) Meaningful human oversight
 - [L3-TRU-07](../controls/agent-controls.md#l3-tru-07-trustworthy-human-approvals) Trustworthy human approvals
+- [L3-ACC-08](../controls/user-facing-controls.md#accessibility-conformance-l3-acc-08) Accessibility conformance
+- [L3-AID-09](../controls/user-facing-controls.md#ai-disclosure-and-content-marking-l3-aid-09) AI disclosure and content marking
+- [L3-CHO-10](../controls/user-facing-controls.md#fair-consent-and-opt-out-choices-l3-cho-10) Fair consent and opt-out choices
+- [L3-EXIT-11](../controls/user-facing-controls.md#exit-as-easy-as-entry-l3-exit-11) Exit as easy as entry
+- [L3-PAY-12](../controls/user-facing-controls.md#payment-shows-what-is-authorised-l3-pay-12) Payment shows what is authorised
+- [L3-PRC-13](../controls/user-facing-controls.md#truthful-price-and-order-commitment-l3-prc-13) Truthful price and order commitment
+- [L3-CSP-14](../controls/user-facing-controls.md#script-integrity-on-payment-pages-l3-csp-14) Script integrity on payment pages

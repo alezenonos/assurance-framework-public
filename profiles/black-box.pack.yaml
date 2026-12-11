@@ -1,0 +1,24 @@
+# Control pack for the black-box profile (profiles/black-box.md). Candidate, not adopted.
+# For assessing a product supplied by another party from what the assessor is given: the code, the
+# running product, the artifacts that ship, or any mix. Suppliers' documents never count as evidence.
+# The format is the reference tooling's control-pack format; this repository has no schema for it yet.
+# A project opts in with, in assurance.yaml:
+#   control_packs: [<path to this file>]   # applies the overlays
+#   profile: black-box/hosted              # a product the supplier hosts (URL or API, buyer's own account)
+#   profile: black-box/artifact            # a container image, package, installer or app the assessor runs
+# Profiles only add controls to the selection: every control the tier requires still applies, and one
+# nothing given can show is NOT_ASSESSED, never NOT_APPLICABLE.
+pack: black-box
+version: 1
+overlays:
+  L6-TPA-15: {tiers: {R1: REQUIRED}, critical: true}
+  L5-SEC-03: {tiers: {R1: REQUIRED}, critical: true}
+  L5-REC-04: {tiers: {R1: REQUIRED}}
+  L1-PRIV-10: {tiers: {R1: REQUIRED}}
+  L6-EVID-05: {tiers: {R1: REQUIRED}}
+  L6-AIN-14: {tiers: {R1: REQUIRED}}
+profiles:
+  hosted:
+    select: [L3-JRN-01, L3-XCH-03, L2-CON-02, L5-SEC-03, L5-REC-04, L1-PRIV-10, L6-AUD-09, L6-DRIFT-02, L6-TPA-15]
+  artifact:
+    select: [L1-SEC-03, L1-SUP-07, L1-PRIV-10, L5-SEC-03, L5-RES-01, L5-REC-04, L6-TPA-15]

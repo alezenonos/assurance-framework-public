@@ -81,6 +81,13 @@ One table per layer. Each control name links to the file that defines it.
 | L3-CLAIM-05 | [Claim interpretation](../controls/README.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L3-HUM-06 | [Meaningful human oversight](../controls/regulated-controls.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L3-TRU-07 | [Trustworthy human approvals](../controls/agent-controls.md#l3-tru-07-trustworthy-human-approvals) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-ACC-08 | [Accessibility conformance](../controls/user-facing-controls.md#accessibility-conformance-l3-acc-08) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-AID-09 | [AI disclosure and content marking](../controls/user-facing-controls.md#ai-disclosure-and-content-marking-l3-aid-09) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-CHO-10 | [Fair consent and opt-out choices](../controls/user-facing-controls.md#fair-consent-and-opt-out-choices-l3-cho-10) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-EXIT-11 | [Exit as easy as entry](../controls/user-facing-controls.md#exit-as-easy-as-entry-l3-exit-11) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-PAY-12 | [Payment shows what is authorised](../controls/user-facing-controls.md#payment-shows-what-is-authorised-l3-pay-12) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-PRC-13 | [Truthful price and order commitment](../controls/user-facing-controls.md#truthful-price-and-order-commitment-l3-prc-13) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L3-CSP-14 | [Script integrity on payment pages](../controls/user-facing-controls.md#script-integrity-on-payment-pages-l3-csp-14) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 
 ### L4 Data, domain and AI assurance
 
@@ -145,3 +152,4 @@ One table per layer. Each control name links to the file that defines it.
 | L6-ENV-12 | [Operating envelope and runtime monitoring](../controls/agent-controls.md#l6-env-12-operating-envelope-and-runtime-monitoring) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L6-INC-13 | [Agent incident response](../controls/agent-controls.md#l6-inc-13-agent-incident-response) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L6-AIN-14 | [Assessor integrity](../controls/meta-assurance.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L6-TPA-15 | [Third-party product assurance](../controls/third-party-controls.md#third-party-product-assurance-l6-tpa-15) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |

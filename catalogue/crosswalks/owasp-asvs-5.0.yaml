@@ -11,7 +11,7 @@ granularity: chapter
 items:
   - {id: V1, title: Encoding and Sanitization, controls: [L2-NEG-05, L2-OUT-12]}
   - {id: V2, title: Validation and Business Logic, controls: [L0-DEC-03, L2-ID-01, L2-NUM-03, L2-STATE-04, L2-NEG-05]}
-  - {id: V3, title: Web Frontend Security, controls: [L2-OUT-12, L5-SEC-03]}
+  - {id: V3, title: Web Frontend Security, controls: [L2-OUT-12, L5-SEC-03, L3-CSP-14]}
   - {id: V4, title: API and Web Service, controls: [L2-CON-02, L2-MSG-10, L5-SEC-03]}
   - {id: V5, title: File Handling, controls: [], note: "No control targets file upload, storage or download handling."}
   - {id: V6, title: Authentication, controls: [L5-SEC-03, L5-IDN-10]}

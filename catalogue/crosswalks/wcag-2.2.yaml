@@ -1,0 +1,29 @@
+# WCAG 2.2 at guideline level. Every Level A and AA success criterion sits under one of these
+# guidelines; read the Recommendation for the criteria themselves.
+id: wcag-2.2
+title: Web Content Accessibility Guidelines (WCAG) 2.2
+edition: "W3C Recommendation, 12 December 2024"
+status: final
+url: https://www.w3.org/TR/WCAG22/
+licence: "W3C Document License; guideline numbers and names only"
+grade: standard
+granularity: guideline
+groups:
+  - {id: perceivable, title: "1 Perceivable"}
+  - {id: operable, title: "2 Operable"}
+  - {id: understandable, title: "3 Understandable"}
+  - {id: robust, title: "4 Robust"}
+items:
+  - {id: "1.1", title: Text alternatives, group: perceivable, controls: [L3-ACC-08]}
+  - {id: "1.2", title: Time-based media, group: perceivable, controls: [L3-ACC-08]}
+  - {id: "1.3", title: Adaptable, group: perceivable, controls: [L3-ACC-08]}
+  - {id: "1.4", title: Distinguishable, group: perceivable, controls: [L3-ACC-08]}
+  - {id: "2.1", title: Keyboard accessible, group: operable, controls: [L3-ACC-08, L3-UX-04]}
+  - {id: "2.2", title: Enough time, group: operable, controls: [L3-ACC-08]}
+  - {id: "2.3", title: Seizures and physical reactions, group: operable, controls: [L3-ACC-08]}
+  - {id: "2.4", title: Navigable, group: operable, controls: [L3-ACC-08, L3-UX-04]}
+  - {id: "2.5", title: Input modalities, group: operable, controls: [L3-ACC-08]}
+  - {id: "3.1", title: Readable, group: understandable, controls: [L3-ACC-08]}
+  - {id: "3.2", title: Predictable, group: understandable, controls: [L3-ACC-08]}
+  - {id: "3.3", title: Input assistance, group: understandable, controls: [L3-ACC-08, L3-ERR-02]}
+  - {id: "4.1", title: Compatible, group: robust, controls: [L3-ACC-08]}

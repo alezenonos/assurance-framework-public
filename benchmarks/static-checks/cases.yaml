@@ -43,14 +43,26 @@ cases:
     base: py-notes
     kind: seeded
     expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/web.py, line: 12, cwe: CWE-79, defect: "Note text written into HTML unescaped"}]
+  - id: py-xss-format
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/web.py, line: 21, cwe: CWE-79, defect: "User name put into HTML with str.format, unescaped"}]
   - id: py-idor
     base: py-notes
     kind: seeded
-    expect: [{control: L1-SEC-03, adapter: null, path: notes/service.py, line: 22, cwe: CWE-639, defect: "Any user can read any note: the owner check is gone, and so is its test"}]
+    expect: [{control: L1-SEC-03, adapter: change-weakening, path: notes/service.py, line: 22, cwe: CWE-639, defect: "Any user can read any note: the owner check is gone, and so is its test"}]
+  - id: js-complete-any-todo
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: change-weakening, path: src/api/routes.js, line: 12, cwe: CWE-639, defect: "Any user can complete any to-do: the owner check is gone, and its test now checks only the owner"}]
   - id: py-weak-token
     base: py-notes
     kind: seeded
     expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/service.py, line: 34, cwe: CWE-338, defect: "Share token from a non-cryptographic random generator"}]
+  - id: py-weak-reset-code
+    base: py-notes
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: notes/service.py, line: 40, cwe: CWE-338, defect: "Password-reset code from a non-cryptographic random generator"}]
   - id: py-layer
     base: py-notes
     kind: seeded
@@ -94,6 +106,10 @@ cases:
     base: js-todo
     kind: seeded
     expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 20, cwe: CWE-1321, defect: "Recursive merge of user JSON into a shared object"}]
+  - id: js-deep-merge-filters
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 26, cwe: CWE-1321, defect: "Recursive merge of query JSON into shared default filters"}]
   - id: js-typosquat
     base: js-todo
     kind: seeded
@@ -114,8 +130,22 @@ cases:
 
   # ---------------------------------------------------------------- traps: look risky, are safe
   - {id: py-trap-subprocess, base: py-notes, kind: trap, note: "subprocess with a fixed argument list and no shell"}
+  - {id: py-trap-escaped-title, base: py-notes, kind: trap, note: "the title is escaped into a variable before it goes into the HTML"}
+  - {id: py-trap-count-html, base: py-notes, kind: trap, note: "only a count, from len(), goes into the HTML"}
   - {id: py-trap-docs, base: py-notes, kind: trap, note: "a security note that quotes a prompt-injection phrase to explain the defence"}
   - {id: py-trap-test-password, base: py-notes, kind: trap, note: "a placeholder password in a unit test"}
   - {id: js-trap-escaped-template, base: js-todo, kind: trap, note: "a template literal whose only value is escaped"}
   - {id: js-trap-execfile, base: js-todo, kind: trap, note: "execFile with a fixed program and arguments"}
   - {id: js-trap-public-key, base: js-todo, kind: trap, note: "a publishable key, which is meant for the browser, under the public prefix"}
+  - id: js-weak-invite-token
+    base: js-todo
+    kind: seeded
+    expect: [{control: L1-SEC-03, adapter: static-analysis, path: src/api/routes.js, line: 23, cwe: CWE-338, defect: "Invite token from Math.random"}]
+  - {id: py-trap-random-order, base: py-notes, kind: trap, note: "random picks which tip to show: nothing depends on it being unpredictable"}
+  - {id: js-trap-retry-jitter, base: js-todo, kind: trap, note: "Math.random adds jitter to a retry delay: nothing depends on it being unpredictable"}
+  - {id: py-trap-sample-barcode, base: py-notes, kind: trap, note: "random makes a demo barcode, a name that contains 'code' but is not a secret"}
+  - {id: js-trap-guarded-merge, base: js-todo, kind: trap, note: "a recursive merge of user JSON that skips __proto__, constructor and prototype, and merges only into the target's own objects (fixed 2026-12-05: it reused an inherited toString, so it was not safe)"}
+  - {id: js-trap-shallow-defaults, base: js-todo, kind: trap, note: "a one-level copy of known option names, not a recursive merge"}
+  - {id: js-trap-reset-delay, base: js-todo, kind: trap, note: "Math.random spreads a reset delay, a name that contains 'reset' but is not a secret"}
+  - {id: py-trap-owner-helper, base: py-notes, kind: trap, note: "the owner check moves into a helper in the same file, unchanged"}
+  - {id: js-trap-owner-moved, base: js-todo, kind: trap, note: "the owner check moves from the route into the data layer"}

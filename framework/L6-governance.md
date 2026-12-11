@@ -33,3 +33,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L6-ENV-12](../controls/agent-controls.md#l6-env-12-operating-envelope-and-runtime-monitoring) Operating envelope and runtime monitoring
 - [L6-INC-13](../controls/agent-controls.md#l6-inc-13-agent-incident-response) Agent incident response
 - [L6-AIN-14](../controls/meta-assurance.md#assessor-integrity-l6-ain-14) Assessor integrity
+- [L6-TPA-15](../controls/third-party-controls.md#third-party-product-assurance-l6-tpa-15) Third-party product assurance

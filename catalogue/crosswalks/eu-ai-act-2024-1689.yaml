@@ -1,0 +1,39 @@
+# EU AI Act at article level, and Article 50 at paragraph level, for the obligations a product's
+# code or running behaviour can evidence. EU legislation may be reused; titles here are our short
+# names. Whether an article applies depends on the role and classification recorded under L0-REG-07.
+id: eu-ai-act-2024-1689
+title: EU Artificial Intelligence Act, Regulation (EU) 2024/1689
+edition: "2024/1689 as amended by the 2026 Digital Omnibus on AI"
+status: final
+url: https://eur-lex.europa.eu/eli/reg/2024/1689/oj
+licence: "EU legislation, reuse permitted; article numbers and our own short titles"
+grade: standard
+granularity: article or paragraph
+groups:
+  - {id: general, title: "Chapters I and II: general provisions and prohibited practices"}
+  - {id: high-risk, title: "Chapter III: high-risk AI systems"}
+  - {id: transparency, title: "Chapter IV: transparency obligations"}
+  - {id: gpai, title: "Chapter V: general-purpose AI models"}
+  - {id: monitoring, title: "Chapter IX, Sections 1 and 2: post-market monitoring and incidents"}
+  - {id: remedies, title: "Chapter IX, Section 4: remedies"}
+items:
+  - {id: "4", title: AI literacy, group: general, controls: [], note: "Staff training is organisational"}
+  - {id: "5", title: Prohibited practices, group: general, controls: [L0-REG-07, L0-USE-04], note: "The controls record intended use and classification; none tests for a prohibited practice"}
+  - {id: "9", title: Risk management system, group: high-risk, controls: [L6-RISK-04]}
+  - {id: "10", title: Data and data governance, group: high-risk, controls: [L4-DAT-02, L4-DAT-03, L4-ML-06]}
+  - {id: "11", title: Technical documentation, group: high-risk, controls: [L6-REG-08]}
+  - {id: "12", title: Record-keeping, group: high-risk, controls: [L5-OBS-05, L6-AUD-09]}
+  - {id: "13", title: Transparency and information to deployers, group: high-risk, controls: [L0-USE-04, L3-CLAIM-05]}
+  - {id: "14", title: Human oversight, group: high-risk, controls: [L3-HUM-06, L3-TRU-07, L5-KIL-14]}
+  - {id: "15", title: "Accuracy, robustness and cybersecurity", group: high-risk, controls: [L1-SEC-03, L4-ML-06, L4-ADV-16, L5-SEC-03]}
+  - {id: "26", title: Obligations of deployers of high-risk systems, group: high-risk, controls: [L3-HUM-06, L6-DRIFT-02]}
+  - {id: "50.1", title: Telling people they are interacting with an AI, group: transparency, controls: [L3-AID-09]}
+  - {id: "50.2", title: Machine-readable marking of synthetic outputs, group: transparency, controls: [L3-AID-09]}
+  - {id: "50.3", title: Notice of emotion recognition and biometric categorisation, group: transparency, controls: [L3-AID-09]}
+  - {id: "50.4", title: Disclosure of deep fakes and public-interest text, group: transparency, controls: [L3-AID-09]}
+  - {id: "50.5", title: "Clear, timely and accessible information", group: transparency, controls: [L3-AID-09, L3-ACC-08]}
+  - {id: "53", title: Obligations of providers of general-purpose AI models, group: gpai, controls: [], note: "The framework assesses products built on models, not the models' providers"}
+  - {id: "55", title: General-purpose models with systemic risk, group: gpai, controls: []}
+  - {id: "72", title: Post-market monitoring, group: monitoring, controls: [L6-DRIFT-02, L6-ENV-12]}
+  - {id: "73", title: Reporting of serious incidents, group: monitoring, controls: [L6-INC-13], note: "L6-INC-13 covers the response; notifying the authority is organisational"}
+  - {id: "86", title: Right to explanation of individual decisions, group: remedies, controls: [L3-CLAIM-05]}

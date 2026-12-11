@@ -1,6 +1,6 @@
 {
  "checker_version": "0.3.0",
- "run_id": "20261204T112920Z",
+ "run_id": "20261205T213902Z",
  "recommendation": "BLOCK",
  "statuses": {
   "L0-REQ-02": "NOT_ASSESSED",
@@ -56,6 +56,13 @@
    }
   },
   {
+   "adapter": "change-weakening",
+   "ran": true,
+   "statuses": {
+    "L1-SEC-03": "PARTIAL"
+   }
+  },
+  {
    "adapter": "architecture",
    "ran": true,
    "statuses": {
@@ -87,12 +94,12 @@
    "severity": "P1",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.python.sqlalchemy.security.sqlalchemy-execute-raw-query notes/store.py",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c notes/store.py",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "notes/store.py:20",
    "artifacts": [
-    "evidence/semgrep.json sha256:6b6e7daa4378704a"
+    "evidence/semgrep.json sha256:0209d5a9ebe056cf"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -108,12 +115,12 @@
    "severity": "P2",
    "confidence": "low",
    "evidence_class": "STATIC",
-   "reproduction": "semgrep --config rules.python.lang.security.audit.formatted-sql-query notes/store.py",
+   "reproduction": "semgrep --config semgrep-rules@a5ad1714f00c notes/store.py",
    "expected": "No insecure pattern on a reachable path",
    "actual": "requires login",
    "location": "notes/store.py:20",
    "artifacts": [
-    "evidence/semgrep.json sha256:6b6e7daa4378704a"
+    "evidence/semgrep.json sha256:0209d5a9ebe056cf"
    ],
    "proposed_fix": "See rule guidance; confirm reachability before fixing",
    "source": "static-analysis",
@@ -123,5 +130,5 @@
    "fingerprint": "f0baaf7c152e75928ead"
   }
  ],
- "check_seconds": 308.0
+ "check_seconds": 289.0
 }

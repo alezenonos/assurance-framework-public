@@ -6,6 +6,89 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 Pending changes are files in [`changelog.d/`](changelog.d/), one per pull request; `python3 scripts/changelog.py preview` shows them as a section.
 
+## [0.6.0] - 2026-12-09
+
+New controls for third-party product assurance, with a black-box profile, and the first user-facing obligation controls: accessibility conformance, AI disclosure, fair consent and opt-out choices, exit as easy as entry, payment authorisation, truthful prices and script integrity on payment pages. New crosswalks to the CIS Controls, CSA CCM, AICM and MAESTRO, ISO/IEC 42001, WCAG 2.2, EN 301 549, the EU AI Act and PCI DSS 4.0.1. Six controls now say what each tier must show to catch subtle bugs and misread requirements, and at R1 and R2 an unproven critical control becomes a sign-off condition instead of a block.
+
+### Added
+- **Black-box profile** (`profiles/black-box.md`, control pack `profiles/black-box.pack.yaml`) for assessing a
+  product someone else built from what the assessor is given: the code, the running product, the artifacts
+  that ship, or any mix. It routes each control to the evidence that can show it, keeps controls nothing
+  given can show as NOT_ASSESSED (never NOT_APPLICABLE), never counts suppliers' documents as evidence, and
+  sets when testing a supplier-hosted product needs the supplier's permission. Profiles `black-box/hosted`
+  and `black-box/artifact`.
+- **L6-TPA-15 Third-party product assurance** (`controls/third-party-controls.md`, REQUIRED from R2, Default C):
+  what was assessed is pinned, no control rests on a supplier's document, each blind spot names the
+  input that would close it and a critical one blocks with no waiver (only testing it or an approved narrowing of
+  scope clears it), the
+  exit export is exercised, changes since the last assessment are triaged, and active tests on a
+  supplier-hosted instance stay inside a recorded authorization.
+- Phase 1 results of the blind holdout pilot: installed scanners against the static-checks route, two runs each on 46 sealed cases. The route caught 13 of 29 seeded defects (45%) against 9 (31%), every scanner catch included, at 50% precision against 60%. H1a is not supported, and recall fell 55 points from the development corpus, which the preregistration reports as rules tuned to that corpus.
+- **CIS Controls crosswalk** (`catalogue/crosswalks/cis-controls-8.1.yaml`): the controls are mapped to the 18
+  CIS Critical Security Controls v8.1 at control level. The CIS Controls are licensed CC BY-NC-ND 4.0, so the file
+  holds control numbers and names only. Enterprise-wide controls (devices, networks, e-mail and browsers, malware
+  defences, staff training) are listed as known gaps.
+- **Cloud Security Alliance crosswalks** (`catalogue/crosswalks/`): the controls are mapped at domain level to the
+  Cloud Controls Matrix 4.1 and the AI Controls Matrix 1.1, and at layer level to the MAESTRO agentic threat
+  modelling framework, so teams answering CSA-based questionnaires can cite the framework's evidence. CSA's terms
+  forbid redistributing the matrices, so the files hold domain codes and names only. Facilities, staff, staff
+  devices, key management and portability are listed as known gaps. MAESTRO v2 is on the standards watchlist.
+- **ISO/IEC 42001 crosswalk** (`catalogue/crosswalks/iso-iec-42001-2023.yaml`): the controls are mapped to the 38
+  Annex A reference controls of ISO/IEC 42001:2023 by number and short title only, as ISO text is copyrighted.
+  Organisation-level controls (AI policy, concerns and external reporting channels, staff competence, societal
+  impact, customer relationships) are listed as known gaps.
+- **L3-ACC-08 Accessibility conformance** (`controls/user-facing-controls.md`): the first of the user-facing obligation
+  controls, which test what a law or a mandatory standard requires of a product's interface. Where an accessibility law
+  applies (the European Accessibility Act, ADA Title II, Section 508), every screen and state of the critical journeys
+  must meet WCAG 2.2 Level A and AA on every supported platform, with manual checks for what automation cannot decide;
+  scanning alone never passes. OPTIONAL at R1, REQUIRED from R2, NOT_APPLICABLE where no such law applies.
+- **WCAG 2.2 and EN 301 549 crosswalks** (`catalogue/crosswalks/wcag-2.2.yaml`, `etsi-en-301-549-3.2.1.yaml`): guideline
+  and clause level, numbers and names only.
+- The landing page states how many controls the catalogue holds, across seven layers, and a test keeps
+  the number equal to `catalogue/controls.json`.
+- **L3-AID-09 AI disclosure and content marking** (`controls/user-facing-controls.md`): tests the AI Act's Article 50
+  duties on the running product. People are told they are dealing with an AI before or at the first exchange on every
+  channel, synthetic outputs carry a machine-readable mark the named detector finds even after the product's own export
+  and compression, deep fakes and public-interest text are labelled, and people are told before emotion recognition or
+  biometric categorisation runs. OPTIONAL at R1, REQUIRED from R2.
+- **EU AI Act crosswalk** (`catalogue/crosswalks/eu-ai-act-2024-1689.yaml`): the product-level articles, with Article 50
+  paragraph by paragraph.
+- **L3-CHO-10 Fair consent and opt-out choices** and **L3-EXIT-11 Exit as easy as entry**
+  (`controls/user-facing-controls.md`): nothing that needs consent runs before consent, refusing and withdrawing are as
+  easy as accepting, choices are kept and opt-out preference signals such as Global Privacy Control are honoured
+  (ePrivacy 5(3), GDPR 7, CCPA regulations 7004 and 7025, DSA 25); and the EU withdrawal function, online cancellation
+  no harder than sign-up, and notice before a trial converts (Consumer Rights Directive 11a, ROSCA, state automatic
+  renewal laws). Both OPTIONAL at R1, REQUIRED from R2.
+- **L3-PAY-12 Payment shows what is authorised** and **L3-PRC-13 Truthful price and order commitment**
+  (`controls/user-facing-controls.md`): the payer authenticates against the exact amount and payee, a changed payment
+  needs a new authentication, and the payee verification result is shown before authorising (PSD2 strong customer
+  authentication standards, Instant Payments Regulation); and the first price includes mandatory fees, prior prices are
+  the lowest of the reference period, the order control says it creates an obligation to pay, and no paid extra is
+  pre-selected (Consumer Rights and Price Indication Directives, UK DMCC Act, FTC fees rule). Both OPTIONAL at R1,
+  REQUIRED from R2.
+- **L3-CSP-14 Script integrity on payment pages** (`controls/user-facing-controls.md`): every script on a page where
+  people enter payment data is inventoried and authorised, the browser refuses unauthorised code, and changes to scripts
+  and security headers are detected within the set interval (PCI DSS 4.0.1 requirements 6.4.3 and 11.6.1). OPTIONAL at
+  R1, REQUIRED from R2. Also maps it to ASVS V3.
+- **PCI DSS 4.0.1 crosswalk** (`catalogue/crosswalks/pci-dss-4.0.1.yaml`): principal requirements plus 6.4.3 and 11.6.1,
+  numbers and our own short titles only.
+
+### Changed
+- Release rules: at R1 and R2, a planned critical instance that is only PARTIAL or NOT_ASSESSED, with no failed, blocked or expired check, no longer blocks on its own. It becomes a named sign-off condition of RECOMMEND WITH CONDITIONS, which the accountable owner signs off with evidence or accepts with a reason and an expiry before approval. Its status is unchanged and nothing reads as PASS. FAIL, BLOCKED and EXPIRED, unresolved critical claims, material counterevidence, missing critical scope and absent required approvals still block at every tier, and R3 and R4 keep the rule as written. The strict rule (now in the glossary) applies the BLOCK rule at R1 and R2 too, by the operator's choice or a profile's; the black-box profile and L6-TPA-15 apply it at every tier. The handbook, adoption rule, tooling design, review checks and compositional assurance follow. The release-decision template, glossary and methodology overview follow.
+- L6-GATE-01 (version 3) tests the R1 and R2 sign-off rule, with its test cases listed under the controls table: a critical instance that is only PARTIAL or NOT_ASSESSED gives RECOMMEND WITH CONDITIONS with a named sign-off condition, one with a failed, blocked or expired check still blocks, FAIL, BLOCKED and EXPIRED still block, and the strict rule blocks. Results and sign-offs recorded against version 2 need review.
+- **Static-checks benchmark:** 44 cases (was 29), with new seeded and trap cases for weak randomness,
+  HTML built with `str.format`, recursive merges into shared objects, and access checks a change
+  removes. Each case is now built as a change off `origin/main`, so a checker can see what the change
+  removes, and the missing-ownership-check gap is now covered. Results re-measured.
+- L0-SEM-01, L0-REQ-02, L2-NUM-03, L2-NEG-05, L2-REG-06 and L3-JRN-01 raised to version 2: their pass conditions now say what each risk tier must show to catch subtle bugs and misread requirements, in the new test effectiveness and requirement fidelity page (methodology/test-effectiveness.md). That covers requirements quality, two-way traceability to passing acceptance tests, a non-author sign-off when an acceptance test changes with its code, mutation score thresholds of 60%, 75% and 85% at R2, R3 and R4, generative testing depth, an executable numeric oracle from R3, and checking the running product against the stated requirement. A finding raised by reading alone stays PARTIAL until a test reproduces it.
+
+### Fixed
+- **Static-checks benchmark:** the `js-trap-guarded-merge` trap really is safe now. It reused an
+  inherited property such as `toString` as a merge target, so user JSON could change a shared
+  function. It now merges only into the target's own objects, a test proves it, and the results
+  were re-measured, with no change.
+- The framework's own assessment (`assurance.yaml`) serves the guide with `scripts/serve_site.py`, which sends the headers in `site/vercel.json` and the 404 page as Vercel does, and leaves the deliberately insecure benchmark corpora out. The reference tooling had reported a missing CSP, no framing protection, a dead-end not-found page and three P0s from seeded benchmark flaws, none of them true of the framework or the deployed site.
+
 ## [0.5.0] - 2026-12-04
 
 Four new controls: least privilege and credential scope, staged release with automatic rollback, secrets kept out of model context, and a token and cost envelope. The README is rewritten for first-time visitors. The first public release after v0.4.4, so it also carries everything listed under 0.4.5.

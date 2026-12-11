@@ -1,0 +1,22 @@
+# EN 301 549 at clause level, the harmonised standard behind the European Accessibility Act.
+# ETSI text is copyrighted: clause numbers and names only. V4.1.1 (September 2026) replaces it
+# once cited in the Official Journal; see standards/watchlist.yaml.
+id: etsi-en-301-549-3.2.1
+title: ETSI EN 301 549 Accessibility requirements for ICT products and services
+edition: "V3.2.1 (2021-03)"
+status: final
+url: https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf
+licence: "ETSI copyright; clause numbers and names only, no text reproduced"
+grade: standard
+granularity: clause
+items:
+  - {id: "4", title: Functional performance statements, controls: [L3-UX-04, L3-ACC-08]}
+  - {id: "5", title: Generic requirements, controls: [L3-ACC-08]}
+  - {id: "6", title: ICT with two-way voice communication, controls: [], note: "Real-time text and voice features are not tested by any control"}
+  - {id: "7", title: ICT with video capabilities, controls: [], note: "Captions and audio description in media the product plays are checked only as WCAG 1.2 under L3-ACC-08, not the player requirements"}
+  - {id: "8", title: Hardware, controls: [], note: "The framework assesses software products"}
+  - {id: "9", title: Web, controls: [L3-ACC-08], note: "Clause 9 restates the WCAG 2.1 Level A and AA success criteria"}
+  - {id: "10", title: Non-web documents, controls: [], note: "Documents the product generates, such as PDF statements, are not yet checked"}
+  - {id: "11", title: Software, controls: [L3-ACC-08], note: "L3-ACC-08 tests the WCAG-derived requirements, interoperability with assistive technology and platform user preferences; authoring tools and documented accessibility features are not tested"}
+  - {id: "12", title: Documentation and support services, controls: [], note: "Support services are organisational"}
+  - {id: "13", title: ICT providing relay or emergency service access, controls: []}
