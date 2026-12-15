@@ -31,7 +31,7 @@ A new control needs, in the same pull request:
 
 IDs are never reused. A retired ID is listed in the glossary's retired-IDs table. `scripts/check_docs.py` enforces all of the above.
 
-A change driven by new research or a new edition of a standard starts with a [research change proposal](templates/research-change-proposal.md). When a pass condition's meaning changes, raise the control's version in [`catalogue/lifecycle.yaml`](catalogue/lifecycle.yaml); the [control lifecycle](methodology/control-lifecycle.md) gives the rules. After any change to the controls or the baseline, regenerate the machine-readable catalogue with `python3 scripts/export_catalogue.py`; the checks fail when it is stale.
+A change driven by new research or a new edition of a standard starts with a [research change proposal](templates/research-change-proposal.md). When a pass condition's meaning changes, raise the control's version in [`catalogue/lifecycle.yaml`](catalogue/lifecycle.yaml); the [control lifecycle](methodology/control-lifecycle.md) gives the rules. After any change to the controls or the baseline, regenerate the machine-readable catalogue with `python3 scripts/export_catalogue.py`, then the readable maps ([controls by layer](controls/by-layer.md) and [frameworks we mapped](standards/coverage.md)) with `python3 scripts/render_maps.py`; the checks fail when either is stale.
 
 ## Pull request workflow
 

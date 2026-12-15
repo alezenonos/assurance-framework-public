@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Controls and the standards they map to · Assurance Framework</title>
+<meta name="description" content="96 controls in seven layers, mapped item by item to 20 frameworks, standards and laws, from OWASP and NIST to ISO/IEC 42001, the EU Cyber Resilience Act and AI Act, with every gap shown.">
+<link rel="canonical" href="https://codeassurance.dev/frameworks-map.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://codeassurance.dev/frameworks-map.html">
+<meta property="og:title" content="Controls and the standards they map to · Assurance Framework">
+<meta property="og:description" content="96 controls in seven layers, mapped item by item to 20 frameworks, standards and laws, from OWASP and NIST to ISO/IEC 42001, the EU Cyber Resilience Act and AI Act, with every gap shown.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z' fill='%232bb8a6'/%3E%3Cpath d='m10.5 16 3.8 3.8 7.4-7.6' fill='none' stroke='%2304201c' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url("/fonts/inter-latin.woff2") format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:500 800;font-display:swap;src:url("/fonts/inter-tight-latin.woff2") format("woff2")}
+:root{color-scheme:light dark;--bg:light-dark(#f5f7fb,#0b1730);--surf:light-dark(#ffffff,#13234a);--ink:light-dark(#0f1b33,#f2f5fb);--mute:light-dark(rgb(86 96 121),#a9b3c9);--line:light-dark(#e2e7f0,#2a3d68);--teal:light-dark(#0f7568,#6fe3d1);--teal-s:light-dark(#e3f6f3,#0f3a3b);--warn:light-dark(#8a5300,#f5c46b);--warn-s:light-dark(#fdf1d8,#3a2c0e);--navy:#0b1730;--accent:#2bb8a6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,96px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:0}
+h1{font-weight:800;letter-spacing:-.03em}
+h1{font-size:clamp(32px,4.6vw,52px);max-width:18ch}
+h2{font-size:clamp(28px,3.4vw,40px);max-width:26ch}
+h3{font-size:19px;line-height:1.2}
+p{margin:0 0 12px;max-width:70ch}
+.lede{font-size:clamp(17px,1.5vw,19px);margin-top:18px;max-width:62ch}
+.sub{font-size:clamp(17px,1.5vw,19px);color:var(--mute);margin-top:16px;max-width:62ch}
+.note{font-size:14px;color:var(--mute);margin-top:18px;max-width:none}
+
+.problem{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.problem>div{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:16px}
+.scroll{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font:600 12px/1.3 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:2px solid var(--teal)}
+td:first-child{font-weight:600;white-space:nowrap}
+td a{white-space:nowrap}
+.foot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}
+.foot h3{margin-bottom:8px}
+.foot p{font-size:14.5px;color:var(--mute)}
+.card .bl{border:1px solid var(--teal);color:var(--ink);background:var(--teal-s);border-radius:999px;padding:0 8px}
+.totals{margin-top:18px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.sitenav{position:sticky;top:0;z-index:20;background:rgba(11,23,48,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid rgba(255,255,255,.08)}
+.sitenav .in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;gap:20px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 17px/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+.brand svg{width:28px;height:28px;flex:none}
+.sitenav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.sitenav ul a{color:rgba(255,255,255,.78);text-decoration:none;font-size:14px;font-weight:500}
+.sitenav ul a:hover,.sitenav ul a[aria-current]{color:#fff}
+.cta{display:inline-flex;align-items:center;font:600 14px/1 Inter,sans-serif;text-decoration:none;border-radius:999px;padding:10px 16px;background:var(--accent);color:#04201c}
+.cta:hover{background:#3fcdb9}
+.sitenav a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.sitenav .short{display:none}
+@media (max-width:900px){.sitenav ul{display:none}}
+@media (max-width:520px){.sitenav .long{display:none}.sitenav .short{display:inline}}
+.sitenav .tools{display:flex;align-items:center;gap:10px}
+.menu{display:none;position:relative}
+.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:10px;border:1px solid rgba(255,255,255,.28);color:#fff}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary:focus-visible{outline:3px solid #2bb8a6;outline-offset:3px}
+.menu svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.menu .x,.menu[open] .bars{display:none}.menu[open] .x{display:block}
+.sitenav .menu ul{display:grid;gap:2px;position:absolute;right:0;top:calc(100% + 10px);min-width:230px;margin:0;padding:8px;list-style:none;background:#0b1730;border:1px solid rgba(255,255,255,.14);border-radius:14px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6);max-height:calc(100vh - 84px);max-height:calc(100dvh - 84px);overflow-y:auto;overscroll-behavior:contain}
+.sitenav .menu a{display:block;padding:12px 14px;border-radius:8px;color:#fff;text-decoration:none;font-size:16px;font-weight:500}
+.sitenav .menu a:hover,.sitenav .menu a[aria-current]{background:rgba(255,255,255,.08)}
+.sitenav .menu a:focus-visible{outline:3px solid #2bb8a6;outline-offset:-3px}
+@media (max-width:900px){.menu{display:block}}
+.sitenav .brand{white-space:nowrap}
+.menu-cta{display:none}
+@media (max-width:420px){.sitenav .tools>.cta{display:none}.menu-cta{display:block;margin-top:6px}.sitenav .menu .menu-cta a{background:#2bb8a6;color:#04201c;font-weight:600;text-align:center}}
+.hero{color-scheme:dark;color:var(--ink);background:radial-gradient(1200px 600px at 85% -10%,rgba(43,184,166,.22),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(64,104,201,.28),transparent 60%),#0b1730}
+:root[data-theme=light] .hero{color-scheme:dark}
+.eyebrow{font:600 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 16px}
+.hero h1{max-width:16ch}
+.hero .lede{color:rgba(255,255,255,.82)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:36px 0 0;padding:0;list-style:none}
+.stats li{border-top:1px solid rgba(255,255,255,.18);padding-top:14px;font-size:14px;color:rgba(255,255,255,.72)}
+.stats b{display:block;font:800 clamp(30px,3.6vw,44px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;color:#fff;margin-bottom:6px}
+.close{color-scheme:dark;color:var(--ink);background:radial-gradient(900px 500px at 90% 0%,rgba(43,184,166,.2),transparent 60%),#0b1730}
+.close .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.close p{color:rgba(255,255,255,.78);margin:12px 0 0}
+.close .cta{font-size:16px;padding:14px 22px}
+.sitefoot{border-top:1px solid var(--line);font-size:13.5px;color:var(--mute);padding-block:36px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.sitefoot .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.sitefoot .brand{color:var(--ink)}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:18px}
+.sitefoot nav a{text-decoration:none;padding:6px 0}
+.sitefoot nav a:hover{color:var(--ink)}
+@media (max-width:860px){.aud{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+[hidden]{display:none!important}
+.white{background:var(--surf)}
+.fict{margin-top:28px;font-size:14px;color:rgba(255,255,255,.7);max-width:80ch;border-left:3px solid var(--accent);padding-left:12px}
+.layers{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:32px;padding:0;list-style:none}
+.layers li{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.layers .lid{font:700 13px/1 Inter,sans-serif;color:var(--teal);letter-spacing:.06em}
+.layers h3{font-size:19px}
+.layers .q{font-weight:600;font-size:15px;margin:0}
+.layers .aim{font-size:14.5px;color:var(--mute);margin:0;flex:1}
+.layers .n{font-size:13.5px;color:var(--mute);margin:0}
+.layers a{color:var(--teal);font-weight:600;font-size:14.5px;text-decoration:none;padding-block:3px}
+.layers a:hover{text-decoration:underline}
+.grid td,.grid th{text-align:center;padding:8px 6px}
+.grid td:first-child,.grid th:first-child{text-align:left}
+.grid td.h0{color:var(--mute)}
+.grid td.h1{background:color-mix(in oklab,var(--teal-s) 55%,transparent)}
+.grid td.h2{background:var(--teal-s)}
+.grid td.h3{background:color-mix(in oklab,var(--teal) 45%,var(--teal-s))}
+.grid td.h4{background:color-mix(in oklab,var(--teal) 70%,var(--teal-s))}
+.bar{display:inline-block;vertical-align:middle;width:80px;height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-right:8px}
+.bar i{display:block;height:100%;background:var(--teal)}
+.fam{margin-top:44px}
+.fam>h3{font-size:clamp(20px,2vw,24px);margin-bottom:6px}
+details.fw{background:var(--surf);border:1px solid var(--line);border-radius:14px;margin-top:12px;scroll-margin-top:84px}
+details.fw>summary{cursor:pointer;list-style:none;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:6px 20px;align-items:center}
+details.fw>summary::-webkit-details-marker{display:none}
+details.fw>summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:14px}
+details.fw>summary b{font:700 18px/1.2 "Inter Tight",Inter,sans-serif}
+details.fw>summary .what{grid-column:1/-1;font-size:15px;color:var(--mute);margin:0;max-width:none}
+details.fw>summary .cov{font-size:14px;white-space:nowrap}
+details.fw>summary b::before{content:"+";display:inline-block;width:1.1em;color:var(--teal)}
+details.fw[open]>summary b::before{content:"\2212"}
+.fwb{padding:0 20px 20px}
+.fwb .why{background:var(--teal-s);border-left:3px solid var(--teal);border-radius:0 8px 8px 0;padding:10px 12px;max-width:none}
+.fwb .meta{font-size:13.5px;color:var(--mute);max-width:none}
+.items{list-style:none;margin:14px 0 0;padding:0}
+.items li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 14px;padding:12px 0;border-top:1px solid var(--line)}
+.items .iid{font-weight:600;font-size:14px;color:var(--mute)}
+.items .in{font-weight:600}
+.items .ip{grid-column:2;margin:0;font-size:15px}
+.items .inote{grid-column:2;margin:2px 0 0;font-size:13.5px;color:var(--mute);border-left:2px dashed var(--warn);padding-left:8px}
+.items .ic{grid-column:2;display:flex;flex-wrap:wrap;gap:6px}
+.items .ic a,.items .ic span{font-size:13px;border-radius:4px;padding:1px 7px;background:var(--teal-s);color:var(--ink);text-decoration:none;white-space:nowrap}
+.items .ic a:hover{text-decoration:underline}
+.items .gap{background:transparent!important;border:1px dashed var(--warn);color:var(--ink);white-space:normal!important}
+.lay{margin-top:40px;scroll-margin-top:72px}
+.lay h3{font-size:clamp(20px,2vw,24px)}
+.lay>p{color:var(--mute);margin-top:6px}
+.ctl tr{scroll-margin-top:72px}
+.ctl tr:target{background:var(--teal-s)}
+.ctl .def{white-space:nowrap}
+.ctl .maps{font-size:13.5px;color:var(--mute)}
+.princ{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin-top:18px;padding:0;list-style:none}
+.princ li{border-top:1px solid var(--line);padding-top:12px}
+.princ b{display:block;font-family:"Inter Tight",Inter,sans-serif;font-size:17px;margin-bottom:2px}
+.princ a{color:var(--teal)}
+@media (max-width:860px){.princ{grid-template-columns:1fr}.items li{grid-template-columns:minmax(0,1fr)}.items .ip,.items .ic,.items .inote{grid-column:1}details.fw>summary{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.ctl thead{display:none}.ctl tr{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.ctl td{border:0;padding:0}.ctl td.maps{grid-column:1/-1}.ctl td.req::before{content:"Required from "}}
+</style>
+</head>
+<body>
+</head>
+<body>
+<nav class="sitenav" aria-label="Site">
+<div class="in">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="#2bb8a6"/><path d="m10.5 16 3.8 3.8 7.4-7.6" fill="none" stroke="#04201c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Assurance Framework</a>
+<ul>
+<li><a href="/#approach">Approach</a></li>
+<li><a href="/#engagement">Engagement</a></li>
+<li><a href="/#agents">AI agents</a></li>
+<li><a href="/#open">Open framework</a></li>
+</ul>
+<div class="tools">
+<a class="cta" href="/#contact"><span class="long">Request an assessment</span><span class="short">Contact</span></a>
+<details class="menu"><summary aria-label="Menu"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></summary><nav aria-label="Sections"><ul><li><a href="/#approach">Approach</a></li><li><a href="/#engagement">Engagement</a></li><li><a href="/#agents">AI agents</a></li><li><a href="/#open">Open framework</a></li><li class="menu-cta"><a href="/#contact">Request an assessment</a></li></ul></nav></details>
+</div>
+</div>
+</nav>
+
+<header class="band hero">
+<div class="wrap">
+<p class="eyebrow">Open framework · Controls and mappings</p>
+<h1>What we check, and the standards it answers to</h1>
+<p class="lede">Every control sits in one of seven layers, from agreeing what correct means to proving quality persists after release. Each control is mapped to the frameworks, standards and laws your security, QA and compliance teams already use, item by item, with the gaps shown rather than hidden.</p>
+<ul class="stats" aria-label="The catalogue in numbers">
+<li><b>96</b>controls with testable pass conditions</li>
+<li><b>7</b>layers, each asking one question</li>
+<li><b>20</b>frameworks, standards and laws mapped</li>
+<li><b>254 of 310</b>of their items have a control</li>
+</ul>
+<p class="fict">The mappings are ours and are not endorsed by the frameworks' authors. A mapped control produces evidence relevant to an item; it does not mean the item is met, and nothing here is a compliance or conformance claim.</p>
+</div>
+</header>
+
+<main>
+<section class="band" id="layers" aria-labelledby="layers-h">
+<div class="wrap">
+<h2 id="layers-h">Seven layers, one product</h2>
+<p class="sub">The layers are lenses on the same product, not steps in a sequence or a maturity ladder. Apply the controls of every layer in proportion to risk.</p>
+<ul class="layers">
+<li>
+<span class="lid">L0</span>
+<h3>The agreement</h3>
+<p class="q">Have we agreed what correct means?</p>
+<p class="aim">Agree in writing what the product must and must not do, before anyone builds it.</p>
+<p class="n">8 controls, 8 presumed critical</p>
+<a href="#layer-L0">See its controls</a>
+</li>
+<li>
+<span class="lid">L1</span>
+<h3>The engineering</h3>
+<p class="q">Is the system engineered correctly?</p>
+<p class="aim">Build it so that it is secure, maintainable and hard to misuse by design.</p>
+<p class="n">10 controls, 6 presumed critical</p>
+<a href="#layer-L1">See its controls</a>
+</li>
+<li>
+<span class="lid">L2</span>
+<h3>The behaviour</h3>
+<p class="q">Does the system meet its specifications?</p>
+<p class="aim">Prove every number, step and hand-off works, including when things go wrong.</p>
+<p class="n">13 controls, 10 presumed critical</p>
+<a href="#layer-L2">See its controls</a>
+</li>
+<li>
+<span class="lid">L3</span>
+<h3>What people see and decide</h3>
+<p class="q">Do users achieve the intended outcomes?</p>
+<p class="aim">People see the truth, can use the product, and make the decisions that matter.</p>
+<p class="n">14 controls, 13 presumed critical</p>
+<a href="#layer-L3">See its controls</a>
+</li>
+<li>
+<span class="lid">L4</span>
+<h3>The data and the AI</h3>
+<p class="q">Is the intelligence defensible for its intended use?</p>
+<p class="aim">Check the data, challenge the models and agents, and test the testers.</p>
+<p class="n">20 controls, 18 presumed critical</p>
+<a href="#layer-L4">See its controls</a>
+</li>
+<li>
+<span class="lid">L5</span>
+<h3>Live running</h3>
+<p class="q">Does operation remain secure, resilient and sustainable?</p>
+<p class="aim">Keep it secure, reliable and recoverable once it is live, with limits and an off switch.</p>
+<p class="n">15 controls, 11 presumed critical</p>
+<a href="#layer-L5">See its controls</a>
+</li>
+<li>
+<span class="lid">L6</span>
+<h3>Oversight</h3>
+<p class="q">Can we demonstrate that quality persists?</p>
+<p class="aim">Keep a trail anyone can follow, with named people accountable for every release.</p>
+<p class="n">16 controls, 14 presumed critical</p>
+<a href="#layer-L6">See its controls</a>
+</li>
+</ul>
+</div>
+</section>
+
+<section class="band white" id="grid" aria-labelledby="grid-h">
+<div class="wrap">
+<h2 id="grid-h">Where each framework lands</h2>
+<p class="sub">How many of the controls mapped to each framework come from each layer, and how many of the framework's items have at least one control.</p>
+<div class="scroll"><table class="grid">
+<caption class="note" style="caption-side:bottom;text-align:left">Darker cells: more controls from that layer.</caption>
+<thead><tr><th scope="col">Framework</th><th scope="col">L0</th><th scope="col">L1</th><th scope="col">L2</th><th scope="col">L3</th><th scope="col">L4</th><th scope="col">L5</th><th scope="col">L6</th><th scope="col">Items with a control</th></tr></thead>
+<tbody>
+<tr><td><a href="#fw-owasp-asvs-5.0">OWASP ASVS</a></td><td class="h1">1</td><td class="h3">8</td><td class="h3">7</td><td class="h1">2</td><td class="h1">1</td><td class="h2">4</td><td class="h1">1</td><td><span class="bar" aria-hidden="true"><i style="width:76%"></i></span>13 of 17</td></tr>
+<tr><td><a href="#fw-owasp-samm-2">OWASP SAMM</a></td><td class="h2">5</td><td class="h3">9</td><td class="h2">3</td><td class="h0">·</td><td class="h1">2</td><td class="h2">4</td><td class="h3">8</td><td><span class="bar" aria-hidden="true"><i style="width:93%"></i></span>14 of 15</td></tr>
+<tr><td><a href="#fw-owasp-aisvs-1.01">OWASP AISVS</a></td><td class="h1">1</td><td class="h2">3</td><td class="h2">5</td><td class="h0">·</td><td class="h4">11</td><td class="h3">6</td><td class="h2">3</td><td><span class="bar" aria-hidden="true"><i style="width:100%"></i></span>12 of 12</td></tr>
+<tr><td><a href="#fw-owasp-llm-top10-2025">OWASP LLM Top 10</a></td><td class="h1">1</td><td class="h2">4</td><td class="h2">3</td><td class="h1">1</td><td class="h3">8</td><td class="h2">4</td><td class="h0">·</td><td><span class="bar" aria-hidden="true"><i style="width:100%"></i></span>10 of 10</td></tr>
+<tr><td><a href="#fw-owasp-agentic-top10-2026">OWASP Agentic Top 10</a></td><td class="h1">1</td><td class="h2">3</td><td class="h2">4</td><td class="h1">1</td><td class="h2">3</td><td class="h2">5</td><td class="h2">5</td><td><span class="bar" aria-hidden="true"><i style="width:100%"></i></span>11 of 11</td></tr>
+<tr><td><a href="#fw-nist-ssdf-1.1">NIST SSDF</a></td><td class="h2">3</td><td class="h3">8</td><td class="h2">3</td><td class="h0">·</td><td class="h0">·</td><td class="h1">2</td><td class="h3">8</td><td><span class="bar" aria-hidden="true"><i style="width:95%"></i></span>18 of 19</td></tr>
+<tr><td><a href="#fw-iso-25010-2023">ISO/IEC 25010</a></td><td class="h1">1</td><td class="h2">3</td><td class="h2">5</td><td class="h3">7</td><td class="h1">2</td><td class="h3">7</td><td class="h0">·</td><td><span class="bar" aria-hidden="true"><i style="width:100%"></i></span>9 of 9</td></tr>
+<tr><td><a href="#fw-iso-iec-42001-2023">ISO/IEC 42001</a></td><td class="h3">6</td><td class="h3">6</td><td class="h1">1</td><td class="h3">6</td><td class="h4">14</td><td class="h2">5</td><td class="h4">11</td><td><span class="bar" aria-hidden="true"><i style="width:79%"></i></span>30 of 38</td></tr>
+<tr><td><a href="#fw-eu-cra-annex-i">EU Cyber Resilience Act</a></td><td class="h1">1</td><td class="h2">5</td><td class="h1">2</td><td class="h0">·</td><td class="h1">1</td><td class="h4">10</td><td class="h2">4</td><td><span class="bar" aria-hidden="true"><i style="width:73%"></i></span>16 of 22</td></tr>
+<tr><td><a href="#fw-eu-ai-act-2024-1689">EU AI Act</a></td><td class="h1">2</td><td class="h1">1</td><td class="h0">·</td><td class="h2">5</td><td class="h2">4</td><td class="h2">3</td><td class="h3">6</td><td><span class="bar" aria-hidden="true"><i style="width:85%"></i></span>17 of 20</td></tr>
+<tr><td><a href="#fw-wcag-2.2">WCAG 2.2</a></td><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td><td class="h2">3</td><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td><td><span class="bar" aria-hidden="true"><i style="width:100%"></i></span>13 of 13</td></tr>
+<tr><td><a href="#fw-etsi-en-301-549-3.2.1">EN 301 549</a></td><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td><td class="h1">2</td><td class="h0">·</td><td class="h0">·</td><td class="h0">·</td><td><span class="bar" aria-hidden="true"><i style="width:40%"></i></span>4 of 10</td></tr>
+<tr><td><a href="#fw-csa-ccm-4.1">CSA Cloud Controls Matrix</a></td><td class="h2">3</td><td class="h2">5</td><td class="h3">6</td><td class="h0">·</td><td class="h1">1</td><td class="h4">12</td><td class="h4">11</td><td><span class="bar" aria-hidden="true"><i style="width:71%"></i></span>12 of 17</td></tr>
+<tr><td><a href="#fw-csa-aicm-1.1">CSA AI Controls Matrix</a></td><td class="h2">5</td><td class="h3">6</td><td class="h3">6</td><td class="h2">3</td><td class="h4">10</td><td class="h4">13</td><td class="h4">12</td><td><span class="bar" aria-hidden="true"><i style="width:72%"></i></span>13 of 18</td></tr>
+<tr><td><a href="#fw-csa-maestro-2025">CSA MAESTRO</a></td><td class="h0">·</td><td class="h3">6</td><td class="h2">5</td><td class="h1">1</td><td class="h4">12</td><td class="h4">10</td><td class="h3">7</td><td><span class="bar" aria-hidden="true"><i style="width:100%"></i></span>8 of 8</td></tr>
+<tr><td><a href="#fw-cis-controls-8.1">CIS Controls</a></td><td class="h1">1</td><td class="h3">8</td><td class="h2">5</td><td class="h0">·</td><td class="h1">2</td><td class="h3">6</td><td class="h3">8</td><td><span class="bar" aria-hidden="true"><i style="width:67%"></i></span>12 of 18</td></tr>
+<tr><td><a href="#fw-pci-dss-4.0.1">PCI DSS</a></td><td class="h0">·</td><td class="h2">3</td><td class="h1">1</td><td class="h1">1</td><td class="h0">·</td><td class="h1">2</td><td class="h2">4</td><td><span class="bar" aria-hidden="true"><i style="width:79%"></i></span>11 of 14</td></tr>
+<tr><td><a href="#fw-aws-well-architected">AWS Well-Architected</a></td><td class="h0">·</td><td class="h3">7</td><td class="h2">4</td><td class="h0">·</td><td class="h4">13</td><td class="h4">12</td><td class="h3">7</td><td><span class="bar" aria-hidden="true"><i style="width:72%"></i></span>13 of 18</td></tr>
+<tr><td><a href="#fw-azure-well-architected">Azure Well-Architected</a></td><td class="h0">·</td><td class="h3">7</td><td class="h2">4</td><td class="h0">·</td><td class="h4">12</td><td class="h4">12</td><td class="h3">7</td><td><span class="bar" aria-hidden="true"><i style="width:90%"></i></span>9 of 10</td></tr>
+<tr><td><a href="#fw-google-cloud-well-architected">Google Cloud Well-Architected</a></td><td class="h1">1</td><td class="h3">7</td><td class="h2">4</td><td class="h0">·</td><td class="h4">12</td><td class="h4">12</td><td class="h3">8</td><td><span class="bar" aria-hidden="true"><i style="width:82%"></i></span>9 of 11</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="band" id="frameworks" aria-labelledby="fw-h">
+<div class="wrap">
+<h2 id="fw-h">Every framework, item by item</h2>
+<p class="sub">Open a framework to see each of its items in plain words, the controls that produce evidence for it, and the gaps we list on purpose.</p>
+<div class="fam">
+<h3>OWASP</h3>
+<details class="fw" id="fw-owasp-asvs-5.0">
+<summary><b>OWASP ASVS</b><span class="cov">13 of 17 items have a control</span><p class="what">A detailed checklist of what a secure web application or API should do, from logins to logging.</p></summary>
+<div class="fwb">
+<p class="why">Security teams and penetration testers often ask which ASVS level a product meets. It is a common yardstick for web application security.</p>
+<p class="meta">OWASP Application Security Verification Standard, 5.0.0. Mapped by chapter. <a href="https://owasp.org/www-project-application-security-verification-standard/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/owasp-asvs-5.0.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">V1</span><span class="in">Encoding and Sanitization</span><p class="ip">Text from users is made harmless before it is shown, stored or passed on, so it cannot be run as code.</p><div class="ic"><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L2-OUT-12">L2-OUT-12</a></div></li>
+<li><span class="iid">V2</span><span class="in">Validation and Business Logic</span><p class="ip">Inputs are checked, and the business rules cannot be skipped or abused (for example, ordering a negative quantity).</p><div class="ic"><a href="#c-L0-DEC-03">L0-DEC-03</a><a href="#c-L2-ID-01">L2-ID-01</a><a href="#c-L2-NUM-03">L2-NUM-03</a><a href="#c-L2-STATE-04">L2-STATE-04</a><a href="#c-L2-NEG-05">L2-NEG-05</a></div></li>
+<li><span class="iid">V3</span><span class="in">Web Frontend Security</span><p class="ip">The parts that run in the user’s browser are protected against common web attacks.</p><div class="ic"><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L3-CSP-14">L3-CSP-14</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">V4</span><span class="in">API and Web Service</span><p class="ip">The interfaces other programs call are protected and behave predictably.</p><div class="ic"><a href="#c-L2-CON-02">L2-CON-02</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">V5</span><span class="in">File Handling</span><p class="ip">Files that users upload or download are handled safely.</p><div class="ic"><span class="gap">Gap: No control targets file upload, storage or download handling.</span></div></li>
+<li><span class="iid">V6</span><span class="in">Authentication</span><p class="ip">Proving who someone is when they log in.</p><div class="ic"><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">V7</span><span class="in">Session Management</span><p class="ip">Keeping a logged-in session safe until it ends.</p><div class="ic"><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">V8</span><span class="in">Authorization</span><p class="ip">Making sure each person can only see and do what they are allowed to.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">V9</span><span class="in">Self-contained Tokens</span><p class="ip">Digital passes (tokens) cannot be forged, reused or kept beyond their time.</p><div class="ic"><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">V10</span><span class="in">OAuth and OIDC</span><p class="ip">The &quot;log in with another account&quot; flows are set up safely.</p><div class="ic"><span class="gap">Gap: No control checks OAuth or OpenID Connect flows specifically.</span></div></li>
+<li><span class="iid">V11</span><span class="in">Cryptography</span><p class="ip">Encryption is done with sound methods and well-kept keys.</p><div class="ic"><span class="gap">Gap: No control checks algorithms, key management or randomness.</span></div></li>
+<li><span class="iid">V12</span><span class="in">Secure Communication</span><p class="ip">Data travelling over the network is protected.</p><div class="ic"><a href="#c-L2-MSG-10">L2-MSG-10</a></div></li>
+<li><span class="iid">V13</span><span class="in">Configuration</span><p class="ip">Settings and secrets are configured safely.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a></div></li>
+<li><span class="iid">V14</span><span class="in">Data Protection</span><p class="ip">Personal and sensitive data is protected and not kept or shown unnecessarily.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L4-DAT-03">L4-DAT-03</a></div></li>
+<li><span class="iid">V15</span><span class="in">Secure Coding and Architecture</span><p class="ip">The code and its structure follow secure habits, including the libraries it uses.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-MNT-04">L1-MNT-04</a><a href="#c-L1-SUP-07">L1-SUP-07</a></div></li>
+<li><span class="iid">V16</span><span class="in">Security Logging and Error Handling</span><p class="ip">Security events are logged, and errors do not reveal too much.</p><div class="ic"><a href="#c-L3-ERR-02">L3-ERR-02</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-DIA-07">L5-DIA-07</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">V17</span><span class="in">WebRTC</span><p class="ip">Real-time audio and video in the browser is set up safely.</p><div class="ic"><span class="gap">Gap: Out of the framework&#x27;s scope unless a profile adds it.</span></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-owasp-samm-2">
+<summary><b>OWASP SAMM</b><span class="cov">14 of 15 items have a control</span><p class="what">A maturity model for how an organisation builds software securely, from strategy and design to testing and operations. It scores habits, not one product.</p></summary>
+<div class="fwb">
+<p class="why">Used to answer &quot;how good is our software security programme, and what should we improve next?&quot;</p>
+<p class="meta">OWASP Software Assurance Maturity Model, 2.0. Mapped by practice. <a href="https://owaspsamm.org/model/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/owasp-samm-2.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">G-SM</span><span class="in">Strategy and Metrics</span><p class="ip">Having a plan and measuring whether software security is improving.</p><div class="ic"><a href="#c-L6-EFF-06">L6-EFF-06</a></div></li>
+<li><span class="iid">G-PC</span><span class="in">Policy and Compliance</span><p class="ip">Knowing which rules and laws apply, and checking the software follows them.</p><div class="ic"><a href="#c-L0-POL-05">L0-POL-05</a><a href="#c-L0-REG-07">L0-REG-07</a><a href="#c-L6-REG-08">L6-REG-08</a></div></li>
+<li><span class="iid">G-EG</span><span class="in">Education and Guidance</span><p class="ip">Training and guiding the people who build the software.</p><div class="ic"><span class="gap">Gap: Training and guidance for staff are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">D-TA</span><span class="in">Threat Assessment</span><p class="ip">Thinking ahead about how the software could be attacked.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-SEC-03">L1-SEC-03</a></div></li>
+<li><span class="iid">D-SR</span><span class="in">Security Requirements</span><p class="ip">Writing security needs down as requirements, including for suppliers.</p><div class="ic"><a href="#c-L0-REQ-02">L0-REQ-02</a><a href="#c-L0-POL-05">L0-POL-05</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div></li>
+<li><span class="iid">D-SA</span><span class="in">Security Architecture</span><p class="ip">Designing the system so it is secure by its structure.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L1-FIT-09">L1-FIT-09</a></div></li>
+<li><span class="iid">I-SB</span><span class="in">Secure Build</span><p class="ip">Building the software in a repeatable, trustworthy way, including its dependencies.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L6-EVID-05">L6-EVID-05</a></div></li>
+<li><span class="iid">I-SD</span><span class="in">Secure Deployment</span><p class="ip">Deploying safely, so what goes live is what was approved.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L6-EVID-05">L6-EVID-05</a></div></li>
+<li><span class="iid">I-DM</span><span class="in">Defect Management</span><p class="ip">Tracking security defects and learning from them.</p><div class="ic"><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">V-AA</span><span class="in">Architecture Assessment</span><p class="ip">Checking that the architecture really delivers the security it promised.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-FIT-09">L1-FIT-09</a></div></li>
+<li><span class="iid">V-RT</span><span class="in">Requirements-driven Testing</span><p class="ip">Testing that each requirement is met, including how it fails.</p><div class="ic"><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L2-REG-06">L2-REG-06</a><a href="#c-L2-DID-11">L2-DID-11</a><a href="#c-L4-ADV-16">L4-ADV-16</a></div></li>
+<li><span class="iid">V-ST</span><span class="in">Security Testing</span><p class="ip">Testing the security of the software, by tools and by people.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">O-IM</span><span class="in">Incident Management</span><p class="ip">Spotting and handling security incidents.</p><div class="ic"><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">O-EM</span><span class="in">Environment Management</span><p class="ip">Keeping the environments the software runs in hardened and patched.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">O-OM</span><span class="in">Operational Management</span><p class="ip">Running the system safely, including data and retirement.</p><div class="ic"><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-owasp-aisvs-1.01">
+<summary><b>OWASP AISVS</b><span class="cov">12 of 12 items have a control</span><p class="what">The AI counterpart of ASVS, a checklist of what a secure AI system should do, from training data to agents and tool servers.</p></summary>
+<div class="fwb">
+<p class="why">Gives security teams a concrete list to test an AI product against, rather than general principles.</p>
+<p class="meta">OWASP Artificial Intelligence Security Verification Standard, 1.01. Mapped by chapter. <a href="https://github.com/OWASP/AISVS">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/owasp-aisvs-1.01.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">C1</span><span class="in">Training Data Integrity and Traceability</span><p class="ip">The data the AI learned from is known, checked and not tampered with.</p><div class="ic"><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-DAT-03">L4-DAT-03</a></div></li>
+<li><span class="iid">C2</span><span class="in">Input Validation</span><p class="ip">What goes into the AI is checked, including attempts to trick it.</p><div class="ic"><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L4-ADV-16">L4-ADV-16</a></div></li>
+<li><span class="iid">C3</span><span class="in">Model Lifecycle Management and Change Control</span><p class="ip">Changes to the model are controlled, versioned and approved.</p><div class="ic"><a href="#c-L4-ML-08">L4-ML-08</a><a href="#c-L4-DER-11">L4-DER-11</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">C4</span><span class="in">Infrastructure, Configuration and Deployment Security</span><p class="ip">The infrastructure and settings around the AI are secure.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div></li>
+<li><span class="iid">C5</span><span class="in">Access Control and Identity for AI Components and Users</span><p class="ip">Only the right people and programs can use the AI and its parts.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">C6</span><span class="in">Supply Chain Security for Models</span><p class="ip">Models and components bought or downloaded are trusted and verified.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a></div></li>
+<li><span class="iid">C7</span><span class="in">Model Behavior, Output Control and Safety Assurance</span><p class="ip">What the AI says and does is controlled and safe.</p><div class="ic"><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-AGT-09">L4-AGT-09</a></div></li>
+<li><span class="iid">C8</span><span class="in">Memory, Embeddings and Vector Database Security</span><p class="ip">The AI’s memory and the search indexes it relies on cannot be poisoned or leak.</p><div class="ic"><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L4-MEM-19">L4-MEM-19</a></div></li>
+<li><span class="iid">C9</span><span class="in">Orchestration and Agentic Security</span><p class="ip">Agents that plan and act on their own are kept within safe limits.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L4-TRJ-17">L4-TRJ-17</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L5-KIL-14">L5-KIL-14</a></div></li>
+<li><span class="iid">C10</span><span class="in">Model Context Protocol (MCP) Security</span><p class="ip">Connections between AI and tool servers (the Model Context Protocol) are secure.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L2-MSG-10">L2-MSG-10</a></div></li>
+<li><span class="iid">C11</span><span class="in">Adversarial Robustness</span><p class="ip">The AI holds up against deliberate attempts to break or fool it.</p><div class="ic"><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-STR-18">L4-STR-18</a></div></li>
+<li><span class="iid">C12</span><span class="in">Monitoring, Logging and Anomaly Detection</span><p class="ip">The AI is watched, logged and unusual behaviour is spotted.</p><div class="ic"><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-owasp-llm-top10-2025">
+<summary><b>OWASP LLM Top 10</b><span class="cov">10 of 10 items have a control</span><p class="what">The ten most serious ways applications built on large language models go wrong, such as being talked into misbehaving or leaking private data.</p></summary>
+<div class="fwb">
+<p class="why">The list most people quote when they ask &quot;is your chatbot safe?&quot;</p>
+<p class="meta">OWASP Top 10 for LLM Applications, 2025. Mapped by risk. <a href="https://genai.owasp.org/llm-top-10/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/owasp-llm-top10-2025.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">LLM01</span><span class="in">Prompt Injection</span><p class="ip">Someone hides instructions in text the AI reads, and the AI follows them instead of its owner.</p><div class="ic"><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L4-ADV-16">L4-ADV-16</a></div></li>
+<li><span class="iid">LLM02</span><span class="in">Sensitive Information Disclosure</span><p class="ip">The AI reveals private, personal or confidential information it should not.</p><div class="ic"><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">LLM03</span><span class="in">Supply Chain</span><p class="ip">A model, dataset or plug-in from a supplier is compromised or unsafe.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-SUP-07">L1-SUP-07</a></div></li>
+<li><span class="iid">LLM04</span><span class="in">Data and Model Poisoning</span><p class="ip">Training or reference data is poisoned so the AI learns the wrong thing.</p><div class="ic"><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-DER-11">L4-DER-11</a><a href="#c-L4-MEM-19">L4-MEM-19</a></div></li>
+<li><span class="iid">LLM05</span><span class="in">Improper Output Handling</span><p class="ip">What the AI produces is passed on to other systems without being checked, so it can do damage.</p><div class="ic"><a href="#c-L2-OUT-12">L2-OUT-12</a></div></li>
+<li><span class="iid">LLM06</span><span class="in">Excessive Agency</span><p class="ip">The AI has more power, tools or permissions than its job needs.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L5-ACT-09">L5-ACT-09</a></div></li>
+<li><span class="iid">LLM07</span><span class="in">System Prompt Leakage</span><p class="ip">The hidden instructions given to the AI leak, along with any secrets in them.</p><div class="ic"><a href="#c-L2-CTX-13">L2-CTX-13</a></div><p class="inote">Note: L2-CTX-13 keeps secrets out of system prompts; no control tests whether a system prompt itself can be extracted.</p></li>
+<li><span class="iid">LLM08</span><span class="in">Vector and Embedding Weaknesses</span><p class="ip">The search index the AI relies on is poisoned, or leaks between users.</p><div class="ic"><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L4-MEM-19">L4-MEM-19</a></div></li>
+<li><span class="iid">LLM09</span><span class="in">Misinformation</span><p class="ip">The AI states false things confidently and people rely on them.</p><div class="ic"><a href="#c-L3-CLAIM-05">L3-CLAIM-05</a><a href="#c-L4-DOM-05">L4-DOM-05</a><a href="#c-L4-AGT-09">L4-AGT-09</a></div></li>
+<li><span class="iid">LLM10</span><span class="in">Unbounded Consumption</span><p class="ip">The AI is made to run up huge costs or use resources without limit.</p><div class="ic"><a href="#c-L4-TOK-20">L4-TOK-20</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-CAS-13">L5-CAS-13</a></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-owasp-agentic-top10-2026">
+<summary><b>OWASP Agentic Top 10</b><span class="cov">11 of 11 items have a control</span><p class="what">The ten most serious risks of AI agents, AI that takes actions, uses tools and talks to other agents.</p></summary>
+<div class="fwb">
+<p class="why">Once AI can act (send, buy, change, delete), the risks change. This is the reference list for those risks.</p>
+<p class="meta">OWASP Top 10 for Agentic Applications, 2026, version 12.6. Mapped by risk. <a href="https://genai.owasp.org/top-10-for-agentic-applications-2026/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/owasp-agentic-top10-2026.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">ASI01</span><span class="in">Agent Goal Hijack</span><p class="ip">Someone redirects the agent so it works towards their goal instead of its owner’s.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-TRJ-17">L4-TRJ-17</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-AGR-11">L6-AGR-11</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+<li><span class="iid">ASI02</span><span class="in">Tool Misuse and Exploitation</span><p class="ip">The agent’s legitimate tools are used in harmful ways.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L3-TRU-07">L3-TRU-07</a><a href="#c-L4-TRJ-17">L4-TRJ-17</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L5-EXE-12">L5-EXE-12</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">ASI03</span><span class="in">Identity and Privilege Abuse</span><p class="ip">The agent uses identities or permissions it should not have, or borrows a person’s.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L4-MEM-19">L4-MEM-19</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div></li>
+<li><span class="iid">ASI04</span><span class="in">Agentic Supply Chain Vulnerabilities</span><p class="ip">Tools, plug-ins, models or other agents the agent depends on are compromised.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L2-DID-11">L2-DID-11</a><a href="#c-L5-ILK-11">L5-ILK-11</a><a href="#c-L5-EXE-12">L5-EXE-12</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div></li>
+<li><span class="iid">ASI05</span><span class="in">Unexpected Code Execution (RCE)</span><p class="ip">The agent is tricked into running code it should not.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L5-EXE-12">L5-EXE-12</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">ASI06</span><span class="in">Memory and Context Poisoning</span><p class="ip">Poisoned content gets into the agent’s memory and steers it later.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-MEM-19">L4-MEM-19</a></div></li>
+<li><span class="iid">ASI07</span><span class="in">Insecure Inter-Agent Communication</span><p class="ip">Messages between agents can be faked, altered or replayed.</p><div class="ic"><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div></li>
+<li><span class="iid">ASI08</span><span class="in">Cascading Failures</span><p class="ip">One fault spreads from agent to agent or step to step and grows.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L2-DID-11">L2-DID-11</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L5-ILK-11">L5-ILK-11</a><a href="#c-L5-EXE-12">L5-EXE-12</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-SHD-10">L6-SHD-10</a><a href="#c-L6-ENV-12">L6-ENV-12</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">ASI09</span><span class="in">Human-Agent Trust Exploitation</span><p class="ip">People trust the agent too much and approve things they should not.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L3-TRU-07">L3-TRU-07</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-TRJ-17">L4-TRJ-17</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-SHD-10">L6-SHD-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div></li>
+<li><span class="iid">ASI10</span><span class="in">Rogue Agents</span><p class="ip">An agent goes off course and acts outside its intended role.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L5-EXE-12">L5-EXE-12</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-AGR-11">L6-AGR-11</a><a href="#c-L6-ENV-12">L6-ENV-12</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">LA</span><span class="in">Least agency (principle)</span><p class="ip">The principle behind all ten: give an agent the least freedom to act that its job needs.</p><div class="ic"><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L6-SHD-10">L6-SHD-10</a></div></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>NIST</h3>
+<details class="fw" id="fw-nist-ssdf-1.1">
+<summary><b>NIST SSDF</b><span class="cov">18 of 19 items have a control</span><p class="what">The US government&#x27;s practices for developing software securely, from preparing the organisation to responding to vulnerabilities.</p></summary>
+<div class="fwb">
+<p class="why">Software suppliers to the US government attest to it, and many large buyers use it as their baseline for suppliers.</p>
+<p class="meta">NIST Secure Software Development Framework (SP 800-218), 1.1. Mapped by practice. <a href="https://csrc.nist.gov/pubs/sp/800/218/final">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/nist-ssdf-1.1.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">PO.1</span><span class="in">Define security requirements for software development</span><p class="ip">Write down the security requirements the software and its makers must meet.</p><div class="ic"><a href="#c-L0-REQ-02">L0-REQ-02</a><a href="#c-L0-POL-05">L0-POL-05</a><a href="#c-L0-REG-07">L0-REG-07</a></div></li>
+<li><span class="iid">PO.2</span><span class="in">Implement roles and responsibilities</span><p class="ip">Give named people clear security roles and responsibilities.</p><div class="ic"><a href="#c-L0-POL-05">L0-POL-05</a><a href="#c-L6-RISK-04">L6-RISK-04</a></div></li>
+<li><span class="iid">PO.3</span><span class="in">Implement supporting toolchains</span><p class="ip">Use tools that support and automate secure development.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L6-EVID-05">L6-EVID-05</a></div></li>
+<li><span class="iid">PO.4</span><span class="in">Define and use criteria for software security checks</span><p class="ip">Decide how you will judge whether the software is secure enough, and check against it.</p><div class="ic"><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-EFF-06">L6-EFF-06</a></div></li>
+<li><span class="iid">PO.5</span><span class="in">Implement and maintain secure environments for software development</span><p class="ip">Keep the environments where software is built secure.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a></div><p class="inote">Note: L1-PRIV-10 covers the identities and credential scope of the delivery pipeline; hardening of development machines is not assessed.</p></li>
+<li><span class="iid">PS.1</span><span class="in">Protect all forms of code from unauthorized access and tampering</span><p class="ip">Stop anyone from changing the code without permission.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a></div><p class="inote">Note: L1-PRIV-10 covers who and what can write to the repository and its pipeline; branch protection settings are not assessed on their own.</p></li>
+<li><span class="iid">PS.2</span><span class="in">Provide a mechanism for verifying software release integrity</span><p class="ip">Let people verify that a release really came from you, unchanged.</p><div class="ic"><span class="gap">Gap: No control checks that releases are signed or verifiable by their recipients; L6-EVID-05 binds assessment evidence, not releases.</span></div></li>
+<li><span class="iid">PS.3</span><span class="in">Archive and protect each software release</span><p class="ip">Keep a safe copy of every release and what went into it.</p><div class="ic"><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L6-EVID-05">L6-EVID-05</a></div></li>
+<li><span class="iid">PW.1</span><span class="in">Design software to meet security requirements and mitigate security risks</span><p class="ip">Design the software to meet its security requirements.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-SEC-03">L1-SEC-03</a></div></li>
+<li><span class="iid">PW.2</span><span class="in">Review the software design to verify compliance with security requirements</span><p class="ip">Have the design reviewed against those requirements.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-FIT-09">L1-FIT-09</a></div></li>
+<li><span class="iid">PW.4</span><span class="in">Reuse existing, well-secured software when feasible</span><p class="ip">Reuse well-secured components instead of writing everything yourself.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div></li>
+<li><span class="iid">PW.5</span><span class="in">Create source code by adhering to secure coding practices</span><p class="ip">Write code following secure coding habits.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-MNT-04">L1-MNT-04</a></div></li>
+<li><span class="iid">PW.6</span><span class="in">Configure the compilation, interpreter and build processes to improve executable security</span><p class="ip">Set up the build so the finished program is harder to attack.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a></div></li>
+<li><span class="iid">PW.7</span><span class="in">Review and/or analyze human-readable code</span><p class="ip">Review the code, by people or tools, to find weaknesses.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-MNT-04">L1-MNT-04</a><a href="#c-L6-ISS-03">L6-ISS-03</a><a href="#c-L6-CHG-16">L6-CHG-16</a></div></li>
+<li><span class="iid">PW.8</span><span class="in">Test executable code</span><p class="ip">Test the running program to find weaknesses.</p><div class="ic"><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L2-REG-06">L2-REG-06</a><a href="#c-L2-COV-08">L2-COV-08</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">PW.9</span><span class="in">Configure software to have secure settings by default</span><p class="ip">Ship with safe settings switched on by default.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a></div></li>
+<li><span class="iid">RV.1</span><span class="in">Identify and confirm vulnerabilities on an ongoing basis</span><p class="ip">Keep looking for vulnerabilities after release.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">RV.2</span><span class="in">Assess, prioritize and remediate vulnerabilities</span><p class="ip">Judge how serious each vulnerability is and fix it.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">RV.3</span><span class="in">Analyze vulnerabilities to identify their root causes</span><p class="ip">Find the root cause so the same kind of flaw does not come back.</p><div class="ic"><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>ISO</h3>
+<details class="fw" id="fw-iso-25010-2023">
+<summary><b>ISO/IEC 25010</b><span class="cov">9 of 9 items have a control</span><p class="what">The international model of what good-quality software means, split into nine characteristics such as reliability, security, usability and safety.</p></summary>
+<div class="fwb">
+<p class="why">A shared vocabulary for quality. When a buyer says &quot;quality&quot;, this is usually what they mean.</p>
+<p class="meta">ISO/IEC 25010 product quality model, 2023. Mapped by characteristic. <a href="https://www.iso.org/standard/78176.html">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/iso-25010-2023.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">functional-suitability</span><span class="in">Functional suitability</span><p class="ip">It does what it is meant to do, completely and correctly.</p><div class="ic"><a href="#c-L0-REQ-02">L0-REQ-02</a><a href="#c-L2-ID-01">L2-ID-01</a><a href="#c-L2-NUM-03">L2-NUM-03</a><a href="#c-L3-JRN-01">L3-JRN-01</a><a href="#c-L3-XCH-03">L3-XCH-03</a><a href="#c-L4-CMP-15">L4-CMP-15</a></div></li>
+<li><span class="iid">performance-efficiency</span><span class="in">Performance efficiency</span><p class="ip">It is fast enough and does not waste resources.</p><div class="ic"><a href="#c-L5-REL-02">L5-REL-02</a></div></li>
+<li><span class="iid">compatibility</span><span class="in">Compatibility</span><p class="ip">It works alongside other systems and exchanges information with them correctly.</p><div class="ic"><a href="#c-L2-CON-02">L2-CON-02</a><a href="#c-L4-ML-08">L4-ML-08</a></div></li>
+<li><span class="iid">interaction-capability</span><span class="in">Interaction capability</span><p class="ip">People can understand it, learn it and use it, including people with disabilities.</p><div class="ic"><a href="#c-L3-ERR-02">L3-ERR-02</a><a href="#c-L3-UX-04">L3-UX-04</a><a href="#c-L3-CLAIM-05">L3-CLAIM-05</a><a href="#c-L3-HUM-06">L3-HUM-06</a><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">reliability</span><span class="in">Reliability</span><p class="ip">It keeps working, and recovers when something fails.</p><div class="ic"><a href="#c-L2-STATE-04">L2-STATE-04</a><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-REC-04">L5-REC-04</a></div></li>
+<li><span class="iid">security</span><span class="in">Security</span><p class="ip">It protects information and only lets the right people act.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">maintainability</span><span class="in">Maintainability</span><p class="ip">It can be understood, changed and tested without breaking.</p><div class="ic"><a href="#c-L1-MNT-04">L1-MNT-04</a><a href="#c-L1-FIT-09">L1-FIT-09</a><a href="#c-L2-COV-08">L2-COV-08</a></div></li>
+<li><span class="iid">flexibility</span><span class="in">Flexibility</span><p class="ip">It can be adapted to new situations and installed in new places.</p><div class="ic"><a href="#c-L5-ART-06">L5-ART-06</a></div></li>
+<li><span class="iid">safety</span><span class="in">Safety</span><p class="ip">It does not put people, property or the environment in danger, and fails safe.</p><div class="ic"><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-ILK-11">L5-ILK-11</a><a href="#c-L5-KIL-14">L5-KIL-14</a></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-iso-iec-42001-2023">
+<summary><b>ISO/IEC 42001</b><span class="cov">30 of 38 items have a control</span><p class="what">The international standard for an AI management system, the way an organisation manages its AI responsibly. Annex A lists 38 reference controls.</p></summary>
+<div class="fwb">
+<p class="why">It can be certified, and regulated buyers ask AI suppliers about it. Most of it is about the organisation; the framework&#x27;s evidence covers the product-level controls.</p>
+<p class="meta">ISO/IEC 42001 AI management system, Annex A reference controls, 2023 (first edition; Annex A control numbers and titles checked against public summaries 2026-12-08). Mapped by control. <a href="https://www.iso.org/standard/42001">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/iso-iec-42001-2023.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">A.2.2</span><span class="in">AI policy</span><p class="ip">The organisation has a written policy on how it develops and uses AI.</p><div class="ic"><span class="gap">Gap: The organisation&#x27;s AI policy is outside the framework&#x27;s evidence. L0-POL-05 covers the product&#x27;s own policy rules, not the organisation&#x27;s.</span></div></li>
+<li><span class="iid">A.2.3</span><span class="in">Alignment with other organizational policies</span><p class="ip">That AI policy fits with the organisation’s other policies, such as security and privacy.</p><div class="ic"><span class="gap">Gap: Organisation-level policy alignment is outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">A.2.4</span><span class="in">Review of the AI policy</span><p class="ip">The AI policy is reviewed regularly and kept up to date.</p><div class="ic"><span class="gap">Gap: Organisation-level policy review is outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">A.3.2</span><span class="in">AI roles and responsibilities</span><p class="ip">Everyone knows who is responsible for what about each AI system.</p><div class="ic"><a href="#c-L3-HUM-06">L3-HUM-06</a><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div><p class="inote">Note: Covers the named owners, approvers and sponsor of the assessed product; the organisation&#x27;s wider role structure is outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">A.3.3</span><span class="in">Reporting of concerns</span><p class="ip">People can raise concerns about AI safely, and those concerns are handled.</p><div class="ic"><span class="gap">Gap: A channel for staff and others to raise concerns about AI is an organisation process, not assessed.</span></div></li>
+<li><span class="iid">A.4.2</span><span class="in">Resource documentation</span><p class="ip">The parts an AI system depends on (data, tools, computing, people) are listed.</p><div class="ic"><a href="#c-L0-SCP-06">L0-SCP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a></div></li>
+<li><span class="iid">A.4.3</span><span class="in">Data resources</span><p class="ip">The data an AI system uses is known and documented.</p><div class="ic"><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-DER-11">L4-DER-11</a></div></li>
+<li><span class="iid">A.4.4</span><span class="in">Tooling resources</span><p class="ip">The tools and models used to build and run the AI are known and documented.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a></div></li>
+<li><span class="iid">A.4.5</span><span class="in">System and computing resources</span><p class="ip">The computing power and capacity the AI needs are known and planned for.</p><div class="ic"><a href="#c-L4-TOK-20">L4-TOK-20</a><a href="#c-L5-REL-02">L5-REL-02</a></div></li>
+<li><span class="iid">A.4.6</span><span class="in">Human resources</span><p class="ip">The people working on AI have the skills they need.</p><div class="ic"><span class="gap">Gap: Staff competence and training are outside the framework&#x27;s evidence. L4-DOM-05 requires domain experts to approve rules and cases, which is a small part of this control.</span></div></li>
+<li><span class="iid">A.5.2</span><span class="in">AI system impact assessment process</span><p class="ip">There is a process for judging what harm an AI system could do before and while it is used.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L0-TIER-08">L0-TIER-08</a></div><p class="inote">Note: Covers the product&#x27;s intended use, foreseeable misuse and the harm rating of each action; the organisation&#x27;s impact assessment process itself is not assessed.</p></li>
+<li><span class="iid">A.5.3</span><span class="in">Documentation of AI system impact assessments</span><p class="ip">Those impact judgements are written down and kept.</p><div class="ic"><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-REG-08">L6-REG-08</a></div></li>
+<li><span class="iid">A.5.4</span><span class="in">Assessing AI system impact on individuals or groups of individuals</span><p class="ip">The effect on individual people and on groups of people is assessed, including fairness.</p><div class="ic"><a href="#c-L3-UX-04">L3-UX-04</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-STR-18">L4-STR-18</a></div></li>
+<li><span class="iid">A.5.5</span><span class="in">Assessing societal impacts of AI systems</span><p class="ip">The effect on society as a whole is assessed.</p><div class="ic"><span class="gap">Gap: Societal impact is a judgement for the organisation; no control produces evidence for it.</span></div></li>
+<li><span class="iid">A.6.1.2</span><span class="in">Objectives for responsible development of AI system</span><p class="ip">Goals for building AI responsibly are set and used to guide development.</p><div class="ic"><a href="#c-L0-REQ-02">L0-REQ-02</a><a href="#c-L0-USE-04">L0-USE-04</a></div></li>
+<li><span class="iid">A.6.1.3</span><span class="in">Processes for responsible AI system design and development</span><p class="ip">Design and development follow a defined, responsible process.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-MNT-04">L1-MNT-04</a><a href="#c-L6-GATE-01">L6-GATE-01</a></div></li>
+<li><span class="iid">A.6.2.2</span><span class="in">AI system requirements and specification</span><p class="ip">What the AI system must do is written down as clear requirements.</p><div class="ic"><a href="#c-L0-SEM-01">L0-SEM-01</a><a href="#c-L0-REQ-02">L0-REQ-02</a><a href="#c-L0-DEC-03">L0-DEC-03</a></div></li>
+<li><span class="iid">A.6.2.3</span><span class="in">Documentation of AI system design and development</span><p class="ip">How the AI system was designed and built is documented.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L6-EVID-05">L6-EVID-05</a></div></li>
+<li><span class="iid">A.6.2.4</span><span class="in">AI system verification and validation</span><p class="ip">The AI system is tested to show it does what it should, before it is released.</p><div class="ic"><a href="#c-L2-COV-08">L2-COV-08</a><a href="#c-L3-JRN-01">L3-JRN-01</a><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-AGT-09">L4-AGT-09</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L4-MSR-14">L4-MSR-14</a><a href="#c-L4-ADV-16">L4-ADV-16</a></div></li>
+<li><span class="iid">A.6.2.5</span><span class="in">AI system deployment</span><p class="ip">Releasing the AI system into use is planned and controlled.</p><div class="ic"><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-SHD-10">L6-SHD-10</a></div></li>
+<li><span class="iid">A.6.2.6</span><span class="in">AI system operation and monitoring</span><p class="ip">The live AI system is run and watched so problems are caught.</p><div class="ic"><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+<li><span class="iid">A.6.2.7</span><span class="in">AI system technical documentation</span><p class="ip">Technical documentation is available for those who need it.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L6-EVID-05">L6-EVID-05</a></div><p class="inote">Note: Covers the design traced to code and the evidence bound to the build; documentation written for each audience is not checked.</p></li>
+<li><span class="iid">A.6.2.8</span><span class="in">AI system recording of event logs</span><p class="ip">The AI system keeps logs of what it did, so events can be traced later.</p><div class="ic"><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">A.7.2</span><span class="in">Data for development and enhancement of AI system</span><p class="ip">The data used to build and improve the AI is managed deliberately.</p><div class="ic"><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-COV-04">L4-COV-04</a></div></li>
+<li><span class="iid">A.7.3</span><span class="in">Acquisition of data</span><p class="ip">How data is obtained is known and recorded.</p><div class="ic"><a href="#c-L4-DAT-03">L4-DAT-03</a></div></li>
+<li><span class="iid">A.7.4</span><span class="in">Quality of data for AI systems</span><p class="ip">Data quality is defined and checked.</p><div class="ic"><a href="#c-L4-DAT-01">L4-DAT-01</a><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-INF-13">L4-INF-13</a></div></li>
+<li><span class="iid">A.7.5</span><span class="in">Data provenance</span><p class="ip">Where data came from, and what happened to it, can be traced.</p><div class="ic"><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-DER-11">L4-DER-11</a></div></li>
+<li><span class="iid">A.7.6</span><span class="in">Data preparation</span><p class="ip">How data was cleaned and prepared is known and controlled.</p><div class="ic"><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-DER-11">L4-DER-11</a><a href="#c-L4-INF-13">L4-INF-13</a></div></li>
+<li><span class="iid">A.8.2</span><span class="in">System documentation and information for users</span><p class="ip">Users get the information they need to understand and use the AI system properly.</p><div class="ic"><a href="#c-L3-ERR-02">L3-ERR-02</a><a href="#c-L3-CLAIM-05">L3-CLAIM-05</a><a href="#c-L3-TRU-07">L3-TRU-07</a></div></li>
+<li><span class="iid">A.8.3</span><span class="in">External reporting</span><p class="ip">Outsiders can report harmful effects of the AI system.</p><div class="ic"><span class="gap">Gap: A channel for outside parties to report adverse impacts is an organisation process, not assessed.</span></div></li>
+<li><span class="iid">A.8.4</span><span class="in">Communication of incidents</span><p class="ip">Incidents are communicated to the people who need to know.</p><div class="ic"><a href="#c-L6-INC-13">L6-INC-13</a></div><p class="inote">Note: Covers a drilled incident plan for the product; who is told, and when, is the organisation&#x27;s decision.</p></li>
+<li><span class="iid">A.8.5</span><span class="in">Information for interested parties</span><p class="ip">The organisation meets its duties to inform others, such as regulators.</p><div class="ic"><a href="#c-L6-REG-08">L6-REG-08</a></div></li>
+<li><span class="iid">A.9.2</span><span class="in">Processes for responsible use of AI systems</span><p class="ip">There is a defined way to use AI systems responsibly.</p><div class="ic"><a href="#c-L3-HUM-06">L3-HUM-06</a><a href="#c-L6-SHD-10">L6-SHD-10</a></div></li>
+<li><span class="iid">A.9.3</span><span class="in">Objectives for responsible use of AI system</span><p class="ip">Goals for using AI responsibly are set.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a></div></li>
+<li><span class="iid">A.9.4</span><span class="in">Intended use of the AI system</span><p class="ip">The AI system is used only for what it was meant for.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+<li><span class="iid">A.10.2</span><span class="in">Allocating responsibilities</span><p class="ip">Responsibilities are split clearly between the organisation, its suppliers and its customers.</p><div class="ic"><a href="#c-L0-SCP-06">L0-SCP-06</a><a href="#c-L6-RISK-04">L6-RISK-04</a></div></li>
+<li><span class="iid">A.10.3</span><span class="in">Suppliers</span><p class="ip">Suppliers of AI parts and services are chosen and checked with AI risks in mind.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div></li>
+<li><span class="iid">A.10.4</span><span class="in">Customers</span><p class="ip">Customers’ needs and expectations about the AI are taken into account.</p><div class="ic"><span class="gap">Gap: Meeting customers&#x27; needs and expectations is a commercial relationship the framework does not assess; L0-USE-04 records the intended users.</span></div></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>EU law</h3>
+<details class="fw" id="fw-eu-cra-annex-i">
+<summary><b>EU Cyber Resilience Act</b><span class="cov">16 of 22 items have a control</span><p class="what">The EU law that sets security requirements for products with digital elements. Annex I lists what the product must do and how its maker must handle vulnerabilities.</p></summary>
+<div class="fwb">
+<p class="why">It is law, not guidance, and makers must show evidence. Most of its obligations apply from December 2027.</p>
+<p class="meta">Cyber Resilience Act, Regulation (EU) 2024/2847, Annex I, OJ L, 20.11.2024. Mapped by requirement. <a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/eu-cra-annex-i.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">I.1</span><span class="in">Appropriate level of cybersecurity based on the risks</span><p class="ip">The product’s security must match the risks it faces.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L1-SEC-03">L1-SEC-03</a></div></li>
+<li><span class="iid">I.2.a</span><span class="in">No known exploitable vulnerabilities when made available</span><p class="ip">It must not ship with known vulnerabilities that can be exploited.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L6-GATE-01">L6-GATE-01</a></div></li>
+<li><span class="iid">I.2.b</span><span class="in">Secure by default configuration, with reset to the original state</span><p class="ip">It must be safe in its default settings and be resettable to them.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a></div></li>
+<li><span class="iid">I.2.c</span><span class="in">Vulnerabilities addressable through security updates</span><p class="ip">Its vulnerabilities must be fixable through security updates.</p><div class="ic"><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">I.2.d</span><span class="in">Protection from unauthorised access</span><p class="ip">It must stop people getting in without permission.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">I.2.e</span><span class="in">Confidentiality of stored, transmitted or processed data</span><p class="ip">It must keep data confidential, whether stored, sent or processed.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a></div></li>
+<li><span class="iid">I.2.f</span><span class="in">Integrity of data, commands, programs and configuration</span><p class="ip">Data, commands, programs and settings must not be tampered with.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L2-MSG-10">L2-MSG-10</a></div></li>
+<li><span class="iid">I.2.g</span><span class="in">Data minimisation</span><p class="ip">It must only handle the data it really needs.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L4-DAT-03">L4-DAT-03</a></div></li>
+<li><span class="iid">I.2.h</span><span class="in">Availability of essential functions, including resilience against denial of service</span><p class="ip">Its essential functions must stay available, even under attack.</p><div class="ic"><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">I.2.i</span><span class="in">Minimise negative impact on the availability of other devices or networks</span><p class="ip">It must not harm the availability of other devices or networks.</p><div class="ic"><a href="#c-L5-CAS-13">L5-CAS-13</a></div></li>
+<li><span class="iid">I.2.j</span><span class="in">Limit attack surfaces, including external interfaces</span><p class="ip">It must expose as few ways in as possible.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-EXP-06">L1-EXP-06</a></div></li>
+<li><span class="iid">I.2.k</span><span class="in">Reduce the impact of an incident using exploitation mitigation</span><p class="ip">If something goes wrong, the damage must be limited.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L2-DID-11">L2-DID-11</a><a href="#c-L5-ILK-11">L5-ILK-11</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div></li>
+<li><span class="iid">I.2.l</span><span class="in">Record and monitor relevant internal activity, with a user opt-out</span><p class="ip">It must record important internal activity, and users may opt out.</p><div class="ic"><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">I.2.m</span><span class="in">Users can securely remove all data and settings, and transfer them</span><p class="ip">Users must be able to wipe their data and settings safely, and take them elsewhere.</p><div class="ic"><span class="gap">Gap: No control checks data removal or transfer.</span></div></li>
+<li><span class="iid">II.1</span><span class="in">Identify and document vulnerabilities and components, including a software bill of materials</span><p class="ip">Know and list the product’s components (a software bill of materials) and its vulnerabilities.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-SUP-07">L1-SUP-07</a></div></li>
+<li><span class="iid">II.2</span><span class="in">Address and remediate vulnerabilities without delay, including security updates</span><p class="ip">Fix vulnerabilities without delay, including through updates.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">II.3</span><span class="in">Effective and regular tests and reviews of the product&#x27;s security</span><p class="ip">Test and review the product’s security regularly and effectively.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">II.4</span><span class="in">Share and publicly disclose information about fixed vulnerabilities</span><p class="ip">Publish information about vulnerabilities once they are fixed.</p><div class="ic"><span class="gap">Gap: Not covered by a framework control; a CRA readiness control pack can add one.</span></div></li>
+<li><span class="iid">II.5</span><span class="in">Put in place and enforce a coordinated vulnerability disclosure policy</span><p class="ip">Have and follow a policy for people to report vulnerabilities to you.</p><div class="ic"><span class="gap">Gap: Not covered by a framework control; a CRA readiness control pack can add one.</span></div></li>
+<li><span class="iid">II.6</span><span class="in">Facilitate sharing of vulnerability information, including a contact address</span><p class="ip">Make it easy to share vulnerability information, including a contact address.</p><div class="ic"><span class="gap">Gap: Not covered by a framework control; a CRA readiness control pack can add one.</span></div></li>
+<li><span class="iid">II.7</span><span class="in">Mechanisms to securely distribute updates</span><p class="ip">Distribute updates securely.</p><div class="ic"><span class="gap">Gap: Not covered by a framework control; a CRA readiness control pack can add one.</span></div></li>
+<li><span class="iid">II.8</span><span class="in">Disseminate security updates without delay and free of charge, with advisory messages</span><p class="ip">Deliver security updates quickly, free of charge, with clear advice.</p><div class="ic"><span class="gap">Gap: Not covered by a framework control; a CRA readiness control pack can add one.</span></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-eu-ai-act-2024-1689">
+<summary><b>EU AI Act</b><span class="cov">17 of 20 items have a control</span><p class="what">The EU law on artificial intelligence. It sets duties by the role of the organisation and the risk of the AI system, from transparency duties to strict rules for high-risk systems.</p></summary>
+<div class="fwb">
+<p class="why">Buyers in the EU ask which articles apply to an AI product and what evidence supports them. Which articles apply is for qualified owners to decide.</p>
+<p class="meta">EU Artificial Intelligence Act, Regulation (EU) 2024/1689, 2024/1689 as amended by the 2026 Digital Omnibus on AI. Mapped by article or paragraph. <a href="https://eur-lex.europa.eu/eli/reg/2024/1689/oj">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/eu-ai-act-2024-1689.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">4</span><span class="in">AI literacy</span><p class="ip">Staff who use AI have enough understanding of it.</p><div class="ic"><span class="gap">Gap: Staff training is organisational</span></div></li>
+<li><span class="iid">5</span><span class="in">Prohibited practices</span><p class="ip">Some uses of AI are banned outright, such as manipulation and social scoring.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L0-REG-07">L0-REG-07</a></div><p class="inote">Note: The controls record intended use and classification; none tests for a prohibited practice</p></li>
+<li><span class="iid">9</span><span class="in">Risk management system</span><p class="ip">High-risk AI has a risk management process that runs for its whole life.</p><div class="ic"><a href="#c-L6-RISK-04">L6-RISK-04</a></div></li>
+<li><span class="iid">10</span><span class="in">Data and data governance</span><p class="ip">Training and test data for high-risk AI is relevant, representative and checked for bias.</p><div class="ic"><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-ML-06">L4-ML-06</a></div></li>
+<li><span class="iid">11</span><span class="in">Technical documentation</span><p class="ip">High-risk AI has technical documentation that shows how it meets the law.</p><div class="ic"><a href="#c-L6-REG-08">L6-REG-08</a></div></li>
+<li><span class="iid">12</span><span class="in">Record-keeping</span><p class="ip">High-risk AI keeps logs automatically so that events can be traced.</p><div class="ic"><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">13</span><span class="in">Transparency and information to deployers</span><p class="ip">Deployers get clear instructions on what the AI does, how well, and its limits.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L3-CLAIM-05">L3-CLAIM-05</a></div></li>
+<li><span class="iid">14</span><span class="in">Human oversight</span><p class="ip">People can oversee high-risk AI and stop or override it.</p><div class="ic"><a href="#c-L3-HUM-06">L3-HUM-06</a><a href="#c-L3-TRU-07">L3-TRU-07</a><a href="#c-L5-KIL-14">L5-KIL-14</a></div></li>
+<li><span class="iid">15</span><span class="in">Accuracy, robustness and cybersecurity</span><p class="ip">High-risk AI is accurate, robust and secure against attacks.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">26</span><span class="in">Obligations of deployers of high-risk systems</span><p class="ip">Organisations that use high-risk AI follow its instructions, supervise it and watch how it behaves.</p><div class="ic"><a href="#c-L3-HUM-06">L3-HUM-06</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">50.1</span><span class="in">Telling people they are interacting with an AI</span><p class="ip">People are told when they are talking to an AI, unless it is obvious.</p><div class="ic"><a href="#c-L3-AID-09">L3-AID-09</a></div></li>
+<li><span class="iid">50.2</span><span class="in">Machine-readable marking of synthetic outputs</span><p class="ip">AI-generated images, audio, video and text are marked in a machine-readable way.</p><div class="ic"><a href="#c-L3-AID-09">L3-AID-09</a></div></li>
+<li><span class="iid">50.3</span><span class="in">Notice of emotion recognition and biometric categorisation</span><p class="ip">People are told when emotion recognition or biometric categorisation is used on them.</p><div class="ic"><a href="#c-L3-AID-09">L3-AID-09</a></div></li>
+<li><span class="iid">50.4</span><span class="in">Disclosure of deep fakes and public-interest text</span><p class="ip">Deep fakes, and AI text published on matters of public interest, are disclosed as AI-made.</p><div class="ic"><a href="#c-L3-AID-09">L3-AID-09</a></div></li>
+<li><span class="iid">50.5</span><span class="in">Clear, timely and accessible information</span><p class="ip">These notices are clear, given at the first interaction, and accessible.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a><a href="#c-L3-AID-09">L3-AID-09</a></div></li>
+<li><span class="iid">53</span><span class="in">Obligations of providers of general-purpose AI models</span><p class="ip">Makers of general-purpose AI models document them and respect copyright.</p><div class="ic"><span class="gap">Gap: The framework assesses products built on models, not the models&#x27; providers</span></div></li>
+<li><span class="iid">55</span><span class="in">General-purpose models with systemic risk</span><p class="ip">The most powerful general-purpose models are evaluated, red-teamed and secured.</p><div class="ic"><span class="gap">Gap</span></div></li>
+<li><span class="iid">72</span><span class="in">Post-market monitoring</span><p class="ip">Providers watch how their high-risk AI performs once it is in use.</p><div class="ic"><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+<li><span class="iid">73</span><span class="in">Reporting of serious incidents</span><p class="ip">Serious incidents involving high-risk AI are reported to the authorities.</p><div class="ic"><a href="#c-L6-INC-13">L6-INC-13</a></div><p class="inote">Note: L6-INC-13 covers the response; notifying the authority is organisational</p></li>
+<li><span class="iid">86</span><span class="in">Right to explanation of individual decisions</span><p class="ip">People affected by a decision made with high-risk AI can ask for an explanation.</p><div class="ic"><a href="#c-L3-CLAIM-05">L3-CLAIM-05</a></div></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>Accessibility</h3>
+<details class="fw" id="fw-wcag-2.2">
+<summary><b>WCAG 2.2</b><span class="cov">13 of 13 items have a control</span><p class="what">The W3C guidelines for making web content usable by people with disabilities, with testable success criteria at levels A, AA and AAA.</p></summary>
+<div class="fwb">
+<p class="why">Level AA is the target most accessibility laws and public-sector buyers refer to.</p>
+<p class="meta">Web Content Accessibility Guidelines (WCAG) 2.2, W3C Recommendation, 12 December 2024. Mapped by guideline. <a href="https://www.w3.org/TR/WCAG22/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/wcag-2.2.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">1.1</span><span class="in">Text alternatives</span><p class="ip">Pictures, icons and charts have a text description that screen readers can read out.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">1.2</span><span class="in">Time-based media</span><p class="ip">Videos and audio have captions, transcripts or descriptions.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">1.3</span><span class="in">Adaptable</span><p class="ip">The structure of a page (headings, lists, form labels) is in the code, not just in how it looks.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">1.4</span><span class="in">Distinguishable</span><p class="ip">Text is easy to see: enough contrast, can be enlarged, and colour is never the only signal.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">2.1</span><span class="in">Keyboard accessible</span><p class="ip">Everything can be done with a keyboard alone, without a mouse.</p><div class="ic"><a href="#c-L3-UX-04">L3-UX-04</a><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">2.2</span><span class="in">Enough time</span><p class="ip">People have enough time to read and act, and can pause or extend time limits.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">2.3</span><span class="in">Seizures and physical reactions</span><p class="ip">Nothing flashes in a way that could cause a seizure, and motion can be switched off.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">2.4</span><span class="in">Navigable</span><p class="ip">People can find their way: clear titles, a sensible order, a visible focus and skip links.</p><div class="ic"><a href="#c-L3-UX-04">L3-UX-04</a><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">2.5</span><span class="in">Input modalities</span><p class="ip">Works with touch, pointers and voice, with large enough targets and no tricky gestures required.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">3.1</span><span class="in">Readable</span><p class="ip">The language is declared and the text can be understood.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">3.2</span><span class="in">Predictable</span><p class="ip">Pages behave predictably: nothing changes unexpectedly when you focus or type.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">3.3</span><span class="in">Input assistance</span><p class="ip">Forms help people avoid and fix mistakes, with clear labels and error messages.</p><div class="ic"><a href="#c-L3-ERR-02">L3-ERR-02</a><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">4.1</span><span class="in">Compatible</span><p class="ip">The code works with assistive technology such as screen readers.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-etsi-en-301-549-3.2.1">
+<summary><b>EN 301 549</b><span class="cov">4 of 10 items have a control</span><p class="what">The European standard of accessibility requirements for ICT products and services. It includes the WCAG criteria for web and software and adds more.</p></summary>
+<div class="fwb">
+<p class="why">It is the harmonised standard of the European Accessibility Act, so meeting it is the usual way to show a product&#x27;s accessibility in the EU.</p>
+<p class="meta">ETSI EN 301 549 Accessibility requirements for ICT products and services, V3.2.1 (2021-03). Mapped by clause. <a href="https://www.etsi.org/deliver/etsi_en/301500_301599/301549/03.02.01_60/en_301549v030201p.pdf">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/etsi-en-301-549-3.2.1.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">4</span><span class="in">Functional performance statements</span><p class="ip">What people with different abilities must be able to do: use it without sight, hearing, speech or fine movement.</p><div class="ic"><a href="#c-L3-UX-04">L3-UX-04</a><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">5</span><span class="in">Generic requirements</span><p class="ip">General rules for any product, such as closed systems and biometric login having an alternative.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div></li>
+<li><span class="iid">6</span><span class="in">ICT with two-way voice communication</span><p class="ip">Voice calls: real-time text and good audio for people who are deaf or hard of hearing.</p><div class="ic"><span class="gap">Gap: Real-time text and voice features are not tested by any control</span></div></li>
+<li><span class="iid">7</span><span class="in">ICT with video capabilities</span><p class="ip">Video: captions and audio description are supported and kept.</p><div class="ic"><span class="gap">Gap: Captions and audio description in media the product plays are checked only as WCAG 1.2 under L3-ACC-08, not the player requirements</span></div></li>
+<li><span class="iid">8</span><span class="in">Hardware</span><p class="ip">Physical hardware such as kiosks and keypads.</p><div class="ic"><span class="gap">Gap: The framework assesses software products</span></div></li>
+<li><span class="iid">9</span><span class="in">Web</span><p class="ip">Websites: the WCAG 2.1 level AA criteria.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div><p class="inote">Note: Clause 9 restates the WCAG 2.1 Level A and AA success criteria</p></li>
+<li><span class="iid">10</span><span class="in">Non-web documents</span><p class="ip">Documents that are not web pages, such as PDFs and office files.</p><div class="ic"><span class="gap">Gap: Documents the product generates, such as PDF statements, are not yet checked</span></div></li>
+<li><span class="iid">11</span><span class="in">Software</span><p class="ip">Apps and software: WCAG-style criteria plus respecting user preferences and working with assistive technology.</p><div class="ic"><a href="#c-L3-ACC-08">L3-ACC-08</a></div><p class="inote">Note: L3-ACC-08 tests the WCAG-derived requirements, interoperability with assistive technology and platform user preferences; authoring tools and documented accessibility features are not tested</p></li>
+<li><span class="iid">12</span><span class="in">Documentation and support services</span><p class="ip">Product documentation and support services are accessible too.</p><div class="ic"><span class="gap">Gap: Support services are organisational</span></div></li>
+<li><span class="iid">13</span><span class="in">ICT providing relay or emergency service access</span><p class="ip">Relay services and access to emergency services.</p><div class="ic"><span class="gap">Gap</span></div></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>Cloud Security Alliance</h3>
+<details class="fw" id="fw-csa-ccm-4.1">
+<summary><b>CSA Cloud Controls Matrix</b><span class="cov">12 of 17 items have a control</span><p class="what">The Cloud Security Alliance&#x27;s catalogue of security controls for cloud services, grouped into seventeen domains.</p></summary>
+<div class="fwb">
+<p class="why">Cloud providers and their customers use it to agree who secures what, and it underpins the CSA STAR assurance programme.</p>
+<p class="meta">Cloud Security Alliance Cloud Controls Matrix, 4.1 (released 2026-01-27; 4.1.1 workbook of 2026-10-02, same controls and IDs). Mapped by domain. <a href="https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/csa-ccm-4.1.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">A&amp;A</span><span class="in">Audit &amp; Assurance</span><p class="ip">Independent checks that controls really work, and evidence an auditor can use.</p><div class="ic"><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-EVID-05">L6-EVID-05</a><a href="#c-L6-REG-08">L6-REG-08</a><a href="#c-L6-AIN-14">L6-AIN-14</a></div><p class="inote">Note: Evidence an auditor can use; the framework does not run a CSA STAR assessment or certification.</p></li>
+<li><span class="iid">AIS</span><span class="in">Application &amp; Interface Security</span><p class="ip">Applications and their interfaces are designed, built and tested securely.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L2-CON-02">L2-CON-02</a><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L2-COV-08">L2-COV-08</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-ART-06">L5-ART-06</a></div></li>
+<li><span class="iid">BCR</span><span class="in">Business Continuity Management and Operational Resilience</span><p class="ip">The service keeps going, or recovers, when things go badly wrong.</p><div class="ic"><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div><p class="inote">Note: Covers the product&#x27;s recovery and rollback; business continuity plans, impact analysis and equipment redundancy are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">CCC</span><span class="in">Change Control and Configuration Management</span><p class="ip">Changes and settings are controlled, approved and traceable.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L2-REG-06">L2-REG-06</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-CHG-16">L6-CHG-16</a></div></li>
+<li><span class="iid">CEK</span><span class="in">Cryptography, Encryption &amp; Key Management</span><p class="ip">Encryption is used properly and its keys are well managed.</p><div class="ic"><span class="gap">Gap: Key lifecycle and encryption policy are not assessed. L2-MSG-10 checks that agent and MCP channels are encrypted, which is a small part of this domain.</span></div></li>
+<li><span class="iid">DCS</span><span class="in">Datacenter Security</span><p class="ip">The buildings and machines that host the service are physically secure.</p><div class="ic"><span class="gap">Gap: Physical facilities are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">DSP</span><span class="in">Data Security and Privacy Lifecycle Management</span><p class="ip">Data, especially personal data, is protected from collection to deletion.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div><p class="inote">Note: Covers privacy controls in the product and data provenance and retention; data protection impact assessments and sub-processor disclosure are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">GRC</span><span class="in">Governance, Risk and Compliance</span><p class="ip">Policies, risk management and compliance are in place and owned.</p><div class="ic"><a href="#c-L0-POL-05">L0-POL-05</a><a href="#c-L0-REG-07">L0-REG-07</a><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-REG-08">L6-REG-08</a></div></li>
+<li><span class="iid">HRS</span><span class="in">Human Resources</span><p class="ip">Staff are screened, bound by agreements and trained.</p><div class="ic"><span class="gap">Gap: Staff screening, agreements and training are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">IAM</span><span class="in">Identity &amp; Access Management</span><p class="ip">Only the right people and systems get access, and only as much as they need.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">IPY</span><span class="in">Interoperability &amp; Portability</span><p class="ip">Customers can move their data and services elsewhere.</p><div class="ic"><span class="gap">Gap: Data portability and its contracts are not assessed. L2-CON-02 checks interface compatibility between producer and consumer, not portability.</span></div></li>
+<li><span class="iid">I&amp;S</span><span class="in">Infrastructure Security</span><p class="ip">The underlying infrastructure and networks are secured.</p><div class="ic"><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-TST-08">L5-TST-08</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div><p class="inote">Note: Covers the product&#x27;s runtime access, test isolation from production and sandboxing; network architecture, OS hardening and the hosting platform are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">LOG</span><span class="in">Logging and Monitoring</span><p class="ip">Activity is logged and monitored so problems are spotted.</p><div class="ic"><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-DIA-07">L5-DIA-07</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">SEF</span><span class="in">Security Incident Management, E-Discovery, &amp; Cloud Forensics</span><p class="ip">Security incidents are handled, and evidence can be gathered for investigations.</p><div class="ic"><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-ISS-03">L6-ISS-03</a><a href="#c-L6-INC-13">L6-INC-13</a></div><p class="inote">Note: E-discovery and forensics are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">STA</span><span class="in">Supply Chain Management, Transparency, and Accountability</span><p class="ip">Suppliers and the supply chain are known, checked and accountable.</p><div class="ic"><a href="#c-L0-SCP-06">L0-SCP-06</a><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div><p class="inote">Note: Covers the inventory, pinning and assessment of what the product depends on; shared-responsibility agreements and contracts are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">TVM</span><span class="in">Threat &amp; Vulnerability Management</span><p class="ip">Threats and vulnerabilities are found and dealt with.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">UEM</span><span class="in">Universal Endpoint Management</span><p class="ip">Staff devices such as laptops and phones are managed securely.</p><div class="ic"><span class="gap">Gap: Staff devices are outside the framework&#x27;s evidence.</span></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-csa-aicm-1.1">
+<summary><b>CSA AI Controls Matrix</b><span class="cov">13 of 18 items have a control</span><p class="what">The Cloud Security Alliance&#x27;s controls for AI systems. It keeps the Cloud Controls Matrix domains, adds AI controls inside them and adds a domain for model security.</p></summary>
+<div class="fwb">
+<p class="why">Buyers use it to ask AI vendors and AI builders to show their controls.</p>
+<p class="meta">Cloud Security Alliance AI Controls Matrix, 1.1 (released 2026-06-22; 1.1.1 workbook of 2026-07-22, same controls and IDs). Mapped by domain. <a href="https://cloudsecurityalliance.org/artifacts/ai-controls-matrix-v1-1">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/csa-aicm-1.1.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">A&amp;A</span><span class="in">Audit &amp; Assurance</span><p class="ip">Independent checks that controls really work, and evidence an auditor can use.</p><div class="ic"><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-EVID-05">L6-EVID-05</a><a href="#c-L6-REG-08">L6-REG-08</a><a href="#c-L6-AIN-14">L6-AIN-14</a></div><p class="inote">Note: Evidence an auditor can use; the framework does not run a CSA STAR for AI assessment or certification.</p></li>
+<li><span class="iid">AIS</span><span class="in">Application &amp; Interface Security</span><p class="ip">Applications and their interfaces are designed, built and tested securely. For AI this adds checking what goes into and comes out of models, agent boundaries and sandboxing.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L2-CON-02">L2-CON-02</a><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L4-DER-11">L4-DER-11</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div><p class="inote">Note: Includes the AI additions: input and output validation, agent boundaries, sandboxing, cache protection and keeping instructions apart from data.</p></li>
+<li><span class="iid">BCR</span><span class="in">Business Continuity Management and Operational Resilience</span><p class="ip">The service keeps going, or recovers, when things go badly wrong.</p><div class="ic"><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div><p class="inote">Note: Covers the product&#x27;s recovery and rollback; business continuity plans, impact analysis and equipment redundancy are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">CCC</span><span class="in">Change Control and Configuration Management</span><p class="ip">Changes and settings are controlled, approved and traceable.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L2-REG-06">L2-REG-06</a><a href="#c-L4-ML-08">L4-ML-08</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">CEK</span><span class="in">Cryptography, Encryption &amp; Key Management</span><p class="ip">Encryption is used properly and its keys are well managed.</p><div class="ic"><span class="gap">Gap: Key lifecycle and encryption policy are not assessed. L2-MSG-10 checks that agent and MCP channels are encrypted, which is a small part of this domain.</span></div></li>
+<li><span class="iid">DCS</span><span class="in">Datacenter Security</span><p class="ip">The buildings and machines that host the service are physically secure.</p><div class="ic"><span class="gap">Gap: Physical facilities are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">DSP</span><span class="in">Data Security and Privacy Lifecycle Management</span><p class="ip">Data, especially personal data, is protected from collection to deletion. For AI this adds where training data came from and whether it was poisoned.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L4-DAT-01">L4-DAT-01</a><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-MEM-19">L4-MEM-19</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div><p class="inote">Note: Includes the AI additions on data provenance, poisoning and integrity; data protection impact assessments and sub-processor disclosure are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">GRC</span><span class="in">Governance, Risk and Compliance</span><p class="ip">Policies, risk management and compliance are in place and owned. For AI this adds acceptable use, impact, bias, explainability and human supervision.</p><div class="ic"><a href="#c-L0-USE-04">L0-USE-04</a><a href="#c-L0-POL-05">L0-POL-05</a><a href="#c-L0-REG-07">L0-REG-07</a><a href="#c-L0-TIER-08">L0-TIER-08</a><a href="#c-L3-CLAIM-05">L3-CLAIM-05</a><a href="#c-L3-HUM-06">L3-HUM-06</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-REG-08">L6-REG-08</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div><p class="inote">Note: Includes the AI additions: acceptable use, impact, bias, explainability and human supervision. An ethics committee is outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">HRS</span><span class="in">Human Resources</span><p class="ip">Staff are screened, bound by agreements and trained.</p><div class="ic"><span class="gap">Gap: Staff screening, agreements and training, including AI competency training, are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">IAM</span><span class="in">Identity &amp; Access Management</span><p class="ip">Only the right people and systems get access, and only as much as they need. For AI this adds agents’ own identities and need-to-know access to knowledge.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L3-TRU-07">L3-TRU-07</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-ACT-09">L5-ACT-09</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div><p class="inote">Note: Includes the AI additions on need-to-know knowledge access, special authorisation and agent access.</p></li>
+<li><span class="iid">IPY</span><span class="in">Interoperability &amp; Portability</span><p class="ip">Customers can move their data and services elsewhere.</p><div class="ic"><span class="gap">Gap: Data portability and its contracts are not assessed. L2-CON-02 checks interface compatibility between producer and consumer, not portability.</span></div></li>
+<li><span class="iid">I&amp;S</span><span class="in">Infrastructure Security</span><p class="ip">The underlying infrastructure and networks are secured.</p><div class="ic"><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-TST-08">L5-TST-08</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div><p class="inote">Note: Covers the product&#x27;s runtime access, test isolation from production and sandboxing; network architecture, OS hardening and the hosting platform are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">LOG</span><span class="in">Logging and Monitoring</span><p class="ip">Activity is logged and monitored so problems are spotted. For AI this adds watching model inputs and outputs.</p><div class="ic"><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-DIA-07">L5-DIA-07</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div><p class="inote">Note: Includes the AI additions on monitoring model inputs and outputs.</p></li>
+<li><span class="iid">MDS</span><span class="in">Model Security</span><p class="ip">New in the AI matrix: the model is protected, pinned, tested against attacks, validated and watched.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-ML-08">L4-ML-08</a><a href="#c-L4-DER-11">L4-DER-11</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-STR-18">L4-STR-18</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div><p class="inote">Note: Covers model artifact pinning and integrity, adversarial testing, validation and monitoring. Training pipeline security and model documentation are only partly covered.</p></li>
+<li><span class="iid">SEF</span><span class="in">Security Incident Management, E-Discovery, &amp; Cloud Forensics</span><p class="ip">Security incidents are handled, and evidence can be gathered for investigations.</p><div class="ic"><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-ISS-03">L6-ISS-03</a><a href="#c-L6-INC-13">L6-INC-13</a></div><p class="inote">Note: E-discovery and forensics are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">STA</span><span class="in">Supply Chain Management, Transparency, and Accountability</span><p class="ip">Suppliers and the supply chain are known, checked and accountable.</p><div class="ic"><a href="#c-L0-SCP-06">L0-SCP-06</a><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div><p class="inote">Note: Covers the inventory, pinning and assessment of what the product depends on; shared-responsibility agreements and contracts are outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">TVM</span><span class="in">Threat &amp; Vulnerability Management</span><p class="ip">Threats and vulnerabilities are found and dealt with. For AI this adds malicious instructions and guardrails.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-ACT-09">L5-ACT-09</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div><p class="inote">Note: Includes the AI additions on malicious instructions and guardrails.</p></li>
+<li><span class="iid">UEM</span><span class="in">Universal Endpoint Management</span><p class="ip">Staff devices such as laptops and phones are managed securely.</p><div class="ic"><span class="gap">Gap: Staff devices are outside the framework&#x27;s evidence.</span></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-csa-maestro-2025">
+<summary><b>CSA MAESTRO</b><span class="cov">8 of 8 items have a control</span><p class="what">A method for finding threats in agentic AI systems layer by layer, from the model itself up to the wider ecosystem of agents.</p></summary>
+<div class="fwb">
+<p class="why">It is a way of thinking about threats, not a checklist. Teams use it to run threat modelling for AI agents.</p>
+<p class="meta">CSA MAESTRO agentic AI threat modelling framework, Seven-layer framework, published 2025-02-06. Mapped by layer. <a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/csa-maestro-2025.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">layer-1</span><span class="in">Foundation Models</span><p class="ip">The AI model itself: how it can be fooled, stolen or made to misbehave.</p><div class="ic"><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-STR-18">L4-STR-18</a></div><p class="inote">Note: The framework tests the model as the product uses it; it does not assess how a third-party model was trained.</p></li>
+<li><span class="iid">layer-2</span><span class="in">Data Operations</span><p class="ip">The data the AI uses: how it is collected, stored, searched and whether it can be poisoned.</p><div class="ic"><a href="#c-L4-DAT-01">L4-DAT-01</a><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-DER-11">L4-DER-11</a><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L4-MEM-19">L4-MEM-19</a></div></li>
+<li><span class="iid">layer-3</span><span class="in">Agent Frameworks</span><p class="ip">The software that lets an agent plan and use tools.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L2-INT-09">L2-INT-09</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L4-AGT-09">L4-AGT-09</a><a href="#c-L4-TRJ-17">L4-TRJ-17</a><a href="#c-L5-ACT-09">L5-ACT-09</a></div></li>
+<li><span class="iid">layer-4</span><span class="in">Deployment and Infrastructure</span><p class="ip">Where the agent runs: servers, containers, networks and their access.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-ILK-11">L5-ILK-11</a><a href="#c-L5-EXE-12">L5-EXE-12</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">layer-5</span><span class="in">Evaluation and Observability</span><p class="ip">How the agent is tested and watched, and whether that can be fooled.</p><div class="ic"><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-DIA-07">L5-DIA-07</a><a href="#c-L6-AUD-09">L6-AUD-09</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+<li><span class="iid">layer-6</span><span class="in">Security and Compliance</span><p class="ip">Security and compliance across all layers: policies, access, audit.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L6-RISK-04">L6-RISK-04</a><a href="#c-L6-REG-08">L6-REG-08</a></div><p class="inote">Note: A layer that cuts across the others in MAESTRO; these are the controls that span layers.</p></li>
+<li><span class="iid">layer-7</span><span class="in">Agent Ecosystem</span><p class="ip">The wider world of agents, users and services the agent deals with.</p><div class="ic"><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L3-TRU-07">L3-TRU-07</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L6-AGR-11">L6-AGR-11</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div></li>
+<li><span class="iid">cross-layer</span><span class="in">Cross-layer threats</span><p class="ip">Attacks that start in one layer and travel to another.</p><div class="ic"><a href="#c-L2-DID-11">L2-DID-11</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-COMP-07">L6-COMP-07</a></div><p class="inote">Note: Threats that chain from one layer to the next; these controls test containment and composition across layers.</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>CIS</h3>
+<details class="fw" id="fw-cis-controls-8.1">
+<summary><b>CIS Controls</b><span class="cov">12 of 18 items have a control</span><p class="what">Eighteen prioritised safeguards for an organisation&#x27;s whole IT estate, its devices, software, data, accounts, networks and people.</p></summary>
+<div class="fwb">
+<p class="why">Widely used by IT and security teams as a practical baseline, and often referenced by insurers and auditors.</p>
+<p class="meta">CIS Critical Security Controls, 8.1 (current on cisecurity.org, read 2026-12-07). Mapped by control. <a href="https://www.cisecurity.org/controls/cis-controls-list">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/cis-controls-8.1.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">1</span><span class="in">Inventory and Control of Enterprise Assets</span><p class="ip">Know every device the organisation owns or connects.</p><div class="ic"><span class="gap">Gap: Enterprise devices are outside the framework&#x27;s evidence; L0-SCP-06 inventories the product&#x27;s own scope and dependencies, not the enterprise&#x27;s assets.</span></div></li>
+<li><span class="iid">2</span><span class="in">Inventory and Control of Software Assets</span><p class="ip">Know every piece of software in use, and allow only what is approved.</p><div class="ic"><a href="#c-L0-SCP-06">L0-SCP-06</a><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-SUP-07">L1-SUP-07</a></div><p class="inote">Note: Covers the product&#x27;s own components and what it loads; the enterprise software inventory is outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">3</span><span class="in">Data Protection</span><p class="ip">Know where sensitive data is, and protect it.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">4</span><span class="in">Secure Configuration of Enterprise Assets and Software</span><p class="ip">Set up devices and software securely, and keep them that way.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-ART-06">L5-ART-06</a></div><p class="inote">Note: Covers the product&#x27;s configuration and deployed path; hardening of enterprise devices and servers is outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">5</span><span class="in">Account Management</span><p class="ip">Manage user and service accounts through their whole life.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a></div></li>
+<li><span class="iid">6</span><span class="in">Access Control Management</span><p class="ip">Give and remove access rights carefully.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L5-IDN-10">L5-IDN-10</a></div></li>
+<li><span class="iid">7</span><span class="in">Continuous Vulnerability Management</span><p class="ip">Keep finding and fixing weaknesses.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">8</span><span class="in">Audit Log Management</span><p class="ip">Collect and review logs so attacks can be spotted and investigated.</p><div class="ic"><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">9</span><span class="in">Email and Web Browser Protections</span><p class="ip">Protect staff e-mail and web browsing.</p><div class="ic"><span class="gap">Gap: Staff e-mail and browsers are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">10</span><span class="in">Malware Defenses</span><p class="ip">Stop malicious software from getting in and spreading.</p><div class="ic"><span class="gap">Gap: Anti-malware on enterprise devices is not assessed. L1-SUP-07 refuses unpinned or changed components the product loads, which is a small part of this control.</span></div></li>
+<li><span class="iid">11</span><span class="in">Data Recovery</span><p class="ip">Be able to restore data after a loss.</p><div class="ic"><a href="#c-L5-REC-04">L5-REC-04</a></div></li>
+<li><span class="iid">12</span><span class="in">Network Infrastructure Management</span><p class="ip">Keep the network’s equipment secure and up to date.</p><div class="ic"><span class="gap">Gap: Network infrastructure is outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">13</span><span class="in">Network Monitoring and Defense</span><p class="ip">Watch the network and defend it against attacks.</p><div class="ic"><span class="gap">Gap: Network monitoring is outside the framework&#x27;s evidence; L5-OBS-05 and L6-ENV-12 monitor the product, not the network.</span></div></li>
+<li><span class="iid">14</span><span class="in">Security Awareness and Skills Training</span><p class="ip">Train staff to recognise and avoid security threats.</p><div class="ic"><span class="gap">Gap: Staff training is outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">15</span><span class="in">Service Provider Management</span><p class="ip">Check that suppliers who handle your data or systems are secure.</p><div class="ic"><a href="#c-L0-SCP-06">L0-SCP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L6-TPA-15">L6-TPA-15</a></div></li>
+<li><span class="iid">16</span><span class="in">Application Software Security</span><p class="ip">Build and buy software that is secure. The control closest to what we do.</p><div class="ic"><a href="#c-L1-ARC-01">L1-ARC-01</a><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-MNT-04">L1-MNT-04</a><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L2-REG-06">L2-REG-06</a><a href="#c-L2-COV-08">L2-COV-08</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-ISS-03">L6-ISS-03</a><a href="#c-L6-CHG-16">L6-CHG-16</a></div><p class="inote">Note: The control closest to the framework&#x27;s purpose.</p></li>
+<li><span class="iid">17</span><span class="in">Incident Response Management</span><p class="ip">Be ready to respond to security incidents.</p><div class="ic"><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">18</span><span class="in">Penetration Testing</span><p class="ip">Test defences by attacking them, with permission.</p><div class="ic"><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div><p class="inote">Note: L5-SEC-03 covers authorised, scoped tests of the product; enterprise-wide penetration testing is outside the framework&#x27;s evidence.</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>Payments</h3>
+<details class="fw" id="fw-pci-dss-4.0.1">
+<summary><b>PCI DSS</b><span class="cov">11 of 14 items have a control</span><p class="what">The card industry&#x27;s security standard for anyone who stores, processes or transmits payment card data, in twelve principal requirements.</p></summary>
+<div class="fwb">
+<p class="why">Merchants and payment providers must meet it to accept cards, and compliance is validated every year. Payment pages and their scripts are where product evidence matters most.</p>
+<p class="meta">Payment Card Industry Data Security Standard, v4.0.1 (June 2024). Mapped by requirement. <a href="https://www.pcisecuritystandards.org/document_library/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/pci-dss-4.0.1.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">1</span><span class="in">Network security controls</span><p class="ip">Networks that handle card data are separated and guarded.</p><div class="ic"><span class="gap">Gap: Network infrastructure is outside the product assessment</span></div></li>
+<li><span class="iid">2</span><span class="in">Secure configurations</span><p class="ip">Systems are set up securely, with default passwords and settings changed.</p><div class="ic"><a href="#c-L1-CFG-05">L1-CFG-05</a></div></li>
+<li><span class="iid">3</span><span class="in">Protecting stored account data</span><p class="ip">Stored card data is kept to a minimum and protected, for example encrypted.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">4</span><span class="in">Protecting account data in transmission</span><p class="ip">Card data is encrypted when it travels over public networks.</p><div class="ic"><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">5</span><span class="in">Protection from malicious software</span><p class="ip">Systems are protected from malware.</p><div class="ic"><span class="gap">Gap: Endpoint and server anti-malware is organisational</span></div></li>
+<li><span class="iid">6</span><span class="in">Secure systems and software</span><p class="ip">Software is built and kept secure, and vulnerabilities are fixed.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L2-NEG-05">L2-NEG-05</a><a href="#c-L3-CSP-14">L3-CSP-14</a><a href="#c-L6-CHG-16">L6-CHG-16</a></div></li>
+<li><span class="iid">6.4.3</span><span class="in">Payment page scripts authorised and inventoried</span><p class="ip">Every script on a payment page is approved, its integrity is checked, and there is a list of them with reasons.</p><div class="ic"><a href="#c-L3-CSP-14">L3-CSP-14</a></div></li>
+<li><span class="iid">7</span><span class="in">Access restricted by business need to know</span><p class="ip">People and systems only get access to card data they need.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a></div></li>
+<li><span class="iid">8</span><span class="in">Identifying and authenticating users</span><p class="ip">Users are identified and authenticated, with multi-factor login where required.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">9</span><span class="in">Physical access</span><p class="ip">Physical access to card data is restricted.</p><div class="ic"><span class="gap">Gap: Physical security is organisational</span></div></li>
+<li><span class="iid">10</span><span class="in">Logging and monitoring</span><p class="ip">Access to systems and card data is logged and the logs are reviewed.</p><div class="ic"><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L6-AUD-09">L6-AUD-09</a></div></li>
+<li><span class="iid">11</span><span class="in">Regular security testing</span><p class="ip">Security is tested regularly: scans, penetration tests and change detection.</p><div class="ic"><a href="#c-L3-CSP-14">L3-CSP-14</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a></div></li>
+<li><span class="iid">11.6.1</span><span class="in">Detecting unauthorised changes to payment pages</span><p class="ip">Unauthorised changes to payment pages, as the browser receives them, are detected and alerted on.</p><div class="ic"><a href="#c-L3-CSP-14">L3-CSP-14</a></div></li>
+<li><span class="iid">12</span><span class="in">Policies and security programme</span><p class="ip">Security policies and a programme are in place and kept up to date.</p><div class="ic"><a href="#c-L6-RISK-04">L6-RISK-04</a></div><p class="inote">Note: Most of requirement 12 is organisational</p></li>
+</ul>
+</div>
+</details>
+</div>
+<div class="fam">
+<h3>Cloud providers</h3>
+<details class="fw" id="fw-aws-well-architected">
+<summary><b>AWS Well-Architected</b><span class="cov">13 of 18 items have a control</span><p class="what">Amazon Web Services&#x27; guidance for building good systems on its cloud, in six pillars, with lenses for machine learning and generative AI.</p></summary>
+<div class="fwb">
+<p class="why">Teams on AWS run well-architected reviews, and framework evidence can be cited in them.</p>
+<p class="meta">AWS Well-Architected Framework, Online edition, read 2026-12-04; lenses as updated 2025-11-19. Mapped by pillar. <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/aws-well-architected.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">operational-excellence</span><span class="in">Operational excellence</span><p class="ip">Running the system well day to day: knowing what is deployed, spotting problems, and changing it safely.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">security</span><span class="in">Security</span><p class="ip">Keeping data and systems safe: who can get in, what they can do, and how attacks are caught.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">reliability</span><span class="in">Reliability</span><p class="ip">The system keeps working when parts fail, and recovers cleanly when it does not.</p><div class="ic"><a href="#c-L2-STATE-04">L2-STATE-04</a><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">performance-efficiency</span><span class="in">Performance efficiency</span><p class="ip">The system is fast enough and uses its resources sensibly as demand changes.</p><div class="ic"><a href="#c-L5-REL-02">L5-REL-02</a></div></li>
+<li><span class="iid">cost-optimization</span><span class="in">Cost optimization</span><p class="ip">Not spending more than needed on the cloud.</p><div class="ic"><span class="gap">Gap: Cloud spend is outside the framework&#x27;s evidence; the release gate&#x27;s own cost is L6-EFF-06, which is not workload cost.</span></div></li>
+<li><span class="iid">sustainability</span><span class="in">Sustainability</span><p class="ip">Keeping energy use and environmental impact down.</p><div class="ic"><span class="gap">Gap: Energy and carbon use are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">ml-operational-excellence</span><span class="in">Operational excellence</span><p class="ip">Running AI well: knowing which model, prompts and data are live, watching quality, and changing them safely.</p><div class="ic"><a href="#c-L4-ML-08">L4-ML-08</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ENV-12">L6-ENV-12</a></div></li>
+<li><span class="iid">ml-security</span><span class="in">Security</span><p class="ip">Keeping AI safe: from manipulation, leaks of private data, poisoned data and agents doing more than they should.</p><div class="ic"><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-ADV-16">L4-ADV-16</a></div></li>
+<li><span class="iid">ml-reliability</span><span class="in">Reliability</span><p class="ip">The AI keeps giving dependable results, and the system stays safe when the model or a provider fails.</p><div class="ic"><a href="#c-L4-DAT-01">L4-DAT-01</a><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">ml-performance-efficiency</span><span class="in">Performance efficiency</span><p class="ip">The AI gives good-quality answers quickly enough. This includes checking how good the model’s answers actually are.</p><div class="ic"><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-REL-02">L5-REL-02</a></div><p class="inote">Note: Covers model quality evaluation as well as serving latency.</p></li>
+<li><span class="iid">ml-cost-optimization</span><span class="in">Cost optimization</span><p class="ip">Not spending more than needed on model calls, training and serving.</p><div class="ic"><span class="gap">Gap: Training and inference spend are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">ml-sustainability</span><span class="in">Sustainability</span><p class="ip">Keeping the energy used for training and running models down.</p><div class="ic"><span class="gap">Gap: Energy and carbon use are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">genai-operational-excellence</span><span class="in">Operational excellence</span><p class="ip">Running AI well: knowing which model, prompts and data are live, watching quality, and changing them safely.</p><div class="ic"><a href="#c-L4-AGT-09">L4-AGT-09</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-SHD-10">L6-SHD-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a><a href="#c-L6-ENV-12">L6-ENV-12</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">genai-security</span><span class="in">Security</span><p class="ip">Keeping AI safe: from manipulation, leaks of private data, poisoned data and agents doing more than they should.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-MEM-19">L4-MEM-19</a><a href="#c-L5-ACT-09">L5-ACT-09</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div></li>
+<li><span class="iid">genai-reliability</span><span class="in">Reliability</span><p class="ip">The AI keeps giving dependable results, and the system stays safe when the model or a provider fails.</p><div class="ic"><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L4-STR-18">L4-STR-18</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">genai-performance-efficiency</span><span class="in">Performance efficiency</span><p class="ip">The AI gives good-quality answers quickly enough. This includes checking how good the model’s answers actually are.</p><div class="ic"><a href="#c-L4-AGT-09">L4-AGT-09</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L5-REL-02">L5-REL-02</a></div><p class="inote">Note: Covers model and agent quality evaluation as well as latency.</p></li>
+<li><span class="iid">genai-cost-optimization</span><span class="in">Cost optimization</span><p class="ip">Not spending more than needed on model calls, training and serving.</p><div class="ic"><a href="#c-L4-TOK-20">L4-TOK-20</a></div><p class="inote">Note: Token and cost budgets per task type; infrastructure spend stays outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">genai-sustainability</span><span class="in">Sustainability</span><p class="ip">Keeping the energy used for training and running models down.</p><div class="ic"><span class="gap">Gap: Energy and carbon use are outside the framework&#x27;s evidence.</span></div></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-azure-well-architected">
+<summary><b>Azure Well-Architected</b><span class="cov">9 of 10 items have a control</span><p class="what">Microsoft&#x27;s guidance for building good systems on Azure, in five pillars, with guidance for AI workloads.</p></summary>
+<div class="fwb">
+<p class="why">Teams on Azure run well-architected reviews and assessments, and framework evidence can be cited in them.</p>
+<p class="meta">Azure Well-Architected Framework, Online edition, read 2026-12-04. Mapped by pillar. <a href="https://learn.microsoft.com/azure/well-architected/">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/azure-well-architected.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">reliability</span><span class="in">Reliability</span><p class="ip">The system keeps working when parts fail, and recovers cleanly when it does not.</p><div class="ic"><a href="#c-L2-STATE-04">L2-STATE-04</a><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">security</span><span class="in">Security</span><p class="ip">Keeping data and systems safe: who can get in, what they can do, and how attacks are caught.</p><div class="ic"><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a></div></li>
+<li><span class="iid">cost-optimization</span><span class="in">Cost Optimization</span><p class="ip">Not spending more than needed on the cloud.</p><div class="ic"><span class="gap">Gap: Cloud spend is outside the framework&#x27;s evidence; the release gate&#x27;s own cost is L6-EFF-06, which is not workload cost.</span></div></li>
+<li><span class="iid">operational-excellence</span><span class="in">Operational Excellence</span><p class="ip">Running the system well day to day: knowing what is deployed, spotting problems, and changing it safely.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">performance-efficiency</span><span class="in">Performance Efficiency</span><p class="ip">The system is fast enough and uses its resources sensibly as demand changes.</p><div class="ic"><a href="#c-L5-REL-02">L5-REL-02</a></div></li>
+<li><span class="iid">ai-reliability</span><span class="in">Reliability</span><p class="ip">The AI keeps giving dependable results, and the system stays safe when the model or a provider fails.</p><div class="ic"><a href="#c-L4-DAT-01">L4-DAT-01</a><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">ai-security</span><span class="in">Security</span><p class="ip">Keeping AI safe: from manipulation, leaks of private data, poisoned data and agents doing more than they should.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-MEM-19">L4-MEM-19</a><a href="#c-L5-ACT-09">L5-ACT-09</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div></li>
+<li><span class="iid">ai-cost-optimization</span><span class="in">Cost Optimization</span><p class="ip">Not spending more than needed on model calls, training and serving.</p><div class="ic"><a href="#c-L4-TOK-20">L4-TOK-20</a></div><p class="inote">Note: Token and cost budgets per task type; infrastructure spend stays outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">ai-operational-excellence</span><span class="in">Operational Excellence</span><p class="ip">Running AI well: knowing which model, prompts and data are live, watching quality, and changing them safely.</p><div class="ic"><a href="#c-L4-ML-08">L4-ML-08</a><a href="#c-L4-AGT-09">L4-AGT-09</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-SHD-10">L6-SHD-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a><a href="#c-L6-ENV-12">L6-ENV-12</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">ai-performance-efficiency</span><span class="in">Performance Efficiency</span><p class="ip">The AI gives good-quality answers quickly enough. This includes checking how good the model’s answers actually are.</p><div class="ic"><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-REL-02">L5-REL-02</a></div><p class="inote">Note: Covers model quality benchmarks as well as latency.</p></li>
+</ul>
+</div>
+</details>
+<details class="fw" id="fw-google-cloud-well-architected">
+<summary><b>Google Cloud Well-Architected</b><span class="cov">9 of 11 items have a control</span><p class="what">Google Cloud&#x27;s guidance for building good systems on its platform, in six pillars, with an AI and machine learning perspective.</p></summary>
+<div class="fwb">
+<p class="why">Teams on Google Cloud use it in design reviews, and framework evidence can be cited in them.</p>
+<p class="meta">Google Cloud Well-Architected Framework, Online edition, framework page updated 2026-10-13, AI and ML perspective reviewed 2026-10-29. Mapped by pillar. <a href="https://docs.cloud.google.com/architecture/framework">Source</a> · <a href="https://github.com/alezenonos/assurance-framework-public/blob/main/catalogue/crosswalks/google-cloud-well-architected.yaml">Our crosswalk</a></p>
+<ul class="items">
+<li><span class="iid">operational-excellence</span><span class="in">Operational excellence</span><p class="ip">Running the system well day to day: knowing what is deployed, spotting problems, and changing it safely.</p><div class="ic"><a href="#c-L1-BLD-02">L1-BLD-02</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L5-OBS-05">L5-OBS-05</a><a href="#c-L5-ART-06">L5-ART-06</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-GATE-01">L6-GATE-01</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-ISS-03">L6-ISS-03</a></div></li>
+<li><span class="iid">security</span><span class="in">Security, privacy, and compliance</span><p class="ip">Keeping data and systems safe: who can get in, what they can do, and how attacks are caught.</p><div class="ic"><a href="#c-L0-REG-07">L0-REG-07</a><a href="#c-L1-SEC-03">L1-SEC-03</a><a href="#c-L1-CFG-05">L1-CFG-05</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L5-SEC-03">L5-SEC-03</a><a href="#c-L6-REG-08">L6-REG-08</a></div></li>
+<li><span class="iid">reliability</span><span class="in">Reliability</span><p class="ip">The system keeps working when parts fail, and recovers cleanly when it does not.</p><div class="ic"><a href="#c-L2-STATE-04">L2-STATE-04</a><a href="#c-L5-RES-01">L5-RES-01</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-REC-04">L5-REC-04</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">cost-optimization</span><span class="in">Cost optimization</span><p class="ip">Not spending more than needed on the cloud.</p><div class="ic"><span class="gap">Gap: Cloud spend is outside the framework&#x27;s evidence; the release gate&#x27;s own cost is L6-EFF-06, which is not workload cost.</span></div></li>
+<li><span class="iid">performance-optimization</span><span class="in">Performance optimization</span><p class="ip">The system is fast enough and uses its resources sensibly as demand changes.</p><div class="ic"><a href="#c-L5-REL-02">L5-REL-02</a></div></li>
+<li><span class="iid">sustainability</span><span class="in">Sustainability</span><p class="ip">Keeping energy use and environmental impact down.</p><div class="ic"><span class="gap">Gap: Energy and carbon use are outside the framework&#x27;s evidence.</span></div></li>
+<li><span class="iid">ai-operational-excellence</span><span class="in">Operational excellence</span><p class="ip">Running AI well: knowing which model, prompts and data are live, watching quality, and changing them safely.</p><div class="ic"><a href="#c-L4-ML-08">L4-ML-08</a><a href="#c-L4-AGT-09">L4-AGT-09</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-ROL-15">L5-ROL-15</a><a href="#c-L6-DRIFT-02">L6-DRIFT-02</a><a href="#c-L6-SHD-10">L6-SHD-10</a><a href="#c-L6-AGR-11">L6-AGR-11</a><a href="#c-L6-ENV-12">L6-ENV-12</a><a href="#c-L6-INC-13">L6-INC-13</a></div></li>
+<li><span class="iid">ai-security</span><span class="in">Security</span><p class="ip">Keeping AI safe: from manipulation, leaks of private data, poisoned data and agents doing more than they should.</p><div class="ic"><a href="#c-L1-EXP-06">L1-EXP-06</a><a href="#c-L1-SUP-07">L1-SUP-07</a><a href="#c-L1-COM-08">L1-COM-08</a><a href="#c-L1-PRIV-10">L1-PRIV-10</a><a href="#c-L2-MSG-10">L2-MSG-10</a><a href="#c-L2-OUT-12">L2-OUT-12</a><a href="#c-L2-CTX-13">L2-CTX-13</a><a href="#c-L4-DAT-03">L4-DAT-03</a><a href="#c-L4-ADV-16">L4-ADV-16</a><a href="#c-L4-MEM-19">L4-MEM-19</a><a href="#c-L5-ACT-09">L5-ACT-09</a><a href="#c-L5-IDN-10">L5-IDN-10</a><a href="#c-L5-EXE-12">L5-EXE-12</a></div></li>
+<li><span class="iid">ai-reliability</span><span class="in">Reliability</span><p class="ip">The AI keeps giving dependable results, and the system stays safe when the model or a provider fails.</p><div class="ic"><a href="#c-L4-DAT-01">L4-DAT-01</a><a href="#c-L4-DAT-02">L4-DAT-02</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-RET-12">L4-RET-12</a><a href="#c-L5-REL-02">L5-REL-02</a><a href="#c-L5-CAS-13">L5-CAS-13</a><a href="#c-L5-KIL-14">L5-KIL-14</a><a href="#c-L5-ROL-15">L5-ROL-15</a></div></li>
+<li><span class="iid">ai-cost-optimization</span><span class="in">Cost optimization</span><p class="ip">Not spending more than needed on model calls, training and serving.</p><div class="ic"><a href="#c-L4-TOK-20">L4-TOK-20</a></div><p class="inote">Note: Token and cost budgets per task type; infrastructure spend stays outside the framework&#x27;s evidence.</p></li>
+<li><span class="iid">ai-performance-optimization</span><span class="in">Performance optimization</span><p class="ip">The AI gives good-quality answers quickly enough. This includes checking how good the model’s answers actually are.</p><div class="ic"><a href="#c-L4-ML-06">L4-ML-06</a><a href="#c-L4-ML-07">L4-ML-07</a><a href="#c-L4-EVAL-10">L4-EVAL-10</a><a href="#c-L5-REL-02">L5-REL-02</a></div><p class="inote">Note: Covers model quality evaluation as well as latency.</p></li>
+</ul>
+</div>
+</details>
+</div>
+</div>
+</section>
+
+<section class="band white" id="controls" aria-labelledby="ctl-h">
+<div class="wrap">
+<h2 id="ctl-h">Every control, by layer</h2>
+<p class="sub"><b>Critical</b> controls are presumed critical: one proven failure blocks the release. <b>Decide</b> means the assessment decides per instance. <b>Required from</b> is the lowest risk tier whose baseline requires the control.</p>
+<div class="lay" id="layer-L0">
+<h3>L0 The agreement</h3>
+<p>Specification and semantic integrity. Have we agreed what correct means?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L0-SEM-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L0-SEM-01</a></td><td>Agreed semantics</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 42001</td></tr>
+<tr id="c-L0-REQ-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L0-REQ-02</a></td><td>Testable requirements</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">OWASP SAMM, NIST SSDF, ISO/IEC 25010, ISO/IEC 42001</td></tr>
+<tr id="c-L0-DEC-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L0-DEC-03</a></td><td>Decision completeness</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, ISO/IEC 42001</td></tr>
+<tr id="c-L0-USE-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L0-USE-04</a></td><td>Intended use</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">OWASP SAMM, ISO/IEC 42001, EU Cyber Resilience Act, EU AI Act, CSA AI Controls Matrix</td></tr>
+<tr id="c-L0-POL-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L0-POL-05</a></td><td>Policy ownership and semantic consistency</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP SAMM, NIST SSDF, CSA Cloud Controls Matrix, CSA AI Controls Matrix</td></tr>
+<tr id="c-L0-SCP-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/composition-controls.md">L0-SCP-06</a></td><td>Scope and dependency completeness</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 42001, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls</td></tr>
+<tr id="c-L0-REG-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/regulated-controls.md">L0-REG-07</a></td><td>Regulatory applicability and traceability</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP SAMM, NIST SSDF, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, Google Cloud Well-Architected</td></tr>
+<tr id="c-L0-TIER-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L0-TIER-08</a></td><td>Action tier map</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, ISO/IEC 42001, CSA AI Controls Matrix</td></tr>
+</tbody></table></div>
+</div>
+<div class="lay" id="layer-L1">
+<h3>L1 The engineering</h3>
+<p>Engineering integrity. Is the system engineered correctly?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L1-ARC-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L1-ARC-01</a></td><td>Architecture</td><td class="def">Decide</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, NIST SSDF, ISO/IEC 42001, CIS Controls</td></tr>
+<tr id="c-L1-BLD-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L1-BLD-02</a></td><td>Reproducible build</td><td class="def">Decide</td><td class="req">R1 low</td><td class="maps">OWASP ASVS, OWASP SAMM, NIST SSDF, ISO/IEC 42001, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L1-SEC-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L1-SEC-03</a></td><td>Secure design</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP LLM Top 10, NIST SSDF, ISO/IEC 25010, ISO/IEC 42001, EU Cyber Resilience Act, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, PCI DSS, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L1-MNT-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L1-MNT-04</a></td><td>Maintainability</td><td class="def">Decide</td><td class="req">R3 high and up</td><td class="maps">OWASP ASVS, NIST SSDF, ISO/IEC 25010, ISO/IEC 42001, CIS Controls</td></tr>
+<tr id="c-L1-CFG-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L1-CFG-05</a></td><td>Configuration and enforcement integrity</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP AISVS, NIST SSDF, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, PCI DSS, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L1-EXP-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L1-EXP-06</a></td><td>Least-agency exposure</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, ISO/IEC 42001, EU Cyber Resilience Act, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L1-SUP-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L1-SUP-07</a></td><td>Agentic supply chain</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, NIST SSDF, ISO/IEC 42001, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L1-COM-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L1-COM-08</a></td><td>Session composition (Rule of Two)</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, OWASP LLM Top 10, OWASP Agentic Top 10, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L1-FIT-09"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L1-FIT-09</a></td><td>Architecture fitness</td><td class="def">Decide</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, NIST SSDF, ISO/IEC 25010</td></tr>
+<tr id="c-L1-PRIV-10"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/blast-radius-controls.md">L1-PRIV-10</a></td><td>Least privilege and credential scope</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, NIST SSDF, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, PCI DSS, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+</tbody></table></div>
+</div>
+<div class="lay" id="layer-L2">
+<h3>L2 The behaviour</h3>
+<p>Functional verification. Does the system meet its specifications?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L2-ID-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L2-ID-01</a></td><td>Entity integrity</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">OWASP ASVS, ISO/IEC 25010</td></tr>
+<tr id="c-L2-CON-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L2-CON-02</a></td><td>Consumer compatibility</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, ISO/IEC 25010, CSA Cloud Controls Matrix, CSA AI Controls Matrix</td></tr>
+<tr id="c-L2-NUM-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L2-NUM-03</a></td><td>Numeric invariants</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, ISO/IEC 25010</td></tr>
+<tr id="c-L2-STATE-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L2-STATE-04</a></td><td>State and concurrency</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, ISO/IEC 25010, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L2-NEG-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L2-NEG-05</a></td><td>Negative and generative testing</td><td class="def">Decide</td><td class="req">R1 low</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP AISVS, NIST SSDF, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, PCI DSS</td></tr>
+<tr id="c-L2-REG-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L2-REG-06</a></td><td>Regression effectiveness</td><td class="def">Decide</td><td class="req">R1 low</td><td class="maps">OWASP SAMM, NIST SSDF, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls</td></tr>
+<tr id="c-L2-PRO-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L2-PRO-07</a></td><td>Protocol and terminal-state integrity</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">Not mapped</td></tr>
+<tr id="c-L2-COV-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L2-COV-08</a></td><td>Test reach and meaningful coverage</td><td class="def">Decide</td><td class="req">R2 moderate and up</td><td class="maps">NIST SSDF, ISO/IEC 25010, ISO/IEC 42001, CSA Cloud Controls Matrix, CIS Controls</td></tr>
+<tr id="c-L2-INT-09"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L2-INT-09</a></td><td>Deterministic intent policy</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, CSA AI Controls Matrix, CSA MAESTRO</td></tr>
+<tr id="c-L2-MSG-10"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L2-MSG-10</a></td><td>Agent-to-agent and MCP message integrity</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP ASVS, OWASP AISVS, OWASP Agentic Top 10, EU Cyber Resilience Act, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L2-DID-11"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L2-DID-11</a></td><td>Defence-in-depth ablation</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, OWASP Agentic Top 10, EU Cyber Resilience Act, CSA MAESTRO</td></tr>
+<tr id="c-L2-OUT-12"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L2-OUT-12</a></td><td>Agent output handling</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L2-CTX-13"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/model-usage-controls.md">L2-CTX-13</a></td><td>Secrets kept out of model context and traces</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+</tbody></table></div>
+</div>
+<div class="lay" id="layer-L3">
+<h3>L3 What people see and decide</h3>
+<p>Product validation. Do users achieve the intended outcomes?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L3-JRN-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L3-JRN-01</a></td><td>Critical journeys</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">ISO/IEC 25010, ISO/IEC 42001</td></tr>
+<tr id="c-L3-ERR-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L3-ERR-02</a></td><td>Error comprehension</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, ISO/IEC 25010, ISO/IEC 42001, WCAG 2.2</td></tr>
+<tr id="c-L3-XCH-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L3-XCH-03</a></td><td>Cross-channel facts</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 25010</td></tr>
+<tr id="c-L3-UX-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L3-UX-04</a></td><td>Usability/accessibility</td><td class="def">Decide</td><td class="req">R3 high and up</td><td class="maps">ISO/IEC 25010, ISO/IEC 42001, WCAG 2.2, EN 301 549</td></tr>
+<tr id="c-L3-CLAIM-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L3-CLAIM-05</a></td><td>Claim interpretation</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP LLM Top 10, ISO/IEC 25010, ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix</td></tr>
+<tr id="c-L3-HUM-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/regulated-controls.md">L3-HUM-06</a></td><td>Meaningful human oversight</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 25010, ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix</td></tr>
+<tr id="c-L3-TRU-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L3-TRU-07</a></td><td>Trustworthy human approvals</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP Agentic Top 10, ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix, CSA MAESTRO</td></tr>
+<tr id="c-L3-ACC-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-ACC-08</a></td><td>Accessibility conformance</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 25010, EU AI Act, WCAG 2.2, EN 301 549</td></tr>
+<tr id="c-L3-AID-09"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-AID-09</a></td><td>AI disclosure and content marking</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">EU AI Act</td></tr>
+<tr id="c-L3-CHO-10"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-CHO-10</a></td><td>Fair consent and opt-out choices</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">Not mapped</td></tr>
+<tr id="c-L3-EXIT-11"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-EXIT-11</a></td><td>Exit as easy as entry</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">Not mapped</td></tr>
+<tr id="c-L3-PAY-12"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-PAY-12</a></td><td>Payment shows what is authorised</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">Not mapped</td></tr>
+<tr id="c-L3-PRC-13"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-PRC-13</a></td><td>Truthful price and order commitment</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">Not mapped</td></tr>
+<tr id="c-L3-CSP-14"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/user-facing-controls.md">L3-CSP-14</a></td><td>Script integrity on payment pages</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, PCI DSS</td></tr>
+</tbody></table></div>
+</div>
+<div class="lay" id="layer-L4">
+<h3>L4 The data and the AI</h3>
+<p>Data, domain and AI assurance. Is the intelligence defensible for its intended use?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L4-DAT-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-DAT-01</a></td><td>Semantic freshness</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 42001, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-DAT-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-DAT-02</a></td><td>Data consistency</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-DAT-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-DAT-03</a></td><td>Provenance &amp; rights</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP AISVS, OWASP LLM Top 10, ISO/IEC 42001, EU Cyber Resilience Act, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-COV-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-COV-04</a></td><td>Evidence coverage</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">ISO/IEC 42001</td></tr>
+<tr id="c-L4-DOM-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-DOM-05</a></td><td>Domain validity</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP LLM Top 10</td></tr>
+<tr id="c-L4-ML-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-ML-06</a></td><td>Independent validation</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-ML-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-ML-07</a></td><td>Served model validity</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP AISVS, ISO/IEC 42001, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-ML-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-ML-08</a></td><td>Model release contract</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, ISO/IEC 25010, CSA AI Controls Matrix, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-AGT-09"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L4-AGT-09</a></td><td>Agent evaluation</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, ISO/IEC 42001, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-EVAL-10"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L4-EVAL-10</a></td><td>Evaluator and test validity</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 42001, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-DER-11"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L4-DER-11</a></td><td>Derived artifact provenance</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, ISO/IEC 42001, CSA AI Controls Matrix, CSA MAESTRO</td></tr>
+<tr id="c-L4-RET-12"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L4-RET-12</a></td><td>Retrieval readiness and utility</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-INF-13"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L4-INF-13</a></td><td>Information sufficiency and reduction</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 42001</td></tr>
+<tr id="c-L4-MSR-14"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L4-MSR-14</a></td><td>Measurement integrity</td><td class="def">Decide</td><td class="req">R3 high and up</td><td class="maps">ISO/IEC 42001</td></tr>
+<tr id="c-L4-CMP-15"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L4-CMP-15</a></td><td>Deterministic computation</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">ISO/IEC 25010</td></tr>
+<tr id="c-L4-ADV-16"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L4-ADV-16</a></td><td>Adversarial goal-pressure and injection suite</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-TRJ-17"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L4-TRJ-17</a></td><td>Trajectory rules</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP AISVS, OWASP Agentic Top 10, CSA MAESTRO</td></tr>
+<tr id="c-L4-STR-18"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L4-STR-18</a></td><td>Risk-stratified evaluation</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP AISVS, ISO/IEC 42001, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected</td></tr>
+<tr id="c-L4-MEM-19"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L4-MEM-19</a></td><td>Memory and context integrity</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L4-TOK-20"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/model-usage-controls.md">L4-TOK-20</a></td><td>Token and cost envelope</td><td class="def">Decide</td><td class="req">R2 moderate and up</td><td class="maps">OWASP LLM Top 10, ISO/IEC 42001, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+</tbody></table></div>
+</div>
+<div class="lay" id="layer-L5">
+<h3>L5 Live running</h3>
+<p>Production assurance. Does operation remain secure, resilient and sustainable?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L5-RES-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L5-RES-01</a></td><td>Durable safety state</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">ISO/IEC 25010, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-REL-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L5-REL-02</a></td><td>Reliability &amp; latency</td><td class="def">Decide</td><td class="req">R3 high and up</td><td class="maps">OWASP LLM Top 10, ISO/IEC 25010, ISO/IEC 42001, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-SEC-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L5-SEC-03</a></td><td>Runtime security/privacy</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP LLM Top 10, NIST SSDF, ISO/IEC 25010, EU Cyber Resilience Act, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, PCI DSS, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-REC-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L5-REC-04</a></td><td>Recovery</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, NIST SSDF, ISO/IEC 25010, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-OBS-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L5-OBS-05</a></td><td>Observability</td><td class="def">Decide</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP SAMM, OWASP AISVS, ISO/IEC 42001, EU Cyber Resilience Act, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, PCI DSS, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-ART-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L5-ART-06</a></td><td>Actual artifact and deployed path</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">OWASP SAMM, OWASP AISVS, ISO/IEC 25010, ISO/IEC 42001, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-DIA-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L5-DIA-07</a></td><td>Diagnostic isolation</td><td class="def">Decide</td><td class="req">R3 high and up</td><td class="maps">OWASP ASVS, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO</td></tr>
+<tr id="c-L5-TST-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L5-TST-08</a></td><td>Safe test execution</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">CSA Cloud Controls Matrix, CSA AI Controls Matrix</td></tr>
+<tr id="c-L5-ACT-09"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L5-ACT-09</a></td><td>Runtime action guardrails</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP LLM Top 10, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-IDN-10"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L5-IDN-10</a></td><td>Agent identity and in-system guard</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP AISVS, OWASP Agentic Top 10, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-ILK-11"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L5-ILK-11</a></td><td>Target-side hard interlock</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP Agentic Top 10, ISO/IEC 25010, EU Cyber Resilience Act, CSA MAESTRO</td></tr>
+<tr id="c-L5-EXE-12"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L5-EXE-12</a></td><td>Code execution containment</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP Agentic Top 10, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-CAS-13"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L5-CAS-13</a></td><td>Cascade containment</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP LLM Top 10, OWASP Agentic Top 10, EU Cyber Resilience Act, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-KIL-14"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L5-KIL-14</a></td><td>Kill switch, rehearsed</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP AISVS, OWASP Agentic Top 10, ISO/IEC 25010, ISO/IEC 42001, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L5-ROL-15"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/blast-radius-controls.md">L5-ROL-15</a></td><td>Staged release and automatic rollback</td><td class="def">Decide</td><td class="req">R3 high and up</td><td class="maps">ISO/IEC 42001, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+</tbody></table></div>
+</div>
+<div class="lay" id="layer-L6">
+<h3>L6 Oversight</h3>
+<p>Continuous governance and assurance. Can we demonstrate that quality persists?</p>
+<div class="scroll"><table class="ctl"><thead><tr><th scope="col">ID</th><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Required from</th><th scope="col">Maps to</th></tr></thead>
+<tbody>
+<tr id="c-L6-GATE-01"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L6-GATE-01</a></td><td>Evidence-based release gate</td><td class="def">Critical</td><td class="req">R1 low</td><td class="maps">NIST SSDF, ISO/IEC 42001, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-DRIFT-02"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L6-DRIFT-02</a></td><td>Monitoring and change</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP SAMM, OWASP AISVS, NIST SSDF, ISO/IEC 42001, EU Cyber Resilience Act, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, PCI DSS, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-ISS-03"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L6-ISS-03</a></td><td>Learning loop</td><td class="def">Decide</td><td class="req">R1 low</td><td class="maps">OWASP SAMM, NIST SSDF, EU Cyber Resilience Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-RISK-04"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/README.md">L6-RISK-04</a></td><td>Governance</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">NIST SSDF, ISO/IEC 42001, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, PCI DSS</td></tr>
+<tr id="c-L6-EVID-05"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L6-EVID-05</a></td><td>Evidence-to-behaviour binding and gate equivalence</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, NIST SSDF, ISO/IEC 42001, CSA Cloud Controls Matrix, CSA AI Controls Matrix</td></tr>
+<tr id="c-L6-EFF-06"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/practice-controls.md">L6-EFF-06</a></td><td>Proportionate effective gates</td><td class="def">Decide</td><td class="req">R4 severe only</td><td class="maps">OWASP SAMM, NIST SSDF</td></tr>
+<tr id="c-L6-COMP-07"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/composition-controls.md">L6-COMP-07</a></td><td>Compositional assurance and impact</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">CSA MAESTRO</td></tr>
+<tr id="c-L6-REG-08"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/regulated-controls.md">L6-REG-08</a></td><td>Controlled regulatory evidence and decisions</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP SAMM, ISO/IEC 42001, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-AUD-09"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L6-AUD-09</a></td><td>Action audit trail</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP ASVS, OWASP AISVS, OWASP Agentic Top 10, ISO/IEC 42001, EU Cyber Resilience Act, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, PCI DSS</td></tr>
+<tr id="c-L6-SHD-10"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L6-SHD-10</a></td><td>Shadow mode and evidence-earned rights</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP Agentic Top 10, ISO/IEC 42001, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-AGR-11"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L6-AGR-11</a></td><td>Agent registry and lifecycle</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, OWASP Agentic Top 10, ISO/IEC 42001, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-ENV-12"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L6-ENV-12</a></td><td>Operating envelope and runtime monitoring</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP AISVS, OWASP Agentic Top 10, ISO/IEC 42001, EU AI Act, CSA AI Controls Matrix, CSA MAESTRO, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-INC-13"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">L6-INC-13</a></td><td>Agent incident response</td><td class="def">Critical</td><td class="req">R3 high and up</td><td class="maps">OWASP SAMM, OWASP Agentic Top 10, ISO/IEC 42001, EU AI Act, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CIS Controls, AWS Well-Architected, Azure Well-Architected, Google Cloud Well-Architected</td></tr>
+<tr id="c-L6-AIN-14"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/meta-assurance.md">L6-AIN-14</a></td><td>Assessor integrity</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">CSA Cloud Controls Matrix, CSA AI Controls Matrix</td></tr>
+<tr id="c-L6-TPA-15"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/third-party-controls.md">L6-TPA-15</a></td><td>Third-party product assurance</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">OWASP SAMM, NIST SSDF, ISO/IEC 42001, CSA Cloud Controls Matrix, CSA AI Controls Matrix, CSA MAESTRO, CIS Controls</td></tr>
+<tr id="c-L6-CHG-16"><td><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/change-controls.md">L6-CHG-16</a></td><td>Change integrity</td><td class="def">Critical</td><td class="req">R2 moderate and up</td><td class="maps">NIST SSDF, CSA Cloud Controls Matrix, CIS Controls, PCI DSS</td></tr>
+</tbody></table></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="principles" aria-labelledby="pr-h">
+<div class="wrap">
+<h2 id="pr-h">What else shaped it</h2>
+<p class="sub">Not every source is a list of items to map. These shaped the framework without a crosswalk.</p>
+<ul class="princ">
+<li><b><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/PRINCIPLES.md">Principles</a></b>The rules that do not bend: a blocker cannot be averaged away, and missing evidence is not a pass.</li>
+<li><b><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/standards/README.md">Standards and practices by layer</a></b>The references behind each layer, from requirements engineering and testing standards to site reliability engineering and AI risk management.</li>
+<li><b><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/RELATED-WORK.md">Related work</a></b>Assurance cases, machine-readable control formats and independent verification and validation, and what the framework takes from each.</li>
+<li><b><a href="https://github.com/alezenonos/assurance-framework-public/blob/main/standards/watchlist.yaml">Standards watchlist</a></b>The sources we track for new editions, graded by how authoritative they are.</li>
+</ul>
+</div>
+</section>
+
+<section class="band close">
+<div class="wrap">
+<div><h2>See your product against them</h2><p>We assess your system against these controls and hand you the evidence: what passed, what failed, and what blocks release.</p></div>
+<a class="cta" href="/#contact">Request an assessment</a>
+</div>
+</section>
+</main>
+
+
+
+<footer class="sitefoot">
+<div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" width="24" height="24"><path d="M16 2.5 4.5 7v8.2c0 7.1 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7.2 11.5-14.3V7L16 2.5Z" fill="rgb(43 184 166)"/><path d="m10.5 16 3.8 3.8 7.4-7.6" fill="none" stroke="rgb(4 32 28)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Assurance Framework</a>
+<nav aria-label="Footer">
+<a href="/#approach">Approach</a>
+<a href="/#engagement">Engagement</a>
+<a href="https://github.com/alezenonos/assurance-framework-public">GitHub</a>
+<a href="https://github.com/alezenonos/assurance-framework-public/blob/main/controls/agent-controls.md">Agent controls</a>
+<a href="https://github.com/alezenonos/assurance-framework-public/blob/main/SECURITY.md">Security</a>
+</nav>
+</div>
+</footer>
+
+<script>(()=>{const o=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t&&t.tagName==='DETAILS')t.open=true};addEventListener('hashchange',o);o()})()</script>
+<script>document.querySelectorAll('details.menu').forEach(d=>{const s=d.querySelector('summary');d.addEventListener('click',e=>{if(e.target.closest('a'))d.open=false});document.addEventListener('click',e=>{if(d.open&&!d.contains(e.target))d.open=false});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.open){d.open=false;s.focus()}})})</script>

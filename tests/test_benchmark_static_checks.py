@@ -123,6 +123,64 @@ def test_a_finding_shared_with_the_base_counts_once_whatever_the_commit():
     assert score._key(a) == score._key(b)
 
 
+SEEDED = {"id": "s", "kind": "seeded", "base": "b",
+          "expect": [{"control": "L1-SEC-03", "adapter": "static-analysis", "path": "a.py",
+                      "line": 20, "defect": "d"}]}
+RAN = [{"adapter": "static-analysis", "ran": True, "statuses": {}}]
+
+
+def _finding(rule: str, line: int, title: str = "t") -> dict:
+    return {"id": rule, "source": "static-analysis", "control": "L1-SEC-03", "title": title,
+            "location": f"a.py:{line}"}
+
+
+def test_an_inherited_warning_alone_is_not_a_catch():
+    # The base already raised it, so it cannot be evidence that the seed was found.
+    old = _finding("old-rule", 19)
+    scored = score.score_case(SEEDED, {"findings": [old], "adapters": RAN}, {"findings": [old]})
+    assert scored["expected"][0]["outcome"] == "missed"
+    assert scored["inherited_from_base"] == 1
+    assert scored["false_positives"] == []
+
+
+def test_a_seed_finding_beside_an_inherited_warning_is_the_catch():
+    old, new = _finding("old-rule", 19), _finding("sqli-rule", 21, "SQL injection")
+    scored = score.score_case(
+        SEEDED, {"findings": [old, new], "adapters": RAN}, {"findings": [old]})
+    assert scored["expected"][0]["outcome"] == "caught"
+    assert scored["expected"][0]["caught_by_finding"] == "SQL injection"
+    assert scored["inherited_from_base"] == 1
+
+
+def test_a_labelled_rule_decides_between_findings_near_the_same_line():
+    case = {**SEEDED, "expect": [{**SEEDED["expect"][0], "rule": "sqli"}]}
+    unrelated = _finding("weak-hash", 20, "Weak hash")
+    scored = score.score_case(case, {"findings": [unrelated], "adapters": RAN}, {"findings": []})
+    assert scored["expected"][0]["outcome"] == "missed"
+    assert len(scored["false_positives"]) == 1  # the unrelated finding is a false alarm
+    right = _finding("SAST-002", 21, "python.sqli.fstring: SQL injection")
+    scored = score.score_case(
+        case, {"findings": [unrelated, right], "adapters": RAN}, {"findings": []})
+    assert scored["expected"][0]["outcome"] == "caught"
+    assert scored["expected"][0]["caught_by_finding"].startswith("python.sqli.fstring")
+    assert scored["expected"][0]["other_candidates"] == 0
+    assert len(scored["false_positives"]) == 1
+
+
+def test_a_rule_label_must_be_a_valid_pattern(tmp_path):
+    shutil.copytree(BENCH / "bases", tmp_path / "bases")
+    (tmp_path / "seeds" / "x").mkdir(parents=True)
+    (tmp_path / "cases.yaml").write_text(
+        "cases:\n  - {id: x, base: py-notes, kind: seeded, expect: "
+        "[{control: L1-SEC-03, rule: '(', path: /}]}\n")
+    with pytest.raises(score.CorpusError, match="rule"):
+        score.load_cases(tmp_path)
+
+
+def test_the_results_name_their_scoring_revision():
+    assert json.loads((BENCH / "results" / "latest.json").read_text())["scoring"] == score.SCORING
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="needs node")
 def test_the_guarded_merge_trap_cannot_change_shared_objects(tmp_path):
     # A trap is labelled safe, so it must be: user JSON naming an inherited property (toString) or

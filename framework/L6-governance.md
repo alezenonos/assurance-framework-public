@@ -34,3 +34,4 @@ The controls of this layer, in the order of the [baseline](../methodology/baseli
 - [L6-INC-13](../controls/agent-controls.md#l6-inc-13-agent-incident-response) Agent incident response
 - [L6-AIN-14](../controls/meta-assurance.md#assessor-integrity-l6-ain-14) Assessor integrity
 - [L6-TPA-15](../controls/third-party-controls.md#third-party-product-assurance-l6-tpa-15) Third-party product assurance
+- [L6-CHG-16](../controls/change-controls.md#change-integrity-l6-chg-16) Change integrity

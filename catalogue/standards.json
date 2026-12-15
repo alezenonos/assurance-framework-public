@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.6.0",
+  "catalogue_version": "0.7.0",
   "generated_by": "scripts/export_catalogue.py",
   "standards": [
     {
@@ -514,7 +514,8 @@
             "L2-COV-08",
             "L5-SEC-03",
             "L6-GATE-01",
-            "L6-ISS-03"
+            "L6-ISS-03",
+            "L6-CHG-16"
           ],
           "note": "The control closest to the framework's purpose."
         },
@@ -807,7 +808,8 @@
             "L2-REG-06",
             "L5-ROL-15",
             "L6-GATE-01",
-            "L6-DRIFT-02"
+            "L6-DRIFT-02",
+            "L6-CHG-16"
           ]
         },
         {
@@ -1474,6 +1476,7 @@
           "group": "II",
           "title": "Address and remediate vulnerabilities without delay, including security updates",
           "controls": [
+            "L1-SEC-03",
             "L6-DRIFT-02",
             "L6-ISS-03"
           ]
@@ -2317,7 +2320,8 @@
           "controls": [
             "L1-SEC-03",
             "L1-MNT-04",
-            "L6-ISS-03"
+            "L6-ISS-03",
+            "L6-CHG-16"
           ]
         },
         {
@@ -2353,6 +2357,7 @@
           "group": "RV",
           "title": "Assess, prioritize and remediate vulnerabilities",
           "controls": [
+            "L1-SEC-03",
             "L6-DRIFT-02",
             "L6-ISS-03"
           ]
@@ -3117,7 +3122,8 @@
           "controls": [
             "L1-SEC-03",
             "L2-NEG-05",
-            "L3-CSP-14"
+            "L3-CSP-14",
+            "L6-CHG-16"
           ]
         },
         {

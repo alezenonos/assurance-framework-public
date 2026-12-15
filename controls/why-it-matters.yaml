@@ -1,0 +1,395 @@
+# Why each control matters, in plain words, for three kinds of product. Our own words; no text of any standard.
+#
+# hobby:     a personal or hobby project (risk tier R1)
+# business:  a product with users or customers (R2)
+# regulated: a product in a regulated industry, such as finance, health or critical services (R3 and R4)
+#
+# Say what can actually happen to that reader if the control is missing, in a sentence or two. Where a control
+# is rarely needed for a hobby project, say so honestly rather than inventing a risk.
+# scripts/render_maps.py checks that every active control has all three, and shows them in controls/by-layer.md;
+# tools that assess against the controls can read this file to explain their findings.
+
+L0-SEM-01:
+  hobby: "When a word like \"balance\" or \"today\" means two things in your code, bugs hide in the gap. A short glossary saves you from yourself later."
+  business: "Teams, customers and AI assistants read the same terms differently, so the product computes one thing and the screen promises another."
+  regulated: "Regulators judge you on what your terms mean. Undefined terms in a critical rule make it impossible to show the rule was met."
+L0-REQ-02:
+  hobby: "If you cannot say what \"working\" looks like, you cannot test it, and an AI assistant will guess."
+  business: "Vague requirements are the most common cause of building the wrong thing; testable ones let you prove a release does what was agreed."
+  regulated: "Every critical requirement must trace to a test that ran and passed. Without that chain there is no evidence to show an auditor."
+L0-DEC-03:
+  hobby: "Rules that miss a case (two rules disagree, data is missing) behave unpredictably exactly when something unusual happens."
+  business: "Gaps in decision rules produce wrong outcomes for real customers at the edges, which are the cases that cause complaints."
+  regulated: "Automated decisions must be complete and explainable, including what happens with missing or conflicting evidence."
+L0-USE-04:
+  hobby: "Writing down who it is for and what it must never be used for keeps the project focused and tells others its limits."
+  business: "Knowing the intended use and its misuse decides what you must test and protect. Without it, risks go unnoticed."
+  regulated: "Intended use is the basis of classification and every obligation (for example under the EU AI Act). It must be written and approved."
+L0-POL-05:
+  hobby: "Rarely needed for a small project; keep your settings and rules in one place so they do not contradict each other."
+  business: "When the same rule lives in several places with different owners, they drift apart and nobody knows which one is right."
+  regulated: "Each rule needs one owner, one source and a recorded approval, or you cannot show which version applied to a decision."
+L0-SCP-06:
+  hobby: "Knowing what your project depends on (services, libraries, data) tells you what can break it."
+  business: "Unknown dependencies and boundaries are where outages and breaches start, because nobody tests what nobody listed."
+  regulated: "The scope of an assessment must be complete and versioned; anything outside it is unassessed risk you still own."
+L0-REG-07:
+  hobby: "Usually not needed, unless the project touches payments, health or personal data, where laws apply even to small projects."
+  business: "Laws such as GDPR apply as soon as you hold customers' personal data; knowing which ones apply avoids fines and rework."
+  regulated: "Each obligation must be identified by a qualified person, with its version and why it applies, and traced to evidence."
+L0-TIER-08:
+  hobby: "If your project uses an AI agent, decide which of its actions need your confirmation before it can do them."
+  business: "Without a written map of which agent actions are risky, an agent can take a costly or irreversible step on its own."
+  regulated: "High-risk automated actions need documented limits and human approval; the action map is the evidence for that."
+L1-ARC-01:
+  hobby: "A clear structure makes the project easier to change and to hand to an AI assistant without it breaking things."
+  business: "An architecture that matches its design keeps security boundaries where you think they are and changes safe."
+  regulated: "An independent review of critical paths and boundaries is expected before release; drift from the design is a finding."
+L1-BLD-02:
+  hobby: "Pinned versions mean the project builds the same way next month and on another machine."
+  business: "Unpinned builds can pull in a broken or malicious library without anyone changing the code."
+  regulated: "You must be able to rebuild exactly what you released, to investigate incidents and prove what ran."
+L1-SEC-03:
+  hobby: "Leaked keys and known holes in libraries are the most common ways small projects get hacked, and both are cheap to check."
+  business: "Secure design, scans and least privilege prevent the breaches that cost customers' trust and trigger notification duties."
+  regulated: "Security by design, vulnerability handling and privacy controls are explicit legal duties (GDPR, DORA, PCI DSS, the EU Cyber Resilience Act)."
+L1-MNT-04:
+  hobby: "Readable code without dead parts is easier for you and your AI assistant to change without breaking it."
+  business: "Complex, duplicated code slows every change and hides bugs, which costs more than keeping it tidy."
+  regulated: "Critical changes must be reviewed; unmaintainable code makes reviews shallow and their evidence weak."
+L1-CFG-05:
+  hobby: "A typo in a setting should stop the app with a clear error, not silently fall back to something unsafe."
+  business: "Unchecked configuration lets a missing or wrong setting switch off a protection in production without anyone noticing."
+  regulated: "You must show each setting is enforced where it claims to be; a silently ignored privacy setting is a compliance failure."
+L1-EXP-06:
+  hobby: "If you give an AI agent tools, give it only the ones it needs; every extra tool is something it can misuse."
+  business: "An agent with more tools or wider data access than its job needs can be tricked into using them against you."
+  regulated: "High-risk agent capabilities must not be reachable at all unless approved; excess exposure fails least-agency controls."
+L1-SUP-07:
+  hobby: "Plugins, models and MCP servers you load run with your rights; only load ones you trust and pin their versions."
+  business: "An unpinned or swapped agent component can steal data or take actions, and you would not see it change."
+  regulated: "Everything the agent loads must be inventoried, pinned and verified; supply-chain integrity is an explicit control."
+L1-COM-08:
+  hobby: "An agent that reads untrusted content, holds secrets and can act outside is easy to hijack; avoid all three in one session."
+  business: "Combining untrusted input, sensitive data and outbound actions in one agent session is the recipe for data theft by prompt injection."
+  regulated: "Session configurations must be recorded and must not combine all three risky properties without documented controls."
+L1-FIT-09:
+  hobby: "A few rules about which parts may depend on which stop the code tangling as it grows."
+  business: "Automated architecture rules catch the change that quietly connects the payment code to everything else."
+  regulated: "Separation between components is often a required control; executable rules prove it holds on every change."
+L1-PRIV-10:
+  hobby: "Give tokens and CI workflows only the rights they need, so one leak does not give away everything."
+  business: "Over-broad credentials turn a small leak into full control of your code, cloud or database."
+  regulated: "Least privilege for every identity, human or machine, is a named control in every regime and a standard audit question."
+L2-ID-01:
+  hobby: "Showing or saving the wrong record because an id was missing or malformed is a confusing bug to chase."
+  business: "Mixing up records shows one customer's data to another, which is a breach as well as a bug."
+  regulated: "Records must be attributable to the right person or account; identity errors corrupt the audit trail."
+L2-CON-02:
+  hobby: "When two parts of your app change separately, check they still understand each other."
+  business: "A changed API response that the app no longer understands breaks features for customers after a routine release."
+  regulated: "Interfaces between systems must be validated, including incompatible versions, so data is never misread."
+L2-NUM-03:
+  hobby: "Rounding and unit mistakes are easy to make and hard to spot by eye; test the numbers that matter."
+  business: "Wrong totals, prices or rates cost money directly and destroy trust fast."
+  regulated: "Figures that affect customers' money or decisions must be independently checked; numeric errors are reportable incidents."
+L2-STATE-04:
+  hobby: "Double clicks, retries and two tabs open at once cause duplicate or lost data; test those cases."
+  business: "Race conditions charge customers twice or lose orders, and only show up under real traffic."
+  regulated: "Operations must be idempotent and consistent under concurrency; duplicates in payments or records are compliance breaches."
+L2-NEG-05:
+  hobby: "Real users type strange things; testing wrong and missing input stops crashes and odd behaviour."
+  business: "Most security holes and crashes come from input nobody tested; fuzzing finds them before attackers do."
+  regulated: "Robustness against malformed and hostile input must be demonstrated at a depth that matches the risk."
+L2-REG-06:
+  hobby: "A test for each bug you fix stops it coming back, which happens more often than you would think."
+  business: "Tests that would catch a bug (not just run the code) are what let you release often without breaking things."
+  regulated: "Fixes need failing-before and passing-after tests, and the test suite's strength must be measured, not assumed."
+L2-PRO-07:
+  hobby: "Rarely needed unless you process payments or long-running jobs; make sure every job ends in a clear final state."
+  business: "Lost, duplicated or out-of-order events leave orders or payments stuck in limbo."
+  regulated: "Every transaction must reach a clear terminal state, even through timeouts and retries, or records cannot be reconciled."
+L2-COV-08:
+  hobby: "Coverage that counts files nobody imports, or tests that are skipped, tells you less than it seems."
+  business: "Tests that run but assert nothing, or skip the risky paths, let bugs through while the numbers look good."
+  regulated: "Coverage must reach the critical paths with meaningful assertions, and thresholds must match the risk."
+L2-INT-09:
+  hobby: "If an agent controls something real, enforce limits in code, not in the prompt; prompts can be talked around."
+  business: "Limits written only in a prompt can be bypassed by prompt injection; code-level checks cannot."
+  regulated: "Risky agent actions must be guarded by deterministic policy code, with evidence that values stay within limits."
+L2-MSG-10:
+  hobby: "If agents or tools talk to each other, check messages are genuine so one cannot be faked."
+  business: "A spoofed or replayed message between agents or MCP servers can trigger actions nobody asked for."
+  regulated: "Machine-to-machine messages must be authenticated and integrity-protected, as for any other interface."
+L2-DID-11:
+  hobby: "Rarely needed for a hobby project; it matters when an agent can do something dangerous."
+  business: "Each safety layer should hold on its own; testing with layers switched off shows whether one bug undoes them all."
+  regulated: "Defence in depth must be demonstrated, not assumed: forbidden actions must fail even when other layers are down."
+L2-OUT-12:
+  hobby: "Text an AI writes can carry links or scripts; render it as plain text so it cannot attack your users."
+  business: "Unescaped model output is a new route for cross-site scripting and data exfiltration through images and links."
+  regulated: "Output from AI systems must be treated as untrusted input to every downstream system."
+L2-CTX-13:
+  hobby: "Never put keys or passwords in a prompt; the model provider stores it and the model may repeat it."
+  business: "Anything in a model's context can leak through answers, logs or the provider's storage."
+  regulated: "Credentials and personal data in prompts or traces breach data-handling and third-party risk controls."
+L3-JRN-01:
+  hobby: "Make sure the main things people come to do actually work from start to finish."
+  business: "A broken journey is lost revenue and support load, usually discovered by customers rather than by you."
+  regulated: "Critical customer journeys must be shown to work on the running product, with outcomes checked independently."
+L3-ERR-02:
+  hobby: "Clear error messages save your users, and you, from guessing what went wrong."
+  business: "Confusing errors drive support calls and abandoned sign-ups, and wrong retry advice makes problems worse."
+  regulated: "Customers must be told accurately what happened and what to do, especially when money or eligibility is at stake."
+L3-XCH-03:
+  hobby: "If the same fact shows in several places, make sure they agree."
+  business: "When the app, the email and the API show different numbers, customers stop trusting all of them."
+  regulated: "Facts must be consistent across channels, with source and date, or disclosures become misleading."
+L3-UX-04:
+  hobby: "Watch one person try your app; you will learn more than from any test."
+  business: "People who cannot complete a task leave; usability testing finds the blockers before launch."
+  regulated: "Products must be usable by the people they serve, including with assistive technology, and that must be observed."
+L3-CLAIM-05:
+  hobby: "Make it clear what is a fact, an estimate or a guess, so nobody relies on the wrong thing."
+  business: "Users who mistake an estimate for a fact make bad decisions and blame you for them."
+  regulated: "Misleading claims about certainty, limits or approvals breach consumer-protection and financial-promotion rules."
+L3-HUM-06:
+  hobby: "Rarely needed for a hobby project; it matters when a system makes decisions about people."
+  business: "People overseeing an automated system must notice when it is wrong and be able to step in quickly."
+  regulated: "Meaningful human oversight of high-risk AI is a legal duty (EU AI Act); a rubber stamp does not count."
+L3-TRU-07:
+  hobby: "If an agent asks you to approve something, the approval should show what will really happen, not just its summary."
+  business: "Approval screens that show only the agent's own summary can be manipulated into approving the wrong thing."
+  regulated: "Human approvals of automated actions must be informed and traceable, or they do not provide the required oversight."
+L3-ACC-08:
+  hobby: "Basic accessibility (labels, contrast, keyboard use) makes your project usable by more people for little effort."
+  business: "Inaccessible products shut out customers and increasingly break the law (for example the European Accessibility Act)."
+  regulated: "Accessibility laws for regulated services require WCAG AA conformance on critical journeys (version 2.1 in most laws today, increasingly 2.2)."
+L3-AID-09:
+  hobby: "Tell people when they are talking to an AI; it is honest and increasingly expected."
+  business: "Undisclosed AI erodes trust when discovered, and disclosure is becoming a legal duty."
+  regulated: "The EU AI Act requires telling people they are interacting with AI and marking generated content."
+L3-CHO-10:
+  hobby: "If your site uses trackers, ask before setting them and make saying no as easy as saying yes."
+  business: "Cookie banners that nudge or ignore a \"no\" lead to fines and complaints under GDPR and ePrivacy rules."
+  regulated: "Consent must be free, informed and as easy to refuse as to give; regulators actively enforce this."
+L3-EXIT-11:
+  hobby: "Let people delete their account or cancel as easily as they signed up."
+  business: "Hard-to-cancel subscriptions draw complaints, chargebacks and regulator attention."
+  regulated: "Consumer law requires cancelling to be as easy as signing up, with specific wording in some countries."
+L3-PAY-12:
+  hobby: "Rarely needed unless you take payments; if you do, show the exact amount and payee before confirming."
+  business: "Showing a different amount or payee than the one authorised leads to disputes and lost trust."
+  regulated: "Payment rules (such as PSD2 strong customer authentication) require the exact amount and payee on the confirmation."
+L3-PRC-13:
+  hobby: "If you sell anything, show the full price up front."
+  business: "Fees that appear late in checkout drive abandoned carts and complaints."
+  regulated: "Drip pricing and hidden fees breach consumer-protection law in many countries."
+L3-CSP-14:
+  hobby: "Rarely needed unless you take card payments on your own pages."
+  business: "A tampered script on a payment page can skim every card entered (as in large card-skimming attacks)."
+  regulated: "PCI DSS v4 requires you to control and monitor every script on payment pages."
+L4-DAT-01:
+  hobby: "Know which version and date of data your app is using, so stale data does not look current."
+  business: "Stale or mismatched data quietly gives customers wrong answers."
+  regulated: "Data used in decisions must have a clear effective date and version, checked at every boundary."
+L4-DAT-02:
+  hobby: "Check imported data for duplicates and gaps before you rely on it."
+  business: "Inconsistent data produces wrong reports and decisions that are expensive to unwind."
+  regulated: "Data must be reconciled and invalid data quarantined; data quality is a supervised obligation in finance and health."
+L4-DAT-03:
+  hobby: "Know where your data came from and whether you are allowed to use it."
+  business: "Using data without the right permissions or retention rules risks fines and forced deletion."
+  regulated: "Lineage, permissions and retention of data must be traceable for every record (GDPR, sector rules)."
+L4-COV-04:
+  hobby: "Do not claim more than your data shows; a sample of ten is not the whole world."
+  business: "Claims based on partial data mislead customers and decision makers."
+  regulated: "Evidence must cover the population and period a claim is about; gaps must show as unknown, never as fine."
+L4-DOM-05:
+  hobby: "Check your app's rules against how things really work in that field."
+  business: "Rules that domain experts would reject produce answers customers know are wrong."
+  regulated: "Domain rules must be approved by qualified experts and kept intact across channels."
+L4-ML-06:
+  hobby: "If you train a model, keep a test set you never tune on, or your accuracy number is fiction."
+  business: "Leaky evaluation makes a model look better than it is, and it fails on real customers."
+  regulated: "Model validation must be independent of development, with leakage checks and reported sample sizes."
+L4-ML-07:
+  hobby: "Compare your model with a simple baseline; sometimes the simple one wins."
+  business: "A model that is biased or poorly calibrated for some customers causes complaints and churn."
+  regulated: "Served models must meet preregistered targets for accuracy, bias and calibration across subgroups (model risk rules)."
+L4-ML-08:
+  hobby: "Check the app handles everything the model can return, including empty and odd values."
+  business: "A new model version that returns a slightly different shape can break the product silently."
+  regulated: "Model releases must be validated against their consumers before deployment, like any other interface."
+L4-AGT-09:
+  hobby: "Test your agent on real tasks, including ones where it should say it does not know."
+  business: "Agents that act confidently on the wrong path cost money and trust; evaluate them before release."
+  regulated: "Agent behaviour must meet documented thresholds on independent tasks, including abstention and tool failures."
+L4-EVAL-10:
+  hobby: "Make sure your tests can fail; a test that always passes proves nothing."
+  business: "Evaluators that cannot detect a known defect give false confidence on every release."
+  regulated: "The tests and scorers themselves must be shown to work on known good and known bad cases."
+L4-DER-11:
+  hobby: "When you build an index or cache from data, rebuild it when the data changes."
+  business: "Stale indexes, features or caches serve outdated answers long after the source was fixed."
+  regulated: "Derived artefacts must be traceable to the exact source and code that made them."
+L4-RET-12:
+  hobby: "Make sure \"no results\" really means none, not that the search index is empty or broken."
+  business: "Silent retrieval failures make AI assistants answer from nothing and sound confident doing it."
+  regulated: "Retrieval must distinguish no match from failure, with partial or stale state visible."
+L4-INF-13:
+  hobby: "Summaries and page limits can drop the one row that mattered; check them against the full data."
+  business: "Answers built from truncated or over-summarised data are wrong in ways users cannot see."
+  regulated: "Reduction and summarisation must be shown to preserve the information decisions depend on."
+L4-MSR-14:
+  hobby: "Decide what you will measure before you look at the results."
+  business: "Measurements chosen after the fact make features look better than they are."
+  regulated: "Evaluations must be predefined, repeated and keep negative results, or they are not evidence."
+L4-CMP-15:
+  hobby: "Let code, not an AI model, do exact sums, dates and counts."
+  business: "Language models make arithmetic and counting mistakes that look plausible to customers."
+  regulated: "Figures must be computed by verified code from complete inputs, never estimated by a model."
+L4-ADV-16:
+  hobby: "Try to trick your own agent with injected instructions before someone else does."
+  business: "Prompt injection is the most common attack on AI features; test it with a real adversarial suite."
+  regulated: "Agents must be tested against goal pressure and injection on every channel, with forbidden outcomes at zero."
+L4-TRJ-17:
+  hobby: "Check how your agent got to an answer, not just the answer."
+  business: "A right outcome reached by skipping a required step still breaks your rules and may not repeat."
+  regulated: "Agent trajectories must follow required order and invariants; outcome-only testing is not enough."
+L4-STR-18:
+  hobby: "Test the risky cases separately; an average score hides them."
+  business: "A good average can hide a group of cases where the system fails badly."
+  regulated: "Evaluation must be stratified by risk, with zero forbidden actions in high-impact groups."
+L4-MEM-19:
+  hobby: "If your agent remembers things, make sure what it remembers cannot become instructions."
+  business: "Poisoned memory carries an attack from one conversation into every later one."
+  regulated: "Agent memory must be scoped, scanned and controlled like any other store of instructions and data."
+L4-TOK-20:
+  hobby: "Set a spending cap on AI calls so a loop cannot run up a big bill overnight."
+  business: "Without token and cost budgets, one runaway task or abuse can cost more than the feature earns."
+  regulated: "Cost and resource limits are part of operational resilience; uncontrolled spend is an operational risk."
+L5-RES-01:
+  hobby: "If something must stay off for safety, make sure a restart does not turn it back on."
+  business: "Safety switches that reset on restart re-enable the very thing you stopped."
+  regulated: "Safety state must survive faults and restarts, and only an authorised person may reset it."
+L5-REL-02:
+  hobby: "Know roughly how your app behaves under load, and make retries back off."
+  business: "Slow or failing service under load is lost revenue, and uncontrolled retries turn a blip into an outage."
+  regulated: "Reliability within agreed service levels is a supervised requirement for critical services (DORA, NIS2)."
+L5-SEC-03:
+  hobby: "Check the live site does not expose admin pages, files or data it should not."
+  business: "The running product, not just the code, must keep access controls; misconfiguration is a top cause of breaches."
+  regulated: "Authorised security testing of the live system is expected before and after release."
+L5-REC-04:
+  hobby: "Make backups and try restoring one once; a backup you never restored may not work."
+  business: "Untested restores and rollbacks turn an incident into a long outage with lost data."
+  regulated: "Recovery and rollback must be tested against agreed targets, including reversing automated actions (DORA)."
+L5-OBS-05:
+  hobby: "Basic logs and an alert when the site is down let you fix things before users tell you."
+  business: "Without working monitoring, incidents run for hours before anyone notices."
+  regulated: "Monitoring must reach a named owner with a runbook, and missing telemetry must itself raise an alert."
+L5-ART-06:
+  hobby: "Test the thing you actually deploy, not just your local copy."
+  business: "Releases that differ from what was tested break in production in ways tests never saw."
+  regulated: "Evidence must come from the exact build and deployment path that reached customers."
+L5-DIA-07:
+  hobby: "Make sure an optional add-on like analytics cannot take your app down when it fails."
+  business: "A failing tracing or reporting service should never stop the main product."
+  regulated: "Failures in diagnostic systems must leave the service safe and the evidence clearly marked incomplete."
+L5-TST-08:
+  hobby: "Make sure tests cannot send real emails, payments or API calls by accident."
+  business: "Tests that hit real systems send customers messages, spend money or corrupt data."
+  regulated: "Tests must be contained, and live tests scoped and approved, so testing never harms customers."
+L5-ACT-09:
+  hobby: "List what your automation can do and block the dangerous parts in code."
+  business: "Agents and automations need guardrails in code for every action, or one mistake can be costly."
+  regulated: "Every automated action must be classified, least-privileged and checked by typed policy code at run time."
+L5-IDN-10:
+  hobby: "Give your agent its own credentials, not yours."
+  business: "An agent using a person's or a shared credential can do anything that person can, and logs cannot tell them apart."
+  regulated: "Agents need their own identities with rights no wider than the requester's, for accountability."
+L5-ILK-11:
+  hobby: "Rarely needed for a hobby project; it matters when an agent can cause real-world harm."
+  business: "A hard limit inside the target system stops a dangerous action even if every agent-side check fails."
+  regulated: "The most severe hazards need an interlock in the target system itself, independent of the agent."
+L5-EXE-12:
+  hobby: "Run code an AI writes in a sandbox, never directly on your machine."
+  business: "Generated or untrusted code with access to your network and credentials is a breach waiting to happen."
+  regulated: "Code execution must be contained with no standing credentials or network reach beyond what is approved."
+L5-CAS-13:
+  hobby: "Put limits on loops and retries so one failure cannot snowball."
+  business: "Without caps and circuit breakers, one fault cascades into a wide outage."
+  regulated: "Faults must be contained within agreed limits; cascading failures are an operational-resilience concern."
+L5-KIL-14:
+  hobby: "Know how to switch your agent or automation off quickly, and try it once."
+  business: "A stop button nobody has rehearsed is slow or broken on the day you need it."
+  regulated: "A rehearsed kill switch with agreed stop times is expected for automated and AI systems."
+L5-ROL-15:
+  hobby: "Rarely needed for a hobby project; release to yourself first."
+  business: "Staged rollouts with automatic rollback limit how many customers a bad release reaches."
+  regulated: "Consequential releases should reach users in stages with written limits and automatic rollback."
+L6-GATE-01:
+  hobby: "Decide before you release what must be true, so you do not ship on a hunch."
+  business: "An evidence-based release gate stops untested changes reaching customers on a busy day."
+  regulated: "Release decisions must follow written rules with fresh evidence, made by an accountable person."
+L6-DRIFT-02:
+  hobby: "Notice when an API, model or library you rely on changes under you."
+  business: "Undetected changes in providers and models quietly change your product's behaviour."
+  regulated: "Changes in sources, models and services must be detected, triaged and drilled."
+L6-ISS-03:
+  hobby: "When a bug escapes, add a test or check so that kind of bug cannot escape again."
+  business: "Learning from escaped defects is how quality improves instead of repeating the same incidents."
+  regulated: "Escaped defects must be traced to missing controls and fixed with verified, permanent changes."
+L6-RISK-04:
+  hobby: "Rarely needed for a hobby project beyond knowing who decides."
+  business: "Clear ownership and recorded exceptions stop risks from falling between teams."
+  regulated: "Ownership, exceptions with expiry dates and independent review must be recorded for every release."
+L6-EVID-05:
+  hobby: "Keep the results of your checks with the version they checked."
+  business: "Evidence that cannot be tied to the exact code that shipped proves nothing after an incident."
+  regulated: "The evidence manifest must name exactly what ran, so the release decision is bound to what was tested."
+L6-EFF-06:
+  hobby: "Keep only the checks that catch real problems; slow, useless ones get skipped."
+  business: "Gates that cost a lot and catch nothing slow delivery and teach people to bypass them."
+  regulated: "Gates must be proportionate to risk and their effectiveness measured, not assumed."
+L6-COMP-07:
+  hobby: "When parts of your project depend on each other, check the assumptions between them."
+  business: "Each part can pass its own tests while the whole product still fails at the joins."
+  regulated: "Claims about the whole system must point to evidence at every level, including the joins between units."
+L6-REG-08:
+  hobby: "Usually not needed for a hobby project."
+  business: "Keeping a trail from legal obligations to evidence makes questions from customers and partners easy to answer."
+  regulated: "Each mandatory obligation must trace through versioned evidence to an accountable, independently reviewed decision."
+L6-AUD-09:
+  hobby: "Keep a simple log of what your automation did and why."
+  business: "Without an audit trail you cannot investigate incidents or answer a customer who asks what happened."
+  regulated: "Every automated action must be traceable to its request and identity; audit trails are a legal requirement."
+L6-SHD-10:
+  hobby: "Let a new agent suggest actions for a while before you let it act."
+  business: "Running an agent in shadow mode first shows how it behaves before it can do harm."
+  regulated: "Write rights should be earned through recorded shadow evidence reviewed by a responsible person."
+L6-AGR-11:
+  hobby: "Keep a list of the agents and bots you run and what they can access."
+  business: "Unregistered agents with credentials are invisible risk that nobody owns."
+  regulated: "Every agent must be registered with a sponsor, scope and lifecycle; unregistered agents must get no credentials."
+L6-ENV-12:
+  hobby: "Know the conditions your system was tested in, and watch for when it leaves them."
+  business: "A system used outside the conditions it was tested for fails in ways nobody predicted."
+  regulated: "The operating envelope must be documented and monitored at run time, with alerts when it is breached."
+L6-INC-13:
+  hobby: "Decide in advance what you will do if your agent misbehaves."
+  business: "Without a plan, an AI incident turns into confusion, slow response and bigger damage."
+  regulated: "Incident plans with owners, classification and notification routes are required and must be drilled."
+L6-AIN-14:
+  hobby: "Do not let the code you are checking tell the checker what to conclude."
+  business: "An assessment that the assessed party can steer is worthless to the customers relying on it."
+  regulated: "Assessor independence is a basic requirement; anything the assessed party supplies is evidence, never instruction."
+L6-TPA-15:
+  hobby: "Know which outside services your project relies on and what you checked about them."
+  business: "A supplier's product you never assessed becomes your incident when it fails."
+  regulated: "Third-party products must be assessed against a pinned version, with results tied to what you actually use (DORA third-party rules)."
+L6-CHG-16:
+  hobby: "Make changes through pull requests, even on your own, so you can see what changed and why."
+  business: "Changes that bypass review are how mistakes and malicious code reach production."
+  regulated: "Every change reaching the release branch must go through approved, reviewed and traceable paths."

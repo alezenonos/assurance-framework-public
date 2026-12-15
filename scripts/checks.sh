@@ -13,7 +13,9 @@
 #            appendix Tables A and E, Table A against the controls' Sources, the glossary's control
 #            families and layers, and retired IDs; then scripts/export_catalogue.py --check, that
 #            catalogue/controls.json and catalogue/standards.json match the documents, the
-#            crosswalks and their schemas
+#            crosswalks and their schemas; then scripts/render_maps.py --check, that
+#            controls/by-layer.md, standards/coverage.md and site/frameworks-map.html match
+#            the catalogue
 #   extra    each checks.d/*.sh, in name order, where that folder exists. A checkout without it
 #            has no extra checks, and the group says so.
 #
@@ -37,6 +39,7 @@ quality() {
 docs() {
   python3 scripts/check_docs.py
   python3 scripts/export_catalogue.py --check
+  python3 scripts/render_maps.py --check
 }
 
 extra() {

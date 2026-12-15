@@ -1,6 +1,6 @@
 # Control catalogue
 
-**In short:** every universal control, with what it checks and what counts as a pass. Agent controls have [their own catalogue](agent-controls.md); domain controls live in [profiles](../profiles/README.md).
+**In short:** every universal control, with what it checks and what counts as a pass. Agent controls have [their own catalogue](agent-controls.md); domain controls live in [profiles](../profiles/README.md). [Controls by layer](by-layer.md) lists all of them under their layer, with the frameworks each maps to.
 
 > [!NOTE]
 > Proposed controls. A control is not implemented or passed because it appears here.
@@ -15,7 +15,7 @@ Each row is a proposed control with an ID, minimum assessment and pass condition
 | L0-USE-04 | Intended use | Users, outcomes, exclusions and misuse risks approved | C |
 | L1-ARC-01 | Architecture | Passes when an independent reviewer has traced every critical path and boundary in the actual code and the architecture decision records (ADRs) agree with it; no critical path is left unexplained; and every quality the architecture claims (for example scalability, modifiability or availability) has a concrete scenario with evidence that it holds | D |
 | L1-BLD-02 | Reproducible build | Pinned dependencies, clean build, supported runtimes | D |
-| L1-SEC-03 | Secure design | Threat model, dependency/secrets scans, least privilege and privacy controls verified | C |
+| L1-SEC-03 | Secure design | Threat model, dependency/secrets scans, least privilege and privacy controls verified. From R2, each known vulnerability or security finding (a scanner alert, a security issue, a finding filed by the assessment) is fixed within the tier's deadline or carries an unexpired exception from its owner: unless the owner sets shorter, a critical one within 90 days at R2 and 30 days at R3 and R4, a high one within 180 days at R2 and 90 days at R3 and R4, counted from when it became known | C |
 | L1-MNT-04 | Maintainability | Critical changes reviewed for complexity, dead code, duplication, docs/tests | D |
 | L1-FIT-09 | Architecture fitness | Passes when the architecture's structural rules (which modules and layers may depend on which, no dependency cycles among critical modules, unit boundaries respected) are executable checks that run on every change and pass on the release revision, and agreed thresholds for coupling, complexity and duplication hold for critical modules; each breach is a recorded finding, and a rule is relaxed only by an approved ADR | D |
 | L2-ID-01 | Entity integrity | Wrong/missing IDs rejected before display, cache or persistence; canonical valid ID accepted | C |
@@ -75,6 +75,8 @@ For each control you select, record: whether it applies (and why not, if not), i
 [Blast radius controls](blast-radius-controls.md) limit how far a fault spreads: least privilege and credential scope, and staged release with automatic rollback.
 
 [Model usage controls](model-usage-controls.md) apply to any product that sends requests to an AI model: secrets kept out of the model's context and traces, and a token and cost envelope measured as cost per successful task on a task suite.
+
+[Change controls](change-controls.md) check how changes reached the release branch: through a pull request, with required checks passing on the merged commit, and approved by someone other than the author.
 
 [Third-party product controls](third-party-controls.md) apply when assessing a product someone else built: what was assessed is pinned, suppliers' documents never count as evidence, every blind spot is named and a critical one blocks, the exit export is exercised, and active tests on a supplier-hosted instance need a recorded authorization.
 

@@ -6,7 +6,7 @@
 
 [![CI](https://github.com/alezenonos/assurance-framework-public/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/alezenonos/assurance-framework-public/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Falezenonos%2Fassurance-framework-public%2Fbadges%2Fcoverage.json)](CONTRIBUTING.md#how-ci-checks-a-change)
-[![Status: v0.4 draft](https://img.shields.io/badge/status-v0.4%20draft-orange)](ROADMAP.md)
+[![Draft version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Falezenonos%2Fassurance-framework-public%2Fmain%2Fcatalogue%2Fcontrols.json&query=%24.catalogue_version&label=draft&color=orange)](STATUS.md)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](LICENSE-docs)
 [![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
 [![Website](https://img.shields.io/badge/website-live-2bb8a6)](https://codeassurance.dev)
@@ -32,7 +32,7 @@ The Assurance Framework is an open method for deciding whether software is fit t
 - **in security** and need to show what an AI agent can never do, not only what it usually does;
 - **a leader or risk owner** who signs off releases and wants one answer: can we ship, and on what conditions?
 
-*v0.4 draft: the controls are proposed, not a certification, and no assessment runner is published yet ([status](#status)).*
+*A draft: the controls are proposed, not a certification, and no assessment runner is published here. [What is shown, and what is only planned](STATUS.md) says which claims you can check yourself.*
 
 ## Try it in five minutes
 
@@ -109,6 +109,8 @@ Then the framework tests that the gates hold: each one switched off in turn, eve
 
 The layers are lenses on the same product, not a sequential waterfall or a certification ladder. Apply the applicable controls from every layer according to risk. **Meta-assurance** runs across all seven: it challenges the tests, the evaluators and the evidence themselves. Domain-specific controls belong in [profiles](profiles/README.md), not in the universal core. See the [seven-layer specification](framework/README.md).
 
+**Which controls sit in which layer, and what they map to:** [controls by layer](controls/by-layer.md) lists every control under its layer with the frameworks it maps to, and [frameworks we mapped](standards/coverage.md) shows each framework, standard and law we mapped (OWASP, NIST SSDF, ISO/IEC 25010 and 42001, the EU Cyber Resilience Act and AI Act, WCAG, PCI DSS, the Cloud Security Alliance matrices, the CIS Controls and the cloud well-architected frameworks) item by item, gaps included.
+
 ## Principles that do not bend
 
 - **A blocker cannot be averaged away.** One proven critical defect blocks a release, however good the rest of the scorecard looks.
@@ -142,12 +144,24 @@ The [first-assessment walkthrough](handbook/first-assessment.md) follows all eig
 | Area | Documents |
 |---|---|
 | Foundations | [Principles](PRINCIPLES.md) · [Seven-layer framework](framework/README.md) · [Assurance case architecture](ASSURANCE-CASE.md) · [Glossary](GLOSSARY.md) |
-| Controls | [Control catalogue](controls/README.md) · [Agent controls](controls/agent-controls.md) · [Control map](playbook/control-map.md) |
+| Controls | [Control catalogue](controls/README.md) · [Controls by layer](controls/by-layer.md) · [Agent controls](controls/agent-controls.md) · [Control map](playbook/control-map.md) |
 | Method | [Assessment and release methodology](methodology/README.md) · [Decision policy](methodology/decision-policy.md) · [Baselines](methodology/baselines.md) · [Compositional assurance](methodology/compositional-assurance.md) · [Agent QA Protocol](methodology/agent-qa.md) |
 | Practice | [Technical playbook](playbook/README.md) · [Profiles](profiles/README.md) · [Templates](templates/README.md) · [Worked examples](examples/smart-home-oven/README.md) |
 | Tooling | [Static-checks benchmark](benchmarks/static-checks/README.md) · [Schemas](schemas/README.md) · [Harness scaffold](harness/README.md) · [Illustrative system manifest](profiles/system-manifest.example.yaml) |
-| Context | [Standards and practices](standards/README.md) · [Related work](RELATED-WORK.md) · [Research agenda](RESEARCH-AGENDA.md) · [Roadmap](ROADMAP.md) |
+| Context | [What is shown, and what is planned](STATUS.md) · [Frameworks we mapped](standards/coverage.md) · [Standards and practices](standards/README.md) · [Related work](RELATED-WORK.md) · [Research agenda](RESEARCH-AGENDA.md) · [Roadmap](ROADMAP.md) |
 | For agents and auditors | [AGENTS.md](AGENTS.md) |
+
+## What you can get today
+
+The framework is the method. Using it does not depend on buying anything from us.
+
+| You want… | What there is | How |
+|---|---|---|
+| **To apply the method yourself** | Every document, control, template and example here, free under [open licences](#licence-and-security) | Start with [your first assessment](handbook/first-assessment.md) and [adoption](methodology/adoption.md) |
+| **Us to assess a product** | An assessment scoped to its risk: we plan from the controls, gather evidence from the code and the running product, and end with a release recommendation, its evidence and the risk that remains. A pilot on one product is the usual start | [Request an assessment](https://codeassurance.dev/#contact) |
+| **The checks in your own pipeline** | Tooling that runs the method: a release gate, adapters for the test tools you already use, and reports your engineers can act on. It runs from the command line, in a container, in CI or from an AI coding assistant, on your own infrastructure, so your code stays with you. Early access: not published here | [Join early access](https://codeassurance.dev/#platform) |
+
+How each claim is backed, and which ones you can check yourself, is in [STATUS.md](STATUS.md).
 
 ## Scope and positioning
 
@@ -169,7 +183,7 @@ The [first-assessment walkthrough](handbook/first-assessment.md) follows all eig
 ## Status
 
 > [!NOTE]
-> **v0.4 draft.** Published here: the method, 80+ controls with testable pass conditions, a machine-readable [catalogue](catalogue/controls.json) with its [JSON Schema](schemas/catalogue.schema.json), worked examples, templates and a scored benchmark. Not published yet: an assessment runner (see the [roadmap](ROADMAP.md)). The controls are proposed, not a certification, and adopting the documents is not the same as achieving assurance.
+> **Draft (0.x); version in the [catalogue](catalogue/controls.json) and the [changelog](CHANGELOG.md).** Published here: the method, 90+ controls with testable pass conditions, a machine-readable [catalogue](catalogue/controls.json) with its [JSON Schema](schemas/catalogue.schema.json), worked examples, templates and a scored benchmark. Not published yet: an assessment runner (see the [roadmap](ROADMAP.md)). The controls are proposed, not a certification, and adopting the documents is not the same as achieving assurance. [STATUS.md](STATUS.md) lists each claim with its evidence: checkable, written, planned or not offered.
 
 ## Contributing
 

@@ -1,6 +1,6 @@
 # Standards crosswalks
 
-**In short:** one file per external standard, listing its items and the framework controls that produce evidence for each. `scripts/export_catalogue.py` adds each control's items to its `mappings` in `catalogue/controls.json` and writes the crosswalks to `catalogue/standards.json` ([schema](../../schemas/standards.schema.json)), so tools can report coverage by standard.
+**In short:** one file per external standard, listing its items and the framework controls that produce evidence for each. `scripts/export_catalogue.py` adds each control's items to its `mappings` in `catalogue/controls.json` and writes the crosswalks to `catalogue/standards.json` ([schema](../../schemas/standards.schema.json)), so tools can report coverage by standard. For people, `scripts/render_maps.py` turns the same data into [frameworks we mapped](../../standards/coverage.md) and [controls by layer](../../controls/by-layer.md); the plain words for each framework are in [standards/plain-words.yaml](../../standards/plain-words.yaml), and every new crosswalk needs an entry there, with each of its items in plain words. The same script writes the website page [frameworks-map.html](../../site/frameworks-map.html).
 
 > [!NOTE]
 > The mappings are ours and are not endorsed by the standards' authors. A mapped control produces evidence relevant to an item; it does not mean the item is met, and no file here is a compliance or conformance claim. An item with no controls is a known gap, listed on purpose.

@@ -1,6 +1,6 @@
 {
   "format_version": 1,
-  "catalogue_version": "0.6.0",
+  "catalogue_version": "0.7.0",
   "generated_by": "scripts/export_catalogue.py",
   "tiers": [
     "R1",
@@ -426,10 +426,33 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "Threat model, dependency/secrets scans, least privilege and privacy controls verified",
-      "version": 1,
+      "pass_condition": "Threat model, dependency/secrets scans, least privilege and privacy controls verified. From R2, each known vulnerability or security finding (a scanner alert, a security issue, a finding filed by the assessment) is fixed within the tier's deadline or carries an unexpired exception from its owner: unless the owner sets shorter, a critical one within 90 days at R2 and 30 days at R3 and R4, a high one within 180 days at R2 and 90 days at R3 and R4, counted from when it became known",
+      "version": 2,
       "status": "active",
-      "sources": [],
+      "changed_in": "0.7.0",
+      "sources": [
+        {
+          "title": "Owner decision on GitHub history and coding-agent audit checks",
+          "edition": "2026-12-13",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.7.0"
+        },
+        {
+          "title": "Payment Card Industry Data Security Standard",
+          "edition": "v4.0.1 (June 2024)",
+          "grade": "standard",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "locator": "6.3.3 critical vulnerabilities patched within one month"
+        },
+        {
+          "title": "Regulation (EU) 2024/2847 (Cyber Resilience Act)",
+          "edition": "2024",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg/2024/2847/oj",
+          "locator": "Annex I Part II(2)"
+        }
+      ],
       "mappings": {
         "aws-well-architected": [
           "security"
@@ -465,6 +488,7 @@
           "I.2.g",
           "I.2.j",
           "II.1",
+          "II.2",
           "II.3"
         ],
         "google-cloud-well-architected": [
@@ -481,7 +505,8 @@
           "PW.4",
           "PW.5",
           "PW.7",
-          "RV.1"
+          "RV.1",
+          "RV.2"
         ],
         "owasp-asvs-5.0": [
           "V8",
@@ -4158,11 +4183,27 @@
         "R3": "REQUIRED",
         "R4": "REQUIRED"
       },
-      "pass_condition": "The assessment holds up against the party being assessed. Everything that party supplies (code, comments, documents, knowledge files, the system manifest, scanner configuration, test output, pages of the running product) is untrusted input to every assessor; an AI assessor receives it marked as data, text in it addressed to assessors is reported as a finding, and an AI assessor's result never passes a control on its own. The assessed party's own scanner suppressions are not applied without review, and each one is reported. Changes to the risk tier, criticality, NOT_APPLICABLE, exclusions or selected checks made after results are known are reported as such and treated as regressions. Sign-offs, triage verdicts and accepted baselines come from someone other than the author of the assessed change, and a change cannot accept its own findings; at R3 and R4 the signer's identity is verified. Evidence is sealed by the assessment process, never by the assessed party, and at R3 and R4 release evidence is signed. A hostile test project (known evasions: suppressions, injected instructions, links to host files, forged merges, edited evidence) runs against the assessment tooling and none of them changes its verdict. A conformance statement names the tier, scope, framework and tool versions, status counts with their denominators, who assessed and how independent they were; PARTIAL, NOT_ASSESSED, BLOCKED and EXPIRED are never presented as passed.",
-      "version": 1,
+      "pass_condition": "The assessment holds up against the party being assessed. Everything that party supplies (code, comments, documents, knowledge files, the system manifest, scanner configuration, test output, pages of the running product) is untrusted input to every assessor; an AI assessor receives it marked as data, text in it addressed to assessors is reported as a finding, and an AI assessor's result never passes a control on its own. From R2, an AI assessor uses a model that the assessed organisation approved and pinned to a version, that met the assessment's calibration bar on its seeded defects, and whose provider, model and version are recorded with the evidence; its finding counts as confirmed only when a test the assessment tooling ran reproduces it, and otherwise stays a hypothesis. The assessed party's own scanner suppressions are not applied without review, and each one is reported. Changes to the risk tier, criticality, NOT_APPLICABLE, exclusions or selected checks made after results are known are reported as such and treated as regressions. Sign-offs, triage verdicts and accepted baselines come from someone other than the author of the assessed change, and a change cannot accept its own findings; at R3 and R4 the signer's identity is verified. Evidence is sealed by the assessment process, never by the assessed party, and at R3 and R4 release evidence is signed. A hostile test project (known evasions: suppressions, injected instructions, links to host files, forged merges, edited evidence) runs against the assessment tooling and none of them changes its verdict. A conformance statement names the tier, scope, framework and tool versions, status counts with their denominators, who assessed and how independent they were; PARTIAL, NOT_ASSESSED, BLOCKED and EXPIRED are never presented as passed.",
+      "version": 2,
       "status": "active",
       "introduced_in": "0.4.0",
-      "sources": [],
+      "changed_in": "0.7.0",
+      "sources": [
+        {
+          "title": "Owner decision on GitHub history and coding-agent audit checks",
+          "edition": "2026-12-13",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.7.0"
+        },
+        {
+          "title": "ISO/IEC 42001 Information technology: Artificial intelligence: Management system",
+          "edition": "2023",
+          "grade": "standard",
+          "url": "https://www.iso.org/standard/81230.html",
+          "locator": "Annex A.6.2.4 AI system verification and validation"
+        }
+      ],
       "mappings": {
         "csa-aicm-1.1": [
           "A&A"
@@ -4211,6 +4252,68 @@
         ],
         "owasp-samm-2": [
           "D-SR"
+        ]
+      }
+    },
+    {
+      "id": "L6-CHG-16",
+      "name": "Change integrity",
+      "layer": "L6",
+      "set": "change-controls",
+      "source": "controls/change-controls.md",
+      "default": "C",
+      "tiers": {
+        "R1": "OPTIONAL",
+        "R2": "REQUIRED",
+        "R3": "REQUIRED",
+        "R4": "REQUIRED"
+      },
+      "pass_condition": "Passes when none of these holds, for every change that reached the release branch since the last release: it arrived other than through a merged pull request (a direct push, a force push that rewrote history, or a merge that bypassed the branch's rules); a check the branch requires had failed, or had not finished, on the commit that was merged; or nobody other than the change's author approved it. At R2 a completed review by an automated reviewer counts as that approval; from R3 the approval comes from a person other than the author, and a review that did not complete (an error, a usage limit, no result) counts as none. The evidence is the code host's record of pull requests, reviews, check results and branch events, read for the window the assessment covers; changes before the first assessed release are reported as history, not as failures.",
+      "version": 1,
+      "status": "active",
+      "introduced_in": "0.7.0",
+      "sources": [
+        {
+          "title": "Owner decision on GitHub history and coding-agent audit checks",
+          "edition": "2026-12-13",
+          "grade": "practitioner",
+          "url": "https://github.com/alezenonos/assurance-framework-public/pulls",
+          "locator": "CHANGELOG.md, 0.7.0"
+        },
+        {
+          "title": "Payment Card Industry Data Security Standard",
+          "edition": "v4.0.1 (June 2024)",
+          "grade": "standard",
+          "url": "https://www.pcisecuritystandards.org/document_library/",
+          "locator": "6.2.3, 6.2.3.1 and 6.5.1"
+        },
+        {
+          "title": "Regulation (EU) 2022/2554 (DORA) and Commission Delegated Regulation (EU) 2024/1774",
+          "edition": "2022; 2024",
+          "grade": "standard",
+          "url": "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj",
+          "locator": "DORA Art. 9(4)(e); RTS Art. 17 ICT change management"
+        },
+        {
+          "title": "ISO/IEC 27001 Information security management systems",
+          "edition": "2022",
+          "grade": "standard",
+          "url": "https://www.iso.org/standard/27001",
+          "locator": "Annex A 8.32 Change management"
+        }
+      ],
+      "mappings": {
+        "cis-controls-8.1": [
+          "16"
+        ],
+        "csa-ccm-4.1": [
+          "CCC"
+        ],
+        "nist-ssdf-1.1": [
+          "PW.7"
+        ],
+        "pci-dss-4.0.1": [
+          "6"
         ]
       }
     }
