@@ -6,6 +6,52 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 Pending changes are files in [`changelog.d/`](changelog.d/), one per pull request; `python3 scripts/changelog.py preview` shows them as a section.
 
+## [0.7.0] - 2026-12-15
+
+A new control for change integrity (every change reviewed by someone other than its author, with its checks green), stricter security fix deadlines and approved, calibrated AI assessors, and readable maps of the controls by layer and of every framework we mapped, in plain words and on the website. STATUS.md says which claims you can check here and which are only planned.
+
+### Added
+- **L6-CHG-16 Change integrity** (`controls/change-controls.md`, REQUIRED from R2, Default C): every change
+  that reached the release branch since the last release came through a merged pull request, with the
+  branch's required checks passing on the merged commit, and was approved by someone other than its author
+  (a completed automated review counts at R2, a person from R3). The evidence is the code host's own record
+  of pull requests, reviews, checks and branch events. Mapped to PCI DSS 6, NIST SSDF PW.7, CSA CCM CCC and
+  CIS Control 16.
+- **STATUS.md: what is shown, and what is only planned.** Every claim the repository or website makes, with
+  its status (checkable here, written, offered but not shown, early access, planned or not offered) and a
+  link to its evidence; a test keeps each row's status and link in place.
+- **README "What you can get today":** applying the method yourself, an assessment from us, or the checks in
+  your own pipeline (early access), and how each is reached.
+- Two readable maps generated from the catalogue: controls by layer (`controls/by-layer.md`) lists
+  every control under its layer (L0 to L6) with its default, the lowest risk tier that requires it
+  and the frameworks it maps to, and frameworks we mapped (`standards/coverage.md`) explains each
+  mapped framework in plain words, with items covered, gaps and the layers its controls come
+  from. `scripts/render_maps.py --check` keeps both in step with the catalogue.
+- A page on the website, `frameworks-map.html`, showing the seven layers, a grid of where each
+  mapped framework lands by layer, every framework item in plain words with its controls or its
+  gap, and every control by layer. It is generated with the readable maps, so it cannot drift from
+  the catalogue, and reads without JavaScript. `standards/coverage.md` gains each item in plain
+  words, and `standards/plain-words.yaml` must now give every crosswalk item in plain words.
+- Every control now says why it matters for three kinds of product, in plain words: a hobby project, a business with users, and a regulated firm (`controls/why-it-matters.yaml`). Controls by layer (`controls/by-layer.md`) shows them under each layer, and assessment tools can read the file to explain their findings for the right audience. `scripts/render_maps.py` fails when a live control has no entry or an entry lacks one of the three.
+
+### Changed
+- **L1-SEC-03 Secure design** (version 2): from R2, each known vulnerability or security finding is fixed
+  within the tier's deadline or carries an unexpired owner exception. Unless the owner sets shorter: critical
+  within 90 days at R2 and 30 days at R3 and R4, high within 180 and 90 days. Now mapped to CRA Annex I
+  Part II(2) and NIST SSDF RV.2.
+- **L6-AIN-14 Assessor integrity** (version 2): from R2, an AI assessor uses a model the assessed
+  organisation approved and pinned to a version, that met the calibration bar on seeded defects, with
+  provider, model and version recorded; its finding counts as confirmed only when a test the tooling ran
+  reproduces it.
+
+### Fixed
+- Static-checks benchmark: a finding the clean base also raised can no longer be credited as catching a
+  seeded defect, a label can name the `rule` that must catch it, and the results report catches where
+  more than one finding could have been the catch. Re-scoring both published runs changed no number
+  (scoring revision 2; see the benchmark's "Scoring revisions").
+- The README badge and Status note, and the roadmap, said "v0.4 draft" after later releases. The badge now
+  reads the version from the catalogue, and the roadmap notes the published static-checks benchmark.
+
 ## [0.6.0] - 2026-12-09
 
 New controls for third-party product assurance, with a black-box profile, and the first user-facing obligation controls: accessibility conformance, AI disclosure, fair consent and opt-out choices, exit as easy as entry, payment authorisation, truthful prices and script integrity on payment pages. New crosswalks to the CIS Controls, CSA CCM, AICM and MAESTRO, ISO/IEC 42001, WCAG 2.2, EN 301 549, the EU AI Act and PCI DSS 4.0.1. Six controls now say what each tier must show to catch subtle bugs and misread requirements, and at R1 and R2 an unproven critical control becomes a sign-off condition instead of a block.

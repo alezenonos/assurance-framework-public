@@ -43,6 +43,7 @@ Every family used in the [control catalogue](controls/README.md). The documentat
 | BLD | Reproducible build | L1 |
 | CAS | Cascade containment | L5 |
 | CFG | Configuration and enforcement integrity | L1 |
+| CHG | Change integrity | L6 |
 | CHO | Fair consent and opt-out choices | L3 |
 | CLAIM | Claim interpretation by users | L3 |
 | CMP | Deterministic computation | L4 |

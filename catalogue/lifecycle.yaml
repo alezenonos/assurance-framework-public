@@ -35,6 +35,18 @@ controls:
       - {title: "Review findings on the framework's own pull requests", edition: "2026-12-04 harvest", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "families containment bypass; stale derived output"}
   L6-AIN-14:
     introduced_in: 0.4.0
+    version: 2
+    changed_in: "0.7.0"
+    sources:
+      - {title: "Owner decision on GitHub history and coding-agent audit checks", edition: "2026-12-13", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.7.0"}
+      - {title: "ISO/IEC 42001 Information technology: Artificial intelligence: Management system", edition: "2023", grade: standard, url: "https://www.iso.org/standard/81230.html", locator: "Annex A.6.2.4 AI system verification and validation"}
+  L1-SEC-03:
+    version: 2
+    changed_in: "0.7.0"
+    sources:
+      - {title: "Owner decision on GitHub history and coding-agent audit checks", edition: "2026-12-13", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.7.0"}
+      - {title: "Payment Card Industry Data Security Standard", edition: "v4.0.1 (June 2024)", grade: standard, url: "https://www.pcisecuritystandards.org/document_library/", locator: "6.3.3 critical vulnerabilities patched within one month"}
+      - {title: "Regulation (EU) 2024/2847 (Cyber Resilience Act)", edition: "2024", grade: standard, url: "https://eur-lex.europa.eu/eli/reg/2024/2847/oj", locator: "Annex I Part II(2)"}
   L0-SEM-01:
     version: 2
     changed_in: "0.6.0"
@@ -126,3 +138,10 @@ controls:
     introduced_in: "0.6.0"
     sources:
       - {title: "Payment Card Industry Data Security Standard (PCI DSS)", edition: "v4.0.1 (2024-06); future-dated requirements mandatory from 2025-03-31", grade: standard, url: "https://www.pcisecuritystandards.org/document_library/", locator: "requirements 6.4.3 and 11.6.1"}
+  L6-CHG-16:
+    introduced_in: "0.7.0"
+    sources:
+      - {title: "Owner decision on GitHub history and coding-agent audit checks", edition: "2026-12-13", grade: practitioner, url: "https://github.com/alezenonos/assurance-framework-public/pulls", locator: "CHANGELOG.md, 0.7.0"}
+      - {title: "Payment Card Industry Data Security Standard", edition: "v4.0.1 (June 2024)", grade: standard, url: "https://www.pcisecuritystandards.org/document_library/", locator: "6.2.3, 6.2.3.1 and 6.5.1"}
+      - {title: "Regulation (EU) 2022/2554 (DORA) and Commission Delegated Regulation (EU) 2024/1774", edition: "2022; 2024", grade: standard, url: "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj", locator: "DORA Art. 9(4)(e); RTS Art. 17 ICT change management"}
+      - {title: "ISO/IEC 27001 Information security management systems", edition: "2022", grade: standard, url: "https://www.iso.org/standard/27001", locator: "Annex A 8.32 Change management"}

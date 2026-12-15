@@ -27,9 +27,9 @@ items:
   - {id: PW.4, group: PW, title: "Reuse existing, well-secured software when feasible", controls: [L1-SEC-03, L1-SUP-07, L6-TPA-15]}
   - {id: PW.5, group: PW, title: Create source code by adhering to secure coding practices, controls: [L1-SEC-03, L1-MNT-04]}
   - {id: PW.6, group: PW, title: "Configure the compilation, interpreter and build processes to improve executable security", controls: [L1-BLD-02]}
-  - {id: PW.7, group: PW, title: Review and/or analyze human-readable code, controls: [L1-SEC-03, L1-MNT-04, L6-ISS-03]}
+  - {id: PW.7, group: PW, title: Review and/or analyze human-readable code, controls: [L1-SEC-03, L1-MNT-04, L6-ISS-03, L6-CHG-16]}
   - {id: PW.8, group: PW, title: Test executable code, controls: [L2-NEG-05, L2-REG-06, L2-COV-08, L5-SEC-03]}
   - {id: PW.9, group: PW, title: Configure software to have secure settings by default, controls: [L1-CFG-05]}
   - {id: RV.1, group: RV, title: Identify and confirm vulnerabilities on an ongoing basis, controls: [L1-SEC-03, L6-DRIFT-02]}
-  - {id: RV.2, group: RV, title: "Assess, prioritize and remediate vulnerabilities", controls: [L6-DRIFT-02, L6-ISS-03]}
+  - {id: RV.2, group: RV, title: "Assess, prioritize and remediate vulnerabilities", controls: [L6-DRIFT-02, L6-ISS-03, L1-SEC-03]}
   - {id: RV.3, group: RV, title: Analyze vulnerabilities to identify their root causes, controls: [L6-ISS-03]}

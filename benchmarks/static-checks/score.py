@@ -38,6 +38,9 @@ ADAPTERS = (
     "tests",
 )
 LINE_SLACK = 3
+# The scoring revision, recorded in the results. 2: a finding the clean base also raised is never a
+# catch, and a defect labelled with a `rule` is caught only by a finding of that rule.
+SCORING = 2
 KINDS = ("clean", "seeded", "trap")
 # Seeds that need a credential-shaped value get one built here, so none is ever committed.
 PLACEHOLDERS = {
@@ -97,6 +100,11 @@ def load_cases(root: Path = HERE) -> list[dict]:
                 raise CorpusError(f"{cid}: an expected defect needs a control")
             if e.get("adapter") and e["adapter"] not in ADAPTERS:
                 raise CorpusError(f"{cid}: adapter {e['adapter']!r} is not one the benchmark runs")
+            if e.get("rule") is not None:
+                try:
+                    re.compile(str(e["rule"]))
+                except re.error as err:
+                    raise CorpusError(f"{cid}: rule {e['rule']!r} is not a pattern: {err}") from err
             p = e.get("path")
             if p and p != "/" and not _case_file(root, c, p):
                 raise CorpusError(f"{cid}: {p} is not in the built case")
@@ -174,10 +182,17 @@ def matches(expected: dict, finding: dict) -> bool:
     """Whether a finding catches an expected defect.
 
     It must be for the same control, name the file (`/` matches a whole-project finding) and,
-    when a line is labelled, point within LINE_SLACK of it. Any check may catch it; the labelled
+    when a line is labelled, point within LINE_SLACK of it. When the label names a `rule` (a
+    pattern searched for in the finding's id and title, which carry the rule's name), the finding
+    must be of that rule, so a nearby
+    finding about something else cannot stand in for it. Any check may catch it; the labelled
     check only decides whether an uncaught defect is missed or "not assessed".
     """
     if finding.get("control") != expected["control"]:
+        return False
+    if expected.get("rule") is not None and not re.search(
+        str(expected["rule"]), f"{finding.get('id') or ''} {finding.get('title') or ''}"
+    ):
         return False
     loc, path = str(finding.get("location") or ""), expected.get("path")
     if path == "/":
@@ -216,8 +231,10 @@ def score_case(case: dict, report: dict, base_report: dict | None) -> dict:
     ran = _ran(report)
     used: set[int] = set()
     expected = []
+    # A finding the clean base also raised says nothing about the seed: it is never a catch.
+    candidates = [i for i, f in enumerate(findings) if _key(f) not in known]
     for e in case.get("expect", []):
-        hit = next((i for i, f in enumerate(findings) if i not in used and matches(e, f)), None)
+        hit = next((i for i in candidates if i not in used and matches(e, findings[i])), None)
         if hit is not None:
             used.add(hit)
             outcome = "caught"
@@ -234,6 +251,11 @@ def score_case(case: dict, report: dict, base_report: dict | None) -> dict:
                 "outcome": outcome,
                 "control_status": status,
                 "caught_by": findings[hit].get("source") if hit is not None else None,
+                "caught_by_finding": findings[hit].get("title") if hit is not None else None,
+                # Other findings that could also have been the catch: the match is less certain.
+                "other_candidates": sum(i != hit and matches(e, findings[i]) for i in candidates)
+                if hit is not None
+                else 0,
                 # Not caught, on a control still called PASS: the worst outcome.
                 "silent_pass": outcome != "caught" and status == "PASS",
             }
@@ -336,6 +358,9 @@ def summarise(scored: list[dict]) -> dict:
         else None,
         # Measurable only where some control reached PASS; otherwise "none" would be untested.
         "silent_passes": sum(e["silent_pass"] for e in exp) if any_pass else None,
+        "catches_with_other_candidates": sum(
+            e["outcome"] == "caught" and e.get("other_candidates", 0) > 0 for e in exp
+        ),
         "checks_not_run": [a for a in ADAPTERS if any(a not in s["adapters_ran"] for s in scored)],
         "median_check_seconds": statistics.median(secs) if secs else None,
         "model_cost": "none: the benchmarked checks use no model",
@@ -428,7 +453,8 @@ def markdown(results: dict) -> str:
         "# Benchmark results",
         "",
         f"Checker: {_env(env)}. Corpus `{results['corpus_sha256'][:12]}`. "
-        "Scored by `python score.py`; method in README.md.",
+        f"Scored by `python score.py`, scoring revision {results.get('scoring', 1)}; "
+        "method in README.md.",
         "",
         "| Measure | Result |",
         "|---|---|",
@@ -443,6 +469,8 @@ def markdown(results: dict) -> str:
         f"| Checks that could not run here (their catches and false alarms are not measured) | "
         f"{', '.join(s['checks_not_run']) or 'none'} |",
         f"| Defects not assessed (the check could not run here) | {s['not_assessed']} |",
+        "| Catches where another finding could also have been the catch | "
+        f"{s.get('catches_with_other_candidates', 'not measured')}/{s['caught']} |",
         f"| Known gaps (no check claims the defect) | {s['known_gaps']} |",
         f"| Median time of the checks per case | {s['median_check_seconds']} s{_parallel(env)} |",
         f"| Model cost | {s['model_cost']} |",
@@ -491,6 +519,7 @@ def results_for(cases: list[dict], reports: dict, env: dict, first: dict | None 
     """The results of one run, and its repeatability when an earlier run's reports are given."""
     res = {
         "schema": 1,
+        "scoring": SCORING,
         "corpus_sha256": corpus_digest(),
         "adapters": list(ADAPTERS),
         "environment": env,

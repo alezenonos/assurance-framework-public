@@ -28,6 +28,6 @@ items:
   - {id: "13", title: Network Monitoring and Defense, controls: [], note: "Network monitoring is outside the framework's evidence; L5-OBS-05 and L6-ENV-12 monitor the product, not the network."}
   - {id: "14", title: Security Awareness and Skills Training, controls: [], note: "Staff training is outside the framework's evidence."}
   - {id: "15", title: Service Provider Management, controls: [L0-SCP-06, L1-SUP-07, L6-TPA-15]}
-  - {id: "16", title: Application Software Security, controls: [L1-ARC-01, L1-BLD-02, L1-SEC-03, L1-MNT-04, L2-NEG-05, L2-REG-06, L2-COV-08, L5-SEC-03, L6-GATE-01, L6-ISS-03], note: "The control closest to the framework's purpose."}
+  - {id: "16", title: Application Software Security, controls: [L1-ARC-01, L1-BLD-02, L1-SEC-03, L1-MNT-04, L2-NEG-05, L2-REG-06, L2-COV-08, L5-SEC-03, L6-GATE-01, L6-ISS-03, L6-CHG-16], note: "The control closest to the framework's purpose."}
   - {id: "17", title: Incident Response Management, controls: [L5-KIL-14, L6-INC-13]}
   - {id: "18", title: Penetration Testing, controls: [L4-ADV-16, L5-SEC-03], note: "L5-SEC-03 covers authorised, scoped tests of the product; enterprise-wide penetration testing is outside the framework's evidence."}

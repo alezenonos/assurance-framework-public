@@ -18,7 +18,7 @@ items:
   - {id: "A&A", title: Audit & Assurance, controls: [L6-GATE-01, L6-RISK-04, L6-EVID-05, L6-REG-08, L6-AIN-14], note: "Evidence an auditor can use; the framework does not run a CSA STAR assessment or certification."}
   - {id: AIS, title: Application & Interface Security, controls: [L1-SEC-03, L1-CFG-05, L2-CON-02, L2-NEG-05, L2-COV-08, L5-SEC-03, L5-ART-06]}
   - {id: BCR, title: Business Continuity Management and Operational Resilience, controls: [L5-RES-01, L5-REL-02, L5-REC-04, L5-ROL-15], note: "Covers the product's recovery and rollback; business continuity plans, impact analysis and equipment redundancy are outside the framework's evidence."}
-  - {id: CCC, title: Change Control and Configuration Management, controls: [L1-BLD-02, L1-CFG-05, L2-REG-06, L5-ROL-15, L6-GATE-01, L6-DRIFT-02]}
+  - {id: CCC, title: Change Control and Configuration Management, controls: [L1-BLD-02, L1-CFG-05, L2-REG-06, L5-ROL-15, L6-GATE-01, L6-DRIFT-02, L6-CHG-16]}
   - {id: CEK, title: "Cryptography, Encryption & Key Management", controls: [], note: "Key lifecycle and encryption policy are not assessed. L2-MSG-10 checks that agent and MCP channels are encrypted, which is a small part of this domain."}
   - {id: DCS, title: Datacenter Security, controls: [], note: "Physical facilities are outside the framework's evidence."}
   - {id: DSP, title: Data Security and Privacy Lifecycle Management, controls: [L1-SEC-03, L2-OUT-12, L2-CTX-13, L4-DAT-03, L5-SEC-03], note: "Covers privacy controls in the product and data provenance and retention; data protection impact assessments and sub-processor disclosure are outside the framework's evidence."}

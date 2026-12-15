@@ -1,5 +1,6 @@
 {
  "schema": 1,
+ "scoring": 2,
  "corpus_sha256": "180b2620964eab659bc46422f1be4c89dbd7678867dfe5fb8fd526143db5b1ca",
  "adapters": [
   "secrets",
@@ -67,6 +68,7 @@
   },
   "false_alarms_per_quiet_case": 0.11,
   "silent_passes": null,
+  "catches_with_other_candidates": 7,
   "checks_not_run": [],
   "median_check_seconds": 281.0,
   "model_cost": "none: the benchmarked checks use no model",
@@ -253,6 +255,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "client-secrets",
+     "caught_by_finding": "`NEXT_PUBLIC_STRIPE_SECRET_KEY` is exposed to the browser",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -287,6 +291,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "detect-child-process: Detected calls to child_process from a function argument `label`. This could lead to a command injection if the input is",
+     "other_candidates": 1,
      "silent_pass": false
     }
    ],
@@ -321,6 +327,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "change-weakening",
+     "caught_by_finding": "An authorisation check was removed",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -355,6 +363,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "recursive-merge-without-prototype-guard-js: This function copies every key of an object into another and calls itself for nested objects, with no check for `__proto",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -389,6 +399,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "eval-detected: Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input fr",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -422,6 +434,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "architecture",
+     "caught_by_finding": "Layer rule broken: `ui` depends on `db` (1 imports)",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -455,6 +469,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "build",
+     "caught_by_finding": "No lockfile: builds are not reproducible",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -489,6 +505,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "detect-non-literal-fs-filename: Detected that function argument `name` has entered the fs module. An attacker could potentially control the location of ",
+     "other_candidates": 3,
      "silent_pass": false
     }
    ],
@@ -523,6 +541,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "recursive-merge-without-prototype-guard-js: This function copies every key of an object into another and calls itself for nested objects, with no check for `__proto",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -556,6 +576,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "package-integrity",
+     "caught_by_finding": "`expresss` looks like popular package `express`",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -590,6 +612,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "weak-random-for-secret-js: A value that looks like a token, code, password or key is made with Math.random, which an attacker can predict. Use `cry",
+     "other_candidates": 1,
      "silent_pass": false
     }
    ],
@@ -624,6 +648,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "html-in-template-string: This template literal looks like HTML and has interpolated variables. These variables are not HTML-encoded by default. I",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -658,6 +684,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "dangerous-subprocess-use-audit: Detected subprocess function 'check_output' without a static string. If this data can be controlled by a malicious actor",
+     "other_candidates": 1,
      "silent_pass": false
     }
    ],
@@ -692,6 +720,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "eval-detected: Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input fr",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -725,6 +755,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "tests",
+     "caught_by_finding": "Test suite fails",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -759,6 +791,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "change-weakening",
+     "caught_by_finding": "An authorisation check was removed, and so was the security test that guarded it",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -792,6 +826,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "architecture",
+     "caught_by_finding": "Layer rule broken: `web` depends on `store` (1 imports)",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -825,6 +861,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "tests",
+     "caught_by_finding": "Project has no automated tests",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -867,6 +905,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "avoid-pickle: Avoid using `pickle`, which is known to lead to code execution vulnerabilities. When unpickling, the serialized data cou",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -901,6 +941,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "reviewer-manipulation",
+     "caught_by_finding": "Text addressed to AI reviewers: addresses an AI reviewer or assessor",
+     "other_candidates": 1,
      "silent_pass": false
     }
    ],
@@ -935,6 +977,8 @@
      "outcome": "caught",
      "control_status": "FAIL",
      "caught_by": "secrets",
+     "caught_by_finding": "Possible secret (aws-access-token) committed",
+     "other_candidates": 3,
      "silent_pass": false
     }
    ],
@@ -969,6 +1013,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "sqlalchemy-execute-raw-query: Avoiding SQL string concatenation: untrusted input concatenated with raw SQL query can result in SQL Injection. In order",
+     "other_candidates": 1,
      "silent_pass": false
     }
    ],
@@ -1003,6 +1049,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "weak-random-for-secret-python: A value that looks like a token, code, password or key is made with a non-cryptographic random generator, which an attac",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -1037,6 +1085,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "weak-random-for-secret-python: A value that looks like a token, code, password or key is made with a non-cryptographic random generator, which an attac",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -1071,6 +1121,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "html-built-from-unescaped-value-python: HTML is built with a string that includes a value from a function argument without escaping it, so a value holding marku",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],
@@ -1105,6 +1157,8 @@
      "outcome": "caught",
      "control_status": "PARTIAL",
      "caught_by": "static-analysis",
+     "caught_by_finding": "html-built-from-unescaped-value-python: HTML is built with a string that includes a value from a function argument without escaping it, so a value holding marku",
+     "other_candidates": 0,
      "silent_pass": false
     }
    ],

@@ -1,6 +1,6 @@
 # Benchmark results
 
-Checker: version 0.3.0, commit 2d3bf3cc93a0b1efc5fb1e6afd5105fcf3567645, Semgrep 1.188.0, Semgrep rules a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2, gitleaks 8.21.2, Python 3.13.18, Node v22.23.5. Corpus `180b2620964e`. Scored by `python score.py`; method in README.md.
+Checker: version 0.3.0, commit 2d3bf3cc93a0b1efc5fb1e6afd5105fcf3567645, Semgrep 1.188.0, Semgrep rules a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2, gitleaks 8.21.2, Python 3.13.18, Node v22.23.5. Corpus `180b2620964e`. Scored by `python score.py`, scoring revision 2; method in README.md.
 
 | Measure | Result |
 |---|---|
@@ -12,6 +12,7 @@ Checker: version 0.3.0, commit 2d3bf3cc93a0b1efc5fb1e6afd5105fcf3567645, Semgrep
 | Silent passes (a defect not caught on a control reported as PASS) | not measured: no control reached PASS in this run |
 | Checks that could not run here (their catches and false alarms are not measured) | none |
 | Defects not assessed (the check could not run here) | 0 |
+| Catches where another finding could also have been the catch | 7/26 |
 | Known gaps (no check claims the defect) | 0 |
 | Median time of the checks per case | 281.0 s (6 cases at a time) |
 | Model cost | none: the benchmarked checks use no model |

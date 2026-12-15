@@ -153,3 +153,4 @@ One table per layer. Each control name links to the file that defines it.
 | L6-INC-13 | [Agent incident response](../controls/agent-controls.md#l6-inc-13-agent-incident-response) | OPTIONAL | OPTIONAL | REQUIRED | REQUIRED |
 | L6-AIN-14 | [Assessor integrity](../controls/meta-assurance.md) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
 | L6-TPA-15 | [Third-party product assurance](../controls/third-party-controls.md#third-party-product-assurance-l6-tpa-15) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
+| L6-CHG-16 | [Change integrity](../controls/change-controls.md#change-integrity-l6-chg-16) | OPTIONAL | REQUIRED | REQUIRED | REQUIRED |
