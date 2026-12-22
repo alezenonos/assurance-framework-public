@@ -6,6 +6,13 @@ Notable changes to the framework, newest first. Versions follow `MAJOR.MINOR.PAT
 
 Pending changes are files in [`changelog.d/`](changelog.d/), one per pull request; `python3 scripts/changelog.py preview` shows them as a section.
 
+## [0.7.1] - 2026-12-22
+
+A fix to the badge verification page. No control changed.
+
+### Fixed
+- **Badge verification page:** a badge that says RECOMMEND or RECOMMEND WITH CONDITIONS is accepted. The page knew the decision policy's words by other names, so it refused every badge except one that says BLOCK.
+
 ## [0.7.0] - 2026-12-15
 
 A new control for change integrity (every change reviewed by someone other than its author, with its checks green), stricter security fix deadlines and approved, calibrated AI assessors, and readable maps of the controls by layer and of every framework we mapped, in plain words and on the website. STATUS.md says which claims you can check here and which are only planned.
