@@ -237,7 +237,7 @@ async function verifySig(msg,armored,keys){
   let key;try{key=await crypto.subtle.importKey('raw',raw,{name:'Ed25519'},false,['verify'])}catch(e){return{ok:false,fp,why:'this browser cannot check Ed25519 signatures; try a current version of Chrome, Edge, Firefox or Safari'}}
   return await crypto.subtle.verify({name:'Ed25519'},key,s.bytes,signed)?{ok:true,fp}:{ok:false,fp,why:'the signature does not match the badge: it was changed after signing, or the badge and its signature were published at different times'};
 }
-const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/,HEX=n=>new RegExp('^[0-9a-f]{'+n+'}$'),RECS=['RELEASE','CONDITIONAL','BLOCK'];
+const ISO=/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?Z$/,HEX=n=>new RegExp('^[0-9a-f]{'+n+'}$'),RECS=['RECOMMEND','RECOMMEND WITH CONDITIONS','BLOCK'];
 const str=v=>typeof v==='string'&&v.trim()!=='';
 const when=s=>{const t=ISO.test(String(s))?Date.parse(s):NaN;return Number.isFinite(t)&&new Date(t).toISOString().slice(0,19)===s.slice(0,19)?t:NaN};
 function checkClaim(c,now){
