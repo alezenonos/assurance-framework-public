@@ -59,7 +59,7 @@ if [ "$merge_preview" = 1 ]; then
   # Fetch the base first: merging a stale origin/main previews a merge the host will not do.
   # A failed fetch (offline) degrades to the local ref, and says so.
   remote=${base%%/*}
-  if [ "$remote" != "$base" ] && git -C "$top" remote | grep -qx "$remote"; then
+  if [ "$remote" != "$base" ] && git -C "$top" remote get-url "$remote" >/dev/null 2>&1; then
     git -C "$top" fetch -q "$remote" "${base#*/}" 2>/dev/null ||
       echo "note: could not fetch $base; previewing the merge with the local ref" >&2
   fi
