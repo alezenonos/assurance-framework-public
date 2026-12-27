@@ -1,18 +1,29 @@
 name: CI
 
-# Pull requests only, plus a manual run. Local CI (scripts/ci_local.sh --merge-preview) is the
-# primary gate; this is the lean check on GitHub. It does not run again on the push to main a
-# merge makes: the pull request run already tested the merge result. A newer push to the same
-# pull request cancels the run it replaces. tests/test_ci_budget.py keeps it that way.
+# Local CI (scripts/ci_local.sh --merge-preview) is the primary gate. In a private repository
+# Actions minutes are paid and a hosted run mostly repeats a local pass, so there this check runs
+# only when asked: a pull request labelled `run-ci` (to run it again after more pushes, remove the
+# label and add it back) or a manual run. In a public repository minutes are free, so it runs on
+# every pull request push. It does not run again on the push to main a merge makes: the pull
+# request run already tested the merge result. tests/test_ci_budget.py keeps it that way.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, labeled]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+# A newer run on the same pull request cancels the one it replaces. An event whose job is skipped
+# (a push in a private repository, a label in a public one) gets a group of its own, so it
+# cannot cancel a real run.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: >-
+    ci-${{ github.event.pull_request.number || github.ref }}-${{
+    (github.event_name == 'workflow_dispatch' ||
+    (github.event.repository.private && github.event.label.name == 'run-ci') ||
+    (!github.event.repository.private && github.event.action != 'labeled'))
+    && 'run' || github.run_id }}
   cancel-in-progress: true
 
 # The checks live in scripts/checks.sh so local CI (scripts/ci_local.sh) runs exactly what runs
@@ -21,6 +32,10 @@ concurrency:
 jobs:
   checks:
     name: Lint, tests and documentation checks
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.repository.private && github.event.label.name == 'run-ci') ||
+      (!github.event.repository.private && github.event.action != 'labeled')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

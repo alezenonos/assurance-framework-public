@@ -48,13 +48,13 @@ A change driven by new research or a new edition of a standard starts with a [re
 
 ## How CI checks a change
 
-Changes arrive as small, reviewed pull requests. `.github/workflows/pr-template.yml` checks the [PR template](.github/PULL_REQUEST_TEMPLATE.md) is complete, and `.github/workflows/ci.yml` runs `scripts/checks.sh` on every pull request (not again on the push to `main` a merge makes; a newer push cancels a run in progress):
+Changes arrive as small, reviewed pull requests. `.github/workflows/pr-template.yml` checks the [PR template](.github/PULL_REQUEST_TEMPLATE.md) is complete, and `.github/workflows/ci.yml` runs `scripts/checks.sh` on every pull request push in a public repository, where Actions minutes are free, and in a private one only when a pull request is labelled `run-ci` or on a manual run, because there minutes are paid (never again on the push to `main` a merge makes; a newer run cancels a run in progress):
 
 - **Quality:** `ruff check .`, the test suite (`python3 -m pytest` with `pytest-cov`, failing below **90% line coverage**) and `shellcheck`. On `main`, `.github/workflows/badges.yml` publishes the coverage figure behind the coverage badge in the README.
 - **Documentation:** `python3 scripts/check_docs.py` checks that control IDs are unique, defined where cited and listed in the [control map](playbook/control-map.md); relative links and anchors resolve; code fences are balanced; YAML files parse; every control has one row in the [baseline by risk tier](methodology/baselines.md) and a Default of C or D, as the [decision policy](methodology/decision-policy.md#2-risk-tiers-proposed-tailoring-not-legal-classification) defines them; every control family has a row in the [glossary](GLOSSARY.md) with its layers; and a retired control ID is cited only if the glossary lists it.
 - **Extras:** each `checks.d/*.sh`, where that folder exists, for checks a fork or a downstream copy adds. `tests/test_ci_parity.py` fails if a workflow runs a check that does not go through `scripts/checks.sh`, so local CI cannot miss one.
 
-Local CI is the primary gate; the GitHub workflows are kept lean, and `tests/test_ci_budget.py` fails if one starts running on every push or stops cancelling superseded runs. To run local CI on every `git push` before anything reaches GitHub, opt in to the hook once per clone (`git push --no-verify` skips it for one push):
+Local CI is the primary gate; the GitHub workflows are kept lean, and `tests/test_ci_budget.py` fails if one starts running on every push, runs on every pull request push in a private repository, or stops cancelling superseded runs. To run local CI on every `git push` before anything reaches GitHub, opt in to the hook once per clone (`git push --no-verify` skips it for one push):
 
 ```bash
 git config core.hooksPath .githooks

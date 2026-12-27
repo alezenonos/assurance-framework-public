@@ -114,7 +114,7 @@ def _claim(**over) -> bytes:
         "risk_tier": "R2",
         "commit": "a" * 40,
         "branch": "main",
-        "recommendation": "CONDITIONAL",
+        "recommendation": "RECOMMEND WITH CONDITIONS",
         "coverage": "9/15 (60%)",
         "kit_version": "1.0.0",
         "run_id": "r",
@@ -169,10 +169,20 @@ def test_a_genuine_current_badge_is_valid(tmp_path, keys):
     out = _check(tmp_path, body, sig, [pub])
     assert out["title"] == "Valid badge, signed by @octo-cat" and out["problems"] == []
     assert out["state"] == "result ok"
-    assert out["details"]["Recommendation"] == "CONDITIONAL"
+    assert out["details"]["Recommendation"] == "RECOMMEND WITH CONDITIONS"
     assert out["details"]["Published in"] == "octo-cat/app"
     signer = out["details"]["Signed by"]
     assert signer.startswith("a signing key GitHub lists for @octo-cat (SHA256:")
+
+
+@pytest.mark.parametrize("words", ["RECOMMEND", "RECOMMEND WITH CONDITIONS", "BLOCK"])
+def test_every_release_decision_of_the_policy_is_accepted(tmp_path, keys, words):
+    """The words of methodology/decision-policy.md; the page once knew two by other names."""
+    policy = PAGE.parent.parent / "methodology" / "decision-policy.md"
+    assert f"**{words}:**" in policy.read_text()
+    body, sig, pub = _signed(tmp_path, keys, recommendation=words)
+    out = _check(tmp_path, body, sig, [pub])
+    assert out["state"] == "result ok" and out["details"]["Recommendation"] == words
 
 
 def test_a_changed_badge_does_not_hold_and_shows_nothing_from_it(tmp_path, keys):
